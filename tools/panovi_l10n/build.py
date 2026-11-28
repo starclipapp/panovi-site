@@ -81,7 +81,7 @@ def main_table(lang):
         # en はもとから国を指定しない形（2026-11-28）。jp の形が残っていたら0回で止まる
         (APPSTORE_JP, APPSTORE_ANY, 0),
         ("/viewer/en/guide.html", f"/viewer/{d}/guide.html", 1),
-        ("/viewer/en/", f"/viewer/{d}/", 2),
+        ("/viewer/en/", f"/viewer/{d}/", 3),
         ("/en/privacy/", f"/{d}/privacy/", 1),
         ('<script src="/viewer.js?v=20261108"></script>', '<script src="/viewer.js?v=20261108"></script>', 1),
     ] + [x for x in MAIN_TEXT]
@@ -186,6 +186,19 @@ MAIN_TEXT = [
     T('<h3>Shoot, then stitch</h3><p>Record and stitch. Shake is steadied automatically.</p>',
       '<h3>Filmar e juntar</h3><p>Grave e junte. O tremor é estabilizado automaticamente.</p>',
       '<h3>Grabar y unir</h3><p>Graba y une. El temblor se estabiliza automáticamente.</p>'),
+    # トップ「全体と、我が子」の下（W66・2026-11-28）: 見るときは、どの画面でも寄れる
+    T('<h3 class="watch-h">Zoom in on any screen when you watch</h3>',
+      '<h3 class="watch-h">Na hora de assistir, dá zoom em qualquer tela</h3>',
+      '<h3 class="watch-h">Al verlo, puedes acercarte en cualquier pantalla</h3>'),
+    T('<h3>Phone</h3><p>Upload to YouTube and pinch to zoom in full screen.</p>',
+      '<h3>Celular</h3><p>Envie ao YouTube e dê zoom com os dedos em tela cheia.</p>',
+      '<h3>Celular</h3><p>Súbelo a YouTube y haz zoom con los dedos en pantalla completa.</p>'),
+    T('<h3>Computer</h3><p>Zoom and pan in panovi viewer.</p>',
+      '<h3>Computador</h3><p>Dê zoom e mova a imagem no panovi viewer.</p>',
+      '<h3>Computadora</h3><p>Acerca, aleja y mueve la imagen en panovi viewer.</p>'),
+    T('<h3>TV</h3><p>Upload to YouTube as “8K + VR” and move the view around.</p>',
+      '<h3>TV</h3><p>Envie ao YouTube em “8K + VR” e mude o ponto de vista.</p>',
+      '<h3>TV</h3><p>Súbelo a YouTube en “8K + VR” y cambia el punto de vista.</p>'),
     # トップの使い方の下（W61・2026-11-28）: 金具の節と、2枚のカード
     T('<h3>The tripod mount: just two parts</h3>', '<h3>O suporte do tripé: só duas peças</h3>', '<h3>El soporte del trípode: solo dos piezas</h3>'),
     T('rel="noopener sponsored">A plate</a> and <a ', 'rel="noopener sponsored">Uma placa</a> e <a ', 'rel="noopener sponsored">Una placa</a> y <a '),

@@ -61,6 +61,7 @@ After you stop recording, each recorded set appears in your library. With **"Sti
 
 - **Zoom in within the app**: double-tap to zoom in, drag to pan left and right. Play away from the ball is all still there in the frame
 - **Share with the team**: use "Export for YouTube" to make it 8K size, and it stays sharp even on a big screen. Set it to unlisted, and only people who have the URL can watch it
+- **Zoom in on any screen**: On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around
 
 ## Frequently asked questions
 
