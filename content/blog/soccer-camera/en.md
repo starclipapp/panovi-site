@@ -52,7 +52,7 @@ panovi is an app that **puts two iPhones side by side on a tripod and turns the 
 - **Set it and leave it**: nobody has to pan the camera. The person filming can watch the match and cheer with their own eyes
 - **Both goals in**: set it in line with the halfway line, and both goals fit in one video
 - **Zoom in later**: each side records in 4K and the two are joined, so it keeps more detail than one camera covering the same width. Double-tap the stitched video to zoom in and drag left and right to get close to your child
-- **Zoom in on any screen**: On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around
+- **Zoom in on any screen**: On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan the wide video in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around
 - **Play away from the ball is still there**: the camera never turns, so everything stays in the frame
 
 ![A moment zoomed in from the same footage](/img/match-zoom.jpg "Zoom in wherever you want, all from the same video")

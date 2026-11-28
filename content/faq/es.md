@@ -109,7 +109,7 @@ Con “Guardar en Fotos” lo guardas en la app Fotos. Cuando guardas en Fotos u
 
 ### ¿Puedo acercarme a una parte del video después de grabar?
 
-Sí. Cada lado se graba en 4K, así que en el video unido puedes tocar dos veces para acercarte y arrastrar para moverte a la izquierda o a la derecha. También fuera de la app. En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve la imagen en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista.
+Sí. Cada lado se graba en 4K, así que en el video unido puedes tocar dos veces para acercarte y arrastrar para moverte a la izquierda o a la derecha. También fuera de la app. En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve el video horizontal en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista.
 
 ### ¿Puedo publicar el video en YouTube?
 

@@ -52,7 +52,7 @@ panovi es una app que **coloca dos iPhone uno al lado del otro en un trípode y 
 - **Se queda fijo**: nadie tiene que mover la cámara. Quien graba puede ver el partido y alentar con sus propios ojos
 - **Entran las dos porterías**: en la prolongación de la línea de medio campo, las dos porterías caben en un solo video
 - **Acércate después**: cada lado se graba en 4K y se unen, así que guarda más detalle que una sola cámara cubriendo el mismo ancho. En el video unido, toca dos veces para acercarte y arrastra a los lados hasta llegar a tu hijo
-- **Acércate en cualquier pantalla**: En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve la imagen en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista
+- **Acércate en cualquier pantalla**: En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve el video horizontal en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista
 - **Lo que pasa lejos del balón también queda**: la cámara no cambia de dirección, así que todo sigue en la imagen
 
 ![Una escena acercada del mismo video](/img/match-zoom.jpg "Del mismo video, puedes acercarte a lo que quieras ver")

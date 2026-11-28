@@ -109,7 +109,7 @@ Em “Salvar em Fotos”, você guarda o vídeo no app Fotos. Depois que um víd
 
 ### Dá para dar zoom depois, na hora de assistir?
 
-Dá. Cada lado é gravado em 4K, então no vídeo unido você toca duas vezes para dar zoom e arrasta para os lados enquanto assiste. Também dá fora do app. No celular, dê zoom com os dedos na tela cheia do YouTube; no computador, dê zoom e mova a imagem no [panovi viewer](viewer:); na TV, envie ao YouTube em “8K + VR” e mude o ponto de vista.
+Dá. Cada lado é gravado em 4K, então no vídeo unido você toca duas vezes para dar zoom e arrasta para os lados enquanto assiste. Também dá fora do app. No celular, dê zoom com os dedos na tela cheia do YouTube; no computador, dê zoom e mova o vídeo horizontal no [panovi viewer](viewer:); na TV, envie ao YouTube em “8K + VR” e mude o ponto de vista.
 
 ### Dá para publicar no YouTube?
 

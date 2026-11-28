@@ -61,7 +61,7 @@ Cuando detienes la grabación, cada grabación aparece en la biblioteca. Con **�
 
 - **Acércate en la app**: toca dos veces para acercarte y arrastra para moverte a los lados. Todo lo que pasa lejos del balón también queda en la imagen
 - **Compártelo con el equipo**: con “Exportar para YouTube” en tamaño 8K, se ve el detalle incluso en una pantalla grande. Si lo publicas como no listado, solo lo ven quienes tienen la URL
-- **Acércate en cualquier pantalla**: En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve la imagen en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista
+- **Acércate en cualquier pantalla**: En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve el video horizontal en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista
 
 ## Preguntas frecuentes
 

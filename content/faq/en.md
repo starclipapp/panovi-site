@@ -109,7 +109,7 @@ Use “Save to Camera Roll” to save it to the Photos app. For a stitched video
 
 ### Can I zoom in on the video afterward?
 
-Yes. Each side records in 4K, so you can double-tap the stitched video to zoom in and drag to pan left and right while you watch. You can zoom outside the app too. On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around.
+Yes. Each side records in 4K, so you can double-tap the stitched video to zoom in and drag to pan left and right while you watch. You can zoom outside the app too. On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan the wide video in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around.
 
 ### Can I upload the video to YouTube?
 
