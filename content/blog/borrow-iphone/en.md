@@ -7,6 +7,8 @@ keywords: lend iPhone safely, guided access iPhone, how to use guided access, gu
 
 **In short**: when you lend someone your iPhone, use **Guided Access**, which is built into every iPhone. Turn it on once on the lender's iPhone, then open panovi, **triple-click the side button, and tap Start**. That's it — the iPhone stays on the panovi screen, and nobody can see the Home Screen, Photos, Messages, or notifications. When you're done, **triple-click again and enter the passcode** to end it. The second iPhone for a panovi **panoramic video** can be a borrowed one, so this is the small bit of prep that makes "Can I borrow your iPhone?" an easy ask.
 
+A borrowed iPhone can film a whole soccer match too (“[Film a whole soccer match with a borrowed iPhone](post:whole-match)”).
+
 ![An iPhone locked to panovi with Guided Access](/img/guided-access.jpg "During Guided Access, only panovi is on screen. Photos and Messages won’t open, and no notifications appear")
 
 ## Why lending matters

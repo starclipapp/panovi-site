@@ -58,5 +58,8 @@ Você também pode sentir como fica o resultado na [área Experimente](home:#try
 
 - [Como posicionar para uma emenda perfeita — o tripé e o segredo do “V”](post:tripod-setup)
 - [Perguntas frequentes](home:#faq)
+- [Filmar o jogo de futebol inteiro](post:whole-match)
+- [Filmar a apresentação da escola da plateia](post:recital)
+- [Como gravar vídeo panorâmico no iPhone?](post:panorama-video-iphone)
 
 {{appstore}}

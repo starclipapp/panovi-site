@@ -58,5 +58,8 @@ You can also get a feel for the result in the [Try it section](home:#try) of thi
 
 - [Placing your iPhones for a clean stitch — the tripod and the shallow V](post:tripod-setup)
 - [FAQ](home:#faq)
+- [Film a whole soccer match from a tripod](post:whole-match)
+- [Film a recital or school play from the audience](post:recital)
+- [How to shoot panoramic video on iPhone](post:panorama-video-iphone)
 
 {{appstore}}

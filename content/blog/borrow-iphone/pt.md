@@ -7,6 +7,8 @@ keywords: emprestar iPhone com segurança, acesso guiado iPhone, como usar acess
 
 **Resumo**: para emprestar o iPhone a alguém, use o **“Acesso Guiado”**, que já vem em todo iPhone. Ative a opção uma vez no iPhone de quem empresta, abra o panovi, **clique três vezes no botão lateral e toque em “Iniciar”**. Pronto: o iPhone fica preso à tela do panovi, e ninguém consegue ver a Tela de Início, as fotos, as mensagens nem as notificações. Quando terminar, **clique três vezes de novo e digite o código** para sair. O segundo iPhone do **vídeo panorâmico** do panovi pode ser emprestado, e esse cuidado deixa muito mais fácil pedir “me empresta o seu?”.
 
+Com um iPhone emprestado, dá para filmar um jogo de futebol inteiro (“[Filmar o jogo de futebol inteiro com um iPhone emprestado](post:whole-match)”).
+
 ![Um iPhone preso ao panovi com o Acesso Guiado](/img/guided-access.jpg "Com o Acesso Guiado, só o panovi fica na tela. Fotos e Mensagens não abrem, e nenhuma notificação aparece")
 
 ## Por que “emprestar” é tão importante

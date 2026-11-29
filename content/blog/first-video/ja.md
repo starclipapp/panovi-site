@@ -58,5 +58,8 @@ panovi のいちばんの楽しみはここからです。左右それぞれを4
 
 - [きれいにつながる置き方 — 三脚と「ハの字」のコツ](post:tripod-setup)
 - [よくある質問](home:#faq)
+- [サッカーの試合をまるごと撮る](post:whole-match)
+- [発表会・学芸会を客席から撮る](post:recital)
+- [iPhone でパノラマ動画を撮るには？](post:panorama-video-iphone)
 
 {{appstore}}

@@ -58,5 +58,8 @@ También puedes probar cómo se siente el resultado en la [sección de prueba](h
 
 - [Cómo colocarlos para una unión limpia — el trípode y la forma de V](post:tripod-setup)
 - [Preguntas frecuentes](home:#faq)
+- [Grabar el partido de fútbol completo](post:whole-match)
+- [Grabar el festival del colegio desde el público](post:recital)
+- [¿Cómo grabar video panorámico con iPhone?](post:panorama-video-iphone)
 
 {{appstore}}

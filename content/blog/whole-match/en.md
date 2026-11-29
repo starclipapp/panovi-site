@@ -20,6 +20,8 @@ With panovi, you can film a whole soccer match with both goals in frame, **just 
 
 This guide walks you through filming a match from start to finish with the tripod left in place. The same goes for rugby and other field sports.
 
+Not sure what to film with? See “[What should you use to film a youth soccer match? Cameras compared](post:soccer-camera).”
+
 ## Where to set up: in line with the halfway line, as high as you can
 
 - Set the tripod up **in line with the halfway line** and both goals fit into the frame evenly

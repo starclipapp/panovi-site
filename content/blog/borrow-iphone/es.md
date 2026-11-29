@@ -7,6 +7,8 @@ keywords: prestar iPhone de forma segura, acceso guiado iPhone, cómo usar acces
 
 **En resumen**: para prestar tu iPhone, usa **Acceso guiado**, una función que ya viene incluida en todos los iPhone. Actívala una vez en el iPhone de quien lo presta, abre panovi, **presiona tres veces el botón lateral y toca “Iniciar”**. Con eso, el iPhone se queda fijo en panovi: nadie puede ver la pantalla de inicio, Fotos, Mensajes ni las notificaciones. Al terminar, **presiona tres veces de nuevo e ingresa el código** para desbloquearlo. Con panovi, el segundo iPhone de tu **video panorámico** puede ser prestado, así que este paso hace mucho más fácil pedir “¿me prestas tu iPhone?”.
 
+Con un iPhone prestado también puedes grabar un partido de fútbol completo (“[Grabar el partido completo con un iPhone prestado](post:whole-match)”).
+
 ![Un iPhone fijado en panovi con Acceso guiado](/img/guided-access.jpg "Con Acceso guiado, solo panovi queda en pantalla. Fotos y Mensajes no se abren, y no aparecen notificaciones")
 
 ## Por qué importa poder prestarlo

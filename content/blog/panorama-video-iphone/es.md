@@ -43,6 +43,8 @@ Es la forma básica de usar panovi. Pones los dos iPhone uno al lado del otro en
 - Una vez en el trípode, ya no los tocas. **No tienes que mover la cámara**, así que no se te escapa nada
 - El segundo iPhone puede ser de un familiar o un amigo. Aunque sean de modelos distintos o usen otra Cuenta de Apple, se conectan con un código QR
 
+Con los dos en ultra gran angular, puedes grabar hasta cerca de 190° (“[Video panorámico de cerca de 190° con dos iPhone](post:ultrawide-190)”).
+
 Sirve para cuando quieres que entre todo “de extremo a extremo”: todo el campo en un festival deportivo escolar o una presentación, el paisaje desde la cima de una montaña o un partido de fútbol completo. Te explicamos los pasos en “[Tu primer video con panovi](post:first-video)”.
 
 ## La diferencia con una cámara 360

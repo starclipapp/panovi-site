@@ -43,6 +43,8 @@ Durante a gravação, você pode dar zoom como na câmera de sempre, e a gravaç
 - Depois de colocar no tripé, você não mexe mais. **Não é preciso apontar a câmera**, então você não perde nenhum momento
 - O segundo pode ser o iPhone de alguém da família ou de um amigo. Mesmo com modelos diferentes ou Contas Apple diferentes, os dois se conectam pelo código QR
 
+Com os dois na ultra-angular, dá para gravar até cerca de 190° (“[Vídeo panorâmico de cerca de 190° com dois iPhones](post:ultrawide-190)”).
+
 É ideal para cenas em que você quer “pegar tudo, de ponta a ponta”: o dia de esportes da escola ou uma apresentação inteira, a paisagem do alto da montanha, um jogo de futebol do começo ao fim. O passo a passo está em “[Primeiros passos com o panovi — até o seu primeiro vídeo](post:first-video)”.
 
 ## A diferença para uma câmera 360

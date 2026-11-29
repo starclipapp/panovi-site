@@ -53,5 +53,7 @@ Solo con eso, la unión se nota mucho menos.
 
 - [Tu primer video con panovi — paso a paso](post:first-video)
 - [El segundo iPhone puede ser prestado. Al prestarlo, usa Acceso guiado para estar tranquilo](home:#lend)
+- [Dónde poner el trípode en un partido de fútbol](post:whole-match)
+- [Dónde poner el trípode en un festival](post:recital)
 
 {{appstore}}

@@ -43,6 +43,8 @@ This is the basic way to use panovi. Set two iPhones side by side on one tripod,
 - Once they are on the tripod, you don’t touch them again. **You never have to aim the camera**, so you don’t miss anything
 - The second iPhone can be one from family or a friend. Even a different model or a different Apple ID pairs with a QR code
 
+With both on Ultra Wide, you can film up to about 190° (“[About 190° of panoramic video with two iPhones](post:ultrawide-190)”).
+
 It is made for scenes where you want “everything, edge to edge”: a whole sports day or recital, the view from a mountain summit, an entire soccer match. The steps are explained in “[Getting started with panovi](post:first-video).”
 
 ## How it differs from a 360 camera

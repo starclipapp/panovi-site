@@ -20,6 +20,8 @@ Com o panovi, você filma um jogo de futebol inteiro, com as duas traves na imag
 
 Este guia mostra como filmar um jogo do começo ao fim com o tripé parado. Vale também para rúgbi e outros esportes de campo.
 
+Em dúvida sobre o que usar? Veja “[Qual câmera usar para filmar jogo de futebol infantil? Comparação](post:soccer-camera)”.
+
 ## Onde colocar: no prolongamento da linha do meio-campo, o mais alto possível
 
 - Monte o tripé **no prolongamento da linha do meio-campo** para pegar as duas traves de forma equilibrada

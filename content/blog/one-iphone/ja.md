@@ -56,5 +56,6 @@ panovi（パノビ）に、**iPhone 1台で撮る**方法が加わりました�
 
 - [はじめての panovi — 最初の1本を撮るまで](post:first-video)
 - [旅先の絶景を、見たままの広さで — 旅行で使う6つのコツ](post:travel-scenery)
+- [iPhone でパノラマ動画を撮る3つの方法](post:panorama-video-iphone)
 
 {{appstore}}

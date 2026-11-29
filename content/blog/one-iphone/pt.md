@@ -56,5 +56,6 @@ Se você aproximou demais ou de menos na hora de gravar, dá para corrigir depoi
 
 - [Primeiros passos com o panovi — até o seu primeiro vídeo](post:first-video)
 - [Paisagens de viagem, tão amplas quanto você viu — 6 dicas para usar em viagens](post:travel-scenery)
+- [3 jeitos de gravar vídeo panorâmico no iPhone](post:panorama-video-iphone)
 
 {{appstore}}

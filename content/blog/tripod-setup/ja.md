@@ -53,5 +53,7 @@ iPhoneは磁石でパチッと着くので、現場での載せ外しも一瞬�
 
 - [はじめての panovi — 最初の1本を撮るまで](post:first-video)
 - [2台目は借りたiPhoneで。貸すときは「アクセスガイド」で安心](home:#lend)
+- [サッカーの試合で三脚を置く場所](post:whole-match)
+- [発表会で三脚を置く場所](post:recital)
 
 {{appstore}}

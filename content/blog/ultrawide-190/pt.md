@@ -74,5 +74,6 @@ Não. O preço e o tempo de gravação são os mesmos do jeito normal com dois i
 
 - [Como posicionar para uma emenda perfeita — o tripé e o segredo do “V”](post:tripod-setup)
 - [Primeiros passos com o panovi — até o seu primeiro vídeo](post:first-video)
+- [3 jeitos de gravar vídeo panorâmico no iPhone](post:panorama-video-iphone)
 
 {{appstore}}

@@ -20,6 +20,8 @@ Con panovi, grabas un partido de fútbol entero, con las dos porterías en la im
 
 Esta guía muestra cómo grabar un partido de principio a fin con el trípode fijo. Sirve también para rugby y otros deportes de campo.
 
+¿No sabes con qué grabar? Mira “[¿Con qué grabar un partido de fútbol infantil? Comparación de cámaras](post:soccer-camera)”.
+
 ## Ubicación: en la prolongación de la línea de medio campo, lo más alto posible
 
 - Si pones el trípode **en la prolongación de la línea de medio campo**, las dos porterías quedan dentro de forma equilibrada

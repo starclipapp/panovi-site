@@ -74,5 +74,6 @@ No. El precio y el tiempo de grabación son los mismos que con la forma normal d
 
 - [Cómo colocarlos para una unión limpia — el trípode y la forma de V](post:tripod-setup)
 - [Tu primer video con panovi — paso a paso](post:first-video)
+- [3 formas de grabar video panorámico con iPhone](post:panorama-video-iphone)
 
 {{appstore}}

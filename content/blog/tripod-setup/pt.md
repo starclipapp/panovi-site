@@ -53,5 +53,7 @@ Só isso já deixa a emenda muito menos visível.
 
 - [Primeiros passos com o panovi — até o seu primeiro vídeo](post:first-video)
 - [O segundo iPhone pode ser emprestado. Ao emprestar, use o Acesso Guiado](home:#lend)
+- [Onde colocar o tripé num jogo de futebol](post:whole-match)
+- [Onde colocar o tripé numa apresentação](post:recital)
 
 {{appstore}}

@@ -33,7 +33,8 @@ blog/ ほか各言語の一覧・feed.xml、sitemap.xml、トップページの�
    image: /img/hero.jpg      一覧とSNSで使う画像（サイトにあるファイル）
    order: 5                  入門の順番（start のときだけ意味がある。1 が「まずはここから」）
    draft: no                 yes なら日付が来ても出さない
-   top: 1                    トップの「ガイド」に入門の次に出す順番（任意。今は whole-match=1・recital=2・soccer-camera=3・ultrawide-190=4。カードは6枚で、残りの1枚以上は新しい順）
+   top: 1                    トップの「ガイド」に入門の次に出す順番（任意。今は whole-match=1・recital=2・soccer-camera=3・ultrawide-190=4・panorama-video-iphone=5。カードは6枚で、残りの1枚以上は新しい順）
+   hub: yes                  分類の中心の記事（任意）。同じ分類のほかの記事の「次に読む」の1本目にいつも出る（今は sports=whole-match・start=first-video）
    langs: ja                 出す言語（任意。無ければ4言語）。ja だけの記事は ja.md だけでよく、ほかの言語の一覧・RSS・トップ・llms.txt には出ない。ほかの言語からの post: リンクは文字だけになる
    ```
 

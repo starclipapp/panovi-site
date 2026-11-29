@@ -53,5 +53,7 @@ That alone makes the seam much less noticeable.
 
 - [Getting started with panovi — shooting your first video](post:first-video)
 - [Borrow a second iPhone. When lending yours, use Guided Access for peace of mind](home:#lend)
+- [Where to put the tripod at a soccer match](post:whole-match)
+- [Where to put the tripod at a recital](post:recital)
 
 {{appstore}}

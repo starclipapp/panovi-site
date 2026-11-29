@@ -252,6 +252,8 @@ class Post:
         self.order = int(meta.get("order", "999"))
         # トップの「ガイド」に入門の次に必ず出す順番（任意。1 が先）。公開日までは出ない
         self.top = int(meta.get("top", "0"))
+        # 分類の中心の記事（任意。hub: yes）。同じ分類のほかの記事の「次に読む」に、いつも1本目として出る
+        self.hub = meta.get("hub", "no").lower() in ("yes", "true", "1")
         self.modified = None
         self.draft = meta.get("draft", "no").lower() in ("yes", "true", "1")
         # 書き直した日（任意）。無ければ公開日。構造化データの dateModified に使う
@@ -750,9 +752,10 @@ def article_page(p, lang, posts, published, today):
     # 本文の中に同じ画像があるとき・本文が動画で始まるときは、上に重ねて出さない（顔の写真は一覧と SNS 用）
     hero = (f'<figure class="hero-img"><img src="{esc(p.image)}" alt="{esc(p.alt(lang))}"></figure>'
             if p.image and f'src="{esc(p.image)}"' not in body_html and not body_html.startswith('<figure class="vid">') else "")
-    # 次に読む: 同じ分類 → ほかの記事、新しい順に3本
+    # 次に読む: 同じ分類の中心の記事（hub: yes）を1本目に → 同じ分類 → ほかの記事、新しい順。あわせて3本
+    # 記事がふえても、中心の記事へのリンクがどの記事からも消えないようにする
     others = [q for q in posts if q.slug != p.slug]
-    others.sort(key=lambda q: (q.category != p.category, -q.date.toordinal()))
+    others.sort(key=lambda q: (not (q.hub and q.category == p.category), q.category != p.category, -q.date.toordinal()))
     more = "".join(card(q, lang, flag=status_flag(q, lang, today)) for q in others[:3])
     more_html = (f'<section class="col more"><h2>{esc(u["latest"])}</h2><div class="cards">{more}</div></section>'
                  if more else "")
@@ -941,6 +944,32 @@ def feed(lang, posts):
 """
 
 
+# トップの「ガイド」の下の「サッカーの試合を撮る」。文字はねらう検索語を入れて短く。ほかの会社の名前は入れない
+SOCCER_GROUP = {
+    "ja": {"h": "サッカーの試合を撮る", "links": [
+        ("whole-match", "少年サッカーの試合を三脚でまるごと撮る"),
+        ("soccer-camera", "サッカーの試合撮影、何で撮る？ カメラ比べ"),
+        ("watch-and-cheer", "置いたまま撮って、試合は自分の目で応援する"),
+        ("film-whole-zoom-later", "自動で追いかけるカメラがなくても、試合は撮れる"),
+        ("soccer-video-tips", "少年サッカーの試合、スマホでどう撮る？"),
+        ("team-match-record", "撮影当番も試合を見られる、チームでの記録"),
+        ("match-replay", "長い試合の動画から、わが子のプレーを見つける"),
+    ]},
+    "en": {"h": "Filming a soccer match", "links": [
+        ("whole-match", "Film a whole youth soccer match from a tripod"),
+        ("soccer-camera", "What to film a soccer match with: cameras compared"),
+    ]},
+    "pt": {"h": "Filmar um jogo de futebol", "links": [
+        ("whole-match", "Filmar um jogo de futebol infantil inteiro no tripé"),
+        ("soccer-camera", "Qual câmera usar para filmar futebol: comparação"),
+    ]},
+    "es": {"h": "Grabar un partido de fútbol", "links": [
+        ("whole-match", "Grabar un partido de fútbol infantil completo con trípode"),
+        ("soccer-camera", "¿Con qué grabar un partido de fútbol? Comparación de cámaras"),
+    ]},
+}
+
+
 def latest_block(lang, posts):
     """トップページに差し込む「ガイド」の節（入門1本＋top の記事＋新しい順。あわせて6本・パソコンで3列×2段）。"""
     u = UI[lang]
@@ -955,12 +984,19 @@ def latest_block(lang, posts):
     items = "".join(
         f'<a class="bl-card" href="{blog_path(lang, p.slug)}"><span class="bl-cat">{esc(CAT[p.category][lang])}</span>'
         f'<b>{esc(p.title(lang))}</b></a>' for p in pick[:6])
+    # 「サッカーの試合を撮る」のまとまり: よく検索される言葉の入った短い文字で、サッカーの記事へ（公開済みのものだけ）
+    have = {p.slug for p in posts}
+    group = SOCCER_GROUP[lang]
+    links = "".join(f'<li><a href="{blog_path(lang, slug)}">{esc(text)}</a></li>'
+                    for slug, text in group["links"] if slug in have)
+    soccer = (f'<div class="bl-group"><h3>{esc(group["h"])}</h3><ul>{links}</ul></div>' if links else "")
     return f"""<section class="sec" id="guides">
   <div class="col">
     <span class="eyebrow">guides</span>
     <h2>{esc(u['latest'])}</h2>
     <p class="body">{esc(u['latest_lead'])}</p>
     <div class="bl-list">{items}</div>
+    {soccer}
     <div class="links"><a class="btn btn-line" href="{blog_path(lang)}">{esc(u['latest_more'])}</a></div>
   </div>
   <style>.bl-list{{display:grid;gap:14px;margin-top:34px;grid-template-columns:1fr}}
@@ -970,7 +1006,12 @@ def latest_block(lang, posts):
     text-decoration:none;background:var(--ink2);transition:border-color .2s}}
   .bl-card:hover{{border-color:var(--green)}}
   .bl-cat{{font-size:11.5px;letter-spacing:.08em;color:var(--green)}}
-  .bl-card b{{font-size:16.5px;line-height:1.55}}</style>
+  .bl-card b{{font-size:16.5px;line-height:1.55}}
+  .bl-group{{margin-top:30px;padding:22px 24px;border:1px solid var(--rule);border-radius:14px}}
+  .bl-group h3{{font-size:17px;margin:0 0 10px}}
+  .bl-group ul{{list-style:none;margin:0;padding:0;display:grid;gap:4px 28px;grid-template-columns:1fr}}
+  @media (min-width:620px){{.bl-group ul{{grid-template-columns:repeat(2,1fr)}}}}
+  .bl-group a{{display:block;padding:8px 0;font-size:15.5px;line-height:1.5;color:var(--green)}}</style>
 </section>"""
 
 

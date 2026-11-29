@@ -56,5 +56,6 @@ Zoomed in too far or not far enough while shooting? You can fix it afterward. pa
 
 - [Getting started with panovi — shooting your first video](post:first-video)
 - [Keep the view as wide as you saw it — 6 tips for using panovi on your travels](post:travel-scenery)
+- [3 ways to shoot panoramic video on iPhone](post:panorama-video-iphone)
 
 {{appstore}}

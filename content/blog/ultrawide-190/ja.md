@@ -74,5 +74,6 @@ iPhone でいちばん広く写るのは超広角レンズで、それでも約1
 
 - [きれいにつながる置き方 — 三脚と「ハの字」のコツ](post:tripod-setup)
 - [はじめての panovi — 最初の1本を撮るまで](post:first-video)
+- [iPhone でパノラマ動画を撮る3つの方法](post:panorama-video-iphone)
 
 {{appstore}}

@@ -74,5 +74,6 @@ No. Pricing and recording time are the same as with the usual two-iPhone setup. 
 
 - [Placing your iPhones for a clean stitch — the tripod and the shallow V](post:tripod-setup)
 - [Getting started with panovi — shooting your first video](post:first-video)
+- [3 ways to shoot panoramic video on iPhone](post:panorama-video-iphone)
 
 {{appstore}}
