@@ -81,7 +81,7 @@ def main_table(lang):
         # en はもとから国を指定しない形（2026-11-28）。jp の形が残っていたら0回で止まる
         (APPSTORE_JP, APPSTORE_ANY, 0),
         ("/viewer/en/guide.html", f"/viewer/{d}/guide.html", 1),
-        ("/viewer/en/", f"/viewer/{d}/", 3),
+        ("/viewer/en/", f"/viewer/{d}/", 4),
         ("/en/privacy/", f"/{d}/privacy/", 1),
         ('<script src="/viewer.js?v=20261108"></script>', '<script src="/viewer.js?v=20261108"></script>', 1),
     ] + [x for x in MAIN_TEXT]
@@ -334,6 +334,7 @@ MAIN_TEXT = [
     T('<p class="xp-note">A real stitched view from Mt. Kintoki: 4008×1356, about 16 seconds, muted.</p>',
       '<p class="xp-note">Vista real do Monte Kintoki, já juntada: 4008×1356, cerca de 16 segundos, sem som.</p>',
       '<p class="xp-note">Vista real unida desde el monte Kintoki: 4008×1356, unos 16 segundos, sin sonido.</p>'),
+    T('title="panovi viewer">Zoom viewer</a>', 'title="panovi viewer">Ver com zoom</a>', 'title="panovi viewer">Ver con zoom</a>'),
     T(">Explore freely (panovi viewer)</a>", ">Explorar à vontade (panovi viewer)</a>", ">Explorar libremente (panovi viewer)</a>"),
     T(">How the viewer works</a>", ">Como usar o visualizador</a>", ">Cómo usar el visor</a>"),
     # 03
@@ -479,8 +480,8 @@ def privacy_table(lang):
     return [
         ('<html lang="en">', f'<html lang="{code}">', 1),
         (L.others("privacy", "en"), L.others("privacy", code), 1),
-        ('<header class="topbar"><a class="logo" href="/en/">panovi</a><nav><a href="/en/#price">Pricing</a><a href="/en/blog/">Guides</a><a href="/en/faq/">FAQ</a></nav></header>',
-         f'<header class="topbar"><a class="logo" href="/{d}/">panovi</a><nav><a href="/{d}/#price">{PRICE_WORD[lang]}</a><a href="/{d}/blog/">{GUIDES_WORD[lang]}</a><a href="/{d}/faq/">FAQ</a></nav></header>', 1),
+        ('<header class="topbar"><a class="logo" href="/en/">panovi</a><nav><a href="/en/#price">Pricing</a><a href="/en/blog/">Guides</a><a href="/en/faq/">FAQ</a><a href="/viewer/en/" title="panovi viewer">Zoom viewer</a></nav></header>',
+         f'<header class="topbar"><a class="logo" href="/{d}/">panovi</a><nav><a href="/{d}/#price">{PRICE_WORD[lang]}</a><a href="/{d}/blog/">{GUIDES_WORD[lang]}</a><a href="/{d}/faq/">FAQ</a><a href="/viewer/{d}/" title="panovi viewer">' + {"pt": "Ver com zoom", "es": "Ver con zoom"}[lang] + '</a></nav></header>', 1),
         ('<a href="https://panovi.app/en/">About the app</a>',
          f'<a href="https://panovi.app/{d}/">' + {"pt": "Sobre o app", "es": "Acerca de la app"}[lang] + "</a>", 1),
         ("https://policies.google.com/technologies/partner-sites",
