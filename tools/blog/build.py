@@ -563,6 +563,8 @@ a{color:var(--green)}
 @media(max-width:360px){.nav-in,.nav-links{gap:6px}.nav-read a{padding:5px 8px;font-size:12px}.nv-pre{display:none}.nav-menu summary{width:40px;height:40px}.nav-in .btn-sm{padding:0 13px}}
 @media(max-width:600px){.brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 """ + L.LANG_MENU_CSS + L.MENU_CSS + L.SNS_CSS + """
+.follow-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:0 0 30px;font-size:13px;color:var(--dim)}
+
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:999px;
   text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
 .btn-fill{background:var(--green);color:#042a20}
@@ -697,6 +699,15 @@ def lang_links(paths, cur):
     return f'<span class="foot-lang" role="group" aria-label="{UI[cur]["lang"]}">{links}</span>'
 
 
+FOLLOW_WORD = {"ja": "panovi の最新を見る", "en": "More from panovi", "pt": "Mais do panovi", "es": "Más de panovi"}
+
+
+def follow_line(lang):
+    """記事の終わり（共有ボタンの下）の1行: YouTube で見る・X でフォロー。押された数は consent.js の sns_click（placement=sns-post）。"""
+    return (f'<div class="col follow-line" data-place="sns-post"><span>{esc(FOLLOW_WORD[lang])}</span>'
+            f'{L.sns_buttons(LANGS[lang][0], long=True)}</div>\n')
+
+
 def page(lang, *, title, desc, path, paths, image, body, og_type="website", extra_head="", scripts="", keywords=None,
          menu_paths=None):
     u = UI[lang]
@@ -744,7 +755,8 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
 <main>
 {body}
 </main>
-<footer class="col foot">
+<div class="col share" data-share></div>
+{follow_line(lang) if og_type == "article" else ""}<footer class="col foot">
   <span>© 2026 panovi</span>
   <span>{esc(u['foot_note'])}</span>
   <a href="{home}">panovi</a>
@@ -758,6 +770,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
   {lang_links(paths, lang)}
 </footer>
 {L.LANG_MENU_JS}
+<script src="/share.js?v=20261202" defer></script>
 {scripts}</body>
 </html>
 """

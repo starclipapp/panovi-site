@@ -1,0 +1,117 @@
+/* 共有ボタン（全ページ共通）。ページには置き場所と読み込みだけを書く:
+     <div class="share" data-share></div>
+     <script src="/share.js?v=20261202" defer></script>
+   - SNS の読み込み用スクリプトは使わない。ボタンはただのリンク（速さ・プライバシーのため）
+   - 共有する URL は <link rel="canonical">（無ければ今の URL から ?・# を外したもの）、題は <title>
+   - 言葉は <html lang> で切りかえる（ja・en・pt・es）
+   - Instagram はウェブから直接共有できないので、端末の共有シート（navigator.share）を出すボタンにする（使える端末だけ）
+   - 押されたら GA に share の出来事を送る（GA の設定は変えない。consent.js が読み込んだときだけ届く）
+   見た目もここで一緒に入れる（CSS を別のファイルにしない）。色はまわりの文字色に合わせる。 */
+(function () {
+  var L = {
+    ja: { head: "このページを共有", copy: "リンクをコピー", copied: "コピーしました", more: "Instagram など" },
+    en: { head: "Share this page", copy: "Copy link", copied: "Copied", more: "Instagram & more" },
+    pt: { head: "Compartilhar esta página", copy: "Copiar link", copied: "Link copiado", more: "Instagram e mais" },
+    es: { head: "Compartir esta página", copy: "Copiar enlace", copied: "Enlace copiado", more: "Instagram y más" }
+  };
+  var CSS =
+    ".share{flex-basis:100%;margin:0 auto;padding:22px 0 26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;line-height:1.4}" +
+    ".share[hidden]{display:none}" +
+    ".share-head{font-size:13px;opacity:.75;margin-right:2px}" +
+    ".share-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}" +
+    ".share-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 15px;" +
+    "border-radius:999px;border:1px solid currentColor;border-color:rgba(127,127,127,.45);background:transparent;" +
+    "color:inherit;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;" +
+    "transition:border-color .2s,background .2s}" +
+    ".share-btn:hover,.share-btn:focus-visible{border-color:currentColor;background:rgba(127,127,127,.12)}" +
+    ".share-btn svg{width:15px;height:15px;flex:none}" +
+    ".share-btn[data-done]{border-color:#00c878}" +
+    "@media(max-width:420px){.share-btn{padding:0 13px;font-size:13px}}";
+
+  // 線だけの小さな印（ブランドのロゴは使わない）
+  var LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+  var MORE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+
+  function lang() {
+    var l = (document.documentElement.getAttribute("lang") || "ja").slice(0, 2).toLowerCase();
+    return L[l] ? l : "en";
+  }
+  function pageUrl() {
+    var c = document.querySelector('link[rel="canonical"]');
+    if (c && /^https?:\/\//.test(c.href)) return c.href;
+    return location.origin + location.pathname;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function track(method) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "share", { method: method, content_type: "page", item_id: location.pathname });
+    }
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, ng) {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy") ? ok() : ng(); } catch (e) { ng(e); }
+      document.body.removeChild(t);
+    });
+  }
+
+  function render(box) {
+    var t = L[lang()], url = pageUrl(), title = document.title, u = encodeURIComponent(url), ti = encodeURIComponent(title);
+    var by = {
+      x: ["x", "X", "https://x.com/intent/tweet?text=" + ti + "&url=" + u],
+      line: ["line", "LINE", "https://social-plugins.line.me/lineit/share?url=" + u],
+      facebook: ["facebook", "Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u],
+      threads: ["threads", "Threads", "https://www.threads.net/intent/post?text=" + encodeURIComponent(title + " " + url)],
+      reddit: ["reddit", "Reddit", "https://www.reddit.com/submit?url=" + u + "&title=" + ti]
+    };
+    // 並び: 日本語は LINE を前に、ほかの言語は Reddit を前に（よく使われる順）
+    var order = lang() === "ja" ? ["x", "line", "facebook", "threads", "reddit"] : ["x", "reddit", "facebook", "threads", "line"];
+    var links = order.map(function (k) { return by[k]; });
+    var h = '<span class="share-head">' + esc(t.head) + '</span><ul class="share-list">';
+    links.forEach(function (k) {
+      h += '<li><a class="share-btn" data-share-to="' + k[0] + '" href="' + esc(k[2]) +
+        '" target="_blank" rel="noopener noreferrer">' + k[1] + "</a></li>";
+    });
+    if (navigator.share) h += '<li><button class="share-btn" type="button" data-share-to="device">' + MORE + esc(t.more) + "</button></li>";
+    h += '<li><button class="share-btn" type="button" data-share-to="copy">' + LINK + '<span>' + esc(t.copy) + "</span></button></li></ul>";
+    box.innerHTML = h;
+    if (!box.getAttribute("aria-label")) box.setAttribute("aria-label", t.head);
+    box.setAttribute("role", "group");
+
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-share-to]");
+      if (!b) return;
+      var to = b.getAttribute("data-share-to");
+      if (to === "device") {
+        navigator.share({ title: title, url: url }).then(function () { track("device"); }, function () {});
+      } else if (to === "copy") {
+        copy(url).then(function () {
+          var s = b.querySelector("span");
+          s.textContent = t.copied; b.setAttribute("data-done", "");
+          setTimeout(function () { s.textContent = t.copy; b.removeAttribute("data-done"); }, 2000);
+          track("copy");
+        }, function () { window.prompt(t.copy, url); });
+      } else {
+        track(to);
+      }
+    });
+  }
+
+  function init() {
+    var boxes = document.querySelectorAll("[data-share]");
+    if (!boxes.length) return;
+    if (!document.getElementById("share-css")) {
+      var st = document.createElement("style");
+      st.id = "share-css"; st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    for (var i = 0; i < boxes.length; i++) render(boxes[i]);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
