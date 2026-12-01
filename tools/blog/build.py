@@ -92,6 +92,45 @@ CAT = {
     "news":     {"ja": "新機能・お知らせ", "en": "What’s new", "pt": "Novidades", "es": "Novedades"},
 }
 
+# 分類ごとのページ（/blog/<分類>/）の題とリード。記事が2本以上ある言語だけ作る
+CAT_PAGE = {
+    "sports": {
+        "ja": ("サッカー・スポーツの試合を撮る", "少年サッカーの試合を、iPhone 2台を三脚に置いたまま両ゴールまで撮る方法と、撮ったあとの見方。置き場所・カメラ選び・チームでの共有までまとめました。"),
+        "en": ("Filming soccer and sports matches", "How to film a whole youth soccer match with two iPhones left on a tripod, goal to goal — where to set up, what to film with, and how to watch it afterward."),
+        "pt": ("Filmar jogos de futebol e esportes", "Como filmar um jogo de futebol infantil inteiro com dois iPhones parados no tripé, de gol a gol: onde posicionar, o que usar e como assistir depois."),
+        "es": ("Grabar partidos de fútbol y deportes", "Cómo grabar un partido de fútbol infantil completo con dos iPhone fijos en un trípode, de portería a portería: dónde colocarlos, con qué grabar y cómo verlo después."),
+    },
+    "start": {
+        "ja": ("はじめての panovi — 使い方の基本", "panovi（パノビ）で最初の1本を撮るまで。2台のつなぎ方、三脚の置き方、iPhoneの貸し借り、パノラマ動画の撮り方の基本をまとめました。"),
+        "en": ("Getting started with panovi", "Everything for your first video: connecting two iPhones, setting up the tripod, borrowing a second iPhone, and the basics of panoramic video."),
+        "pt": ("Primeiros passos com o panovi", "Tudo para o seu primeiro vídeo: conectar dois iPhones, montar o tripé, pedir um iPhone emprestado e o básico do vídeo panorâmico."),
+        "es": ("Primeros pasos con panovi", "Todo para tu primer video: conectar dos iPhone, preparar el trípode, pedir prestado un iPhone y lo básico del video panorámico."),
+    },
+    "everyday": {
+        "ja": ("運動会・発表会・普段の記録", "運動会や発表会、子どもの普段の一場面を、端から端まで残す撮り方。客席からの置き場所や、短い演目が続く日のコツなど。"),
+        "en": ("Sports days, recitals and everyday moments", "How to keep the whole scene at school events, recitals and everyday moments, and where to set up from the audience."),
+        "pt": ("Eventos da escola, apresentações e o dia a dia", "Como guardar a cena inteira em eventos da escola, apresentações e momentos do dia a dia, e onde posicionar o tripé na plateia."),
+        "es": ("Festivales, presentaciones y el día a día", "Cómo guardar toda la escena en festivales escolares, presentaciones y momentos del día a día, y dónde poner el trípode desde el público."),
+    },
+    "tips": {
+        "ja": ("撮影のコツ", "旅行の景色など、panovi（パノビ）でもっと広く、きれいに撮るためのコツ。"),
+        "en": ("Shooting tips", "Tips for shooting wider and cleaner with panovi, from travel views and more."),
+        "pt": ("Dicas de gravação", "Dicas para gravar mais amplo e mais bonito com o panovi, de paisagens de viagem e mais."),
+        "es": ("Consejos para grabar", "Consejos para grabar más amplio y más limpio con panovi, desde paisajes de viaje y más."),
+    },
+    "news": {
+        "ja": ("新機能・お知らせ", "panovi（パノビ）の新しい機能と、お知らせ。iPhone 1台で撮る、2台で約190度など。"),
+        "en": ("What’s new in panovi", "New features and announcements, such as shooting with one iPhone and about 190° with two."),
+        "pt": ("Novidades do panovi", "Novos recursos e avisos, como gravar com um iPhone só e cerca de 190° com dois."),
+        "es": ("Novedades de panovi", "Nuevas funciones y avisos, como grabar con un solo iPhone y cerca de 190° con dos."),
+    },
+}
+CAT_UI = {"ja": ("分類ごとに見る", "まずはこの記事", "{}の記事をすべて見る →"),
+          "en": ("Browse by topic", "Start with this", "See all {} guides →"),
+          "pt": ("Ver por tema", "Comece por este", "Ver todos os guias de {} →"),
+          "es": ("Ver por tema", "Empieza por este", "Ver todas las guías de {} →")}
+CAT_MIN = 2  # 記事がこの本数より少ない分類はページを作らない（中身の薄いページにしない）
+
 # 画面の決まり文句
 UI = {
     "ja": {
@@ -190,6 +229,27 @@ def fmt_date(d, lang):
 def blog_path(lang, slug=None):
     p = LANGS[lang][1] + "blog/"
     return p + f"{slug}/" if slug else p
+
+
+def cat_path(lang, cat):
+    return blog_path(lang) + f"{cat}/"
+
+
+def cat_pages(by_lang):
+    """言語ごとに、ページを作る分類 → その分類の記事（中心の記事を先頭に、あとは新しい順）。"""
+    out = {}
+    for lg, posts in by_lang.items():
+        out[lg] = {}
+        for c in CATEGORIES:
+            ps = [p for p in posts if p.category == c]
+            if len(ps) < CAT_MIN:
+                continue
+            if c == "start":
+                ps.sort(key=lambda p: (not p.hub, p.order, -p.date.toordinal()))
+            else:
+                ps.sort(key=lambda p: (not p.hub, -p.date.toordinal()))
+            out[lg][c] = ps
+    return out
 
 
 def company_path(lang):
@@ -514,6 +574,11 @@ a{color:var(--green)}
 .head h1{font-size:clamp(30px,5vw,50px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
 .head p{margin-top:14px;max-width:36em;color:var(--dim);font-size:clamp(15px,1.7vw,17px)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 30px}
+a.chip{text-decoration:none}
+a.chip:hover{background:rgba(0,249,148,.12)}
+.catlinks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:-50px 0 90px;font-size:14px}
+.catlinks span{color:var(--dim)}
+.catlinks a{color:var(--green)}
 .filters button{background:transparent;border:1px solid var(--rule);color:var(--paper);padding:6px 15px;
   border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#042a20;font-weight:700}
@@ -758,13 +823,15 @@ def json_ld(p, lang, faq=()):
             + faq_ld([(strip_tags(q), strip_tags(" ".join(a))) for q, a in faq if a]))
 
 
-def article_page(p, lang, posts, published, today):
+def article_page(p, lang, posts, published, today, cats=None):
     ctx = Ctx(lang, published, p.slug)
     body_html = render_body(p.text[lang][1], ctx)
     u = UI[lang]
     # 本文の中に同じ画像があるとき・本文が動画で始まるときは、上に重ねて出さない（顔の写真は一覧と SNS 用）
     hero = (f'<figure class="hero-img"><img src="{esc(p.image)}" alt="{esc(p.alt(lang))}"></figure>'
             if p.image and f'src="{esc(p.image)}"' not in body_html and not body_html.startswith('<figure class="vid">') else "")
+    chip = (f'<a class="chip" href="{cat_path(lang, p.category)}">{esc(CAT[p.category][lang])}</a>'
+            if p.category in (cats or {}).get(lang, {}) else f'<span class="chip">{esc(CAT[p.category][lang])}</span>')
     # 次に読む: 同じ分類の中心の記事（hub: yes）を1本目に → 同じ分類 → ほかの記事、新しい順。あわせて3本
     # 記事がふえても、中心の記事へのリンクがどの記事からも消えないようにする
     others = [q for q in posts if q.slug != p.slug]
@@ -774,7 +841,7 @@ def article_page(p, lang, posts, published, today):
                  if more else "")
     body = f"""<article class="col-n post">
   <p class="crumb"><a href="{blog_path(lang)}">← {esc(u['back'])}</a></p>
-  <div class="meta"><span class="chip">{esc(CAT[p.category][lang])}</span><time datetime="{p.date}">{fmt_date(p.date, lang)}</time>{status_flag(p, lang, today)}</div>
+  <div class="meta">{chip}<time datetime="{p.date}">{fmt_date(p.date, lang)}</time>{status_flag(p, lang, today)}</div>
   <h1>{esc(p.title(lang))}</h1>
   {hero}
   <div class="prose">
@@ -792,7 +859,7 @@ def article_page(p, lang, posts, published, today):
     return out, ctx.warnings
 
 
-def index_page(lang, posts, today):
+def index_page(lang, posts, today, catp=None):
     u = UI[lang]
     cats = [c for c in CATEGORIES if any(p.category == c for p in posts)]
     filters = (f'<button type="button" aria-pressed="true" data-cat="">{esc(u["all"])}</button>'
@@ -806,6 +873,9 @@ def index_page(lang, posts, today):
     if first:
         cards += card(first, lang, big=True, label=u["start_here"], flag=status_flag(first, lang, today))
     cards += "".join(card(p, lang, flag=status_flag(p, lang, today)) for p in rest)
+    catnav = "".join(f'<a href="{cat_path(lang, c)}">{esc(CAT[c][lang])}</a>' for c in (catp or {}).get(lang, {}))
+    catnav = (f'<nav class="catlinks" aria-label="{esc(CAT_UI[lang][0])}"><span>{esc(CAT_UI[lang][0])}</span>{catnav}</nav>'
+              if catnav else "")
     body = f"""<section class="col head">
   <h1>{esc(u['blog_title'])}</h1>
   <p>{esc(u['blog_lead'])}</p>
@@ -813,6 +883,7 @@ def index_page(lang, posts, today):
 <div class="col">
   <div class="filters" role="group">{filters}</div>
   <div class="cards">{cards}</div>
+  {catnav}
 </div>"""
     paths = {lg: blog_path(lg) for lg in LANGS}
     head = ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": u["blog_title"],
@@ -822,6 +893,33 @@ def index_page(lang, posts, today):
                    for i, p in enumerate(posts)]}}) + breadcrumb_ld(lang, [(u["nav"], paths[lang])])
     return page(lang, title=f"{u['blog_title']} | {u['suffix']}", desc=u["blog_desc"], path=paths[lang], paths=paths,
                 image=first.image if first else "", body=body, scripts=FILTER_JS, extra_head=head)
+
+
+def category_page(lang, cat, posts, cats, today):
+    u = UI[lang]
+    title, lead = CAT_PAGE[cat][lang]
+    first, rest = posts[0], posts[1:]
+    cards = card(first, lang, big=True, label=CAT_UI[lang][1], flag=status_flag(first, lang, today))
+    cards += "".join(card(p, lang, flag=status_flag(p, lang, today)) for p in rest)
+    others = "".join(f'<a href="{cat_path(lang, c)}">{esc(CAT[c][lang])}</a>' for c in cats[lang] if c != cat)
+    body = f"""<section class="col head">
+  <p class="crumb"><a href="{blog_path(lang)}">← {esc(u['back'])}</a></p>
+  <h1>{esc(title)}</h1>
+  <p>{esc(lead)}</p>
+</section>
+<div class="col">
+  <div class="cards">{cards}</div>
+  {f'<nav class="catlinks" aria-label="{esc(CAT_UI[lang][0])}"><span>{esc(CAT_UI[lang][0])}</span>{others}</nav>' if others else ''}
+</div>"""
+    paths = {lg: cat_path(lg, cat) for lg in LANGS if cat in cats[lg]}
+    menu = {lg: paths.get(lg, blog_path(lg)) for lg in LANGS}
+    head = ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+               "description": lead, "inLanguage": LANGS[lang][0], "url": SITE + paths[lang],
+               "mainEntity": {"@type": "ItemList", "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "url": SITE + blog_path(lang, p.slug), "name": p.title(lang)}
+                   for i, p in enumerate(posts)]}}) + breadcrumb_ld(lang, [(u["nav"], blog_path(lang)), (title, paths[lang])])
+    return page(lang, title=f"{title} | {u['suffix']}", desc=lead, path=paths[lang], paths=paths, menu_paths=menu,
+                image=first.image, body=body, extra_head=head, keywords=KEYWORDS[lang] + CAT_KEYWORDS[cat][lang])
 
 
 def company_page(lang):
@@ -983,7 +1081,7 @@ SOCCER_GROUP = {
 }
 
 
-def latest_block(lang, posts):
+def latest_block(lang, posts, cats=None):
     """トップページに差し込む「ガイド」の節（入門1本＋top の記事＋新しい順。あわせて6本・パソコンで3列×2段）。"""
     u = UI[lang]
     if not posts:
@@ -1002,7 +1100,9 @@ def latest_block(lang, posts):
     group = SOCCER_GROUP[lang]
     links = "".join(f'<li><a href="{blog_path(lang, slug)}">{esc(text)}</a></li>'
                     for slug, text in group["links"] if slug in have)
-    soccer = (f'<div class="bl-group"><h3>{esc(group["h"])}</h3><ul>{links}</ul></div>' if links else "")
+    allsp = (f'<p class="bl-all"><a href="{cat_path(lang, "sports")}">{esc(CAT_UI[lang][2].format(CAT["sports"][lang] if lang == "ja" else CAT["sports"][lang].lower()))}</a></p>'
+             if "sports" in (cats or {}).get(lang, {}) else "")
+    soccer = (f'<div class="bl-group"><h3>{esc(group["h"])}</h3><ul>{links}</ul>{allsp}</div>' if links else "")
     return f"""<section class="sec" id="guides">
   <div class="col">
     <span class="eyebrow">guides</span>
@@ -1024,7 +1124,9 @@ def latest_block(lang, posts):
   .bl-group h3{{font-size:17px;margin:0 0 10px}}
   .bl-group ul{{list-style:none;margin:0;padding:0;display:grid;gap:4px 28px;grid-template-columns:1fr}}
   @media (min-width:620px){{.bl-group ul{{grid-template-columns:repeat(2,1fr)}}}}
-  .bl-group a{{display:block;padding:8px 0;font-size:15.5px;line-height:1.5;color:var(--green)}}</style>
+  .bl-group a{{display:block;padding:8px 0;font-size:15.5px;line-height:1.5;color:var(--green)}}
+  .bl-group .bl-all{{margin:8px 0 0}}
+  .bl-group .bl-all a{{display:inline-block;font-size:14px;color:var(--paper)}}</style>
 </section>"""
 
 
@@ -1101,8 +1203,18 @@ def splice(text, start, end, new, where):
     return text[:i + len(start)] + "\n" + new + ("\n" if new else "") + text[j:]
 
 
-def sitemap_block(posts, has_faq=False, faq_date=None):
+def sitemap_block(posts, has_faq=False, faq_date=None, cats=None):
     out = []
+    for c in CATEGORIES:
+        paths = {lg: cat_path(lg, c) for lg in LANGS if c in (cats or {}).get(lg, {})}
+        if not paths:
+            continue
+        last = max(p.date for lg in paths for p in cats[lg][c])
+        alts = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{LANGS[lg][0]}" href="{SITE}{pp}"/>' for lg, pp in paths.items())
+        if "en" in paths:
+            alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}"/>'
+        for lg in paths:
+            out.append(f"  <url>\n    <loc>{SITE}{paths[lg]}</loc>\n    <lastmod>{last}</lastmod>\n{alts}\n  </url>")
     if has_faq:
         paths = {lg: faq_path(lg) for lg in LANGS}
         alts = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{LANGS[lg][0]}" href="{SITE}{pp}"/>' for lg, pp in paths.items())
@@ -1257,17 +1369,23 @@ def main():
     by_lang = {lg: [p for p in posts if lg in p.langs] for lg in LANGS}
     pub_lang = {lg: {p.slug for p in by_lang[lg]} for lg in LANGS}
 
+    cats = cat_pages(by_lang)
+    for p in all_posts:
+        if p.slug in CATEGORIES:
+            fail(f"{p.slug}: 分類のページと同じ名前の slug は使えない")
     written, warnings = set(), []
     for lg in LANGS:
         posts_lg = by_lang[lg]
+        for c, ps in cats[lg].items():
+            write(root, f"{cat_path(lg, c).lstrip('/')}index.html", category_page(lg, c, ps, cats, today), written)
         for p in posts_lg:
-            out, w = article_page(p, lg, posts_lg, pub_lang[lg], today)
+            out, w = article_page(p, lg, posts_lg, pub_lang[lg], today, cats)
             warnings += w
             write(root, f"{blog_path(lg, p.slug).lstrip('/')}index.html", out, written)
-        write(root, f"{blog_path(lg).lstrip('/')}index.html", index_page(lg, posts_lg, today), written)
+        write(root, f"{blog_path(lg).lstrip('/')}index.html", index_page(lg, posts_lg, today, cats), written)
         write(root, f"{blog_path(lg).lstrip('/')}feed.xml", feed(lg, posts_lg), written)
         home = (root / HOME_FILE[lg]).read_text(encoding="utf-8")
-        home = splice(home, "<!-- blog:latest:start -->", "<!-- blog:latest:end -->", latest_block(lg, posts_lg), HOME_FILE[lg])
+        home = splice(home, "<!-- blog:latest:start -->", "<!-- blog:latest:end -->", latest_block(lg, posts_lg, cats), HOME_FILE[lg])
         home = post_links(lg, home, posts_lg)
         home = splice(home, "<!-- seo:start -->", "<!-- seo:end -->", home_seo(lg, home), HOME_FILE[lg])
         write(root, HOME_FILE[lg], home, written)
@@ -1283,7 +1401,7 @@ def main():
     seo_pass(root, written)
     sm = root / "sitemap.xml"
     write(root, "sitemap.xml", splice(sm.read_text(encoding="utf-8"), "<!-- blog:start -->", "<!-- blog:end -->",
-                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None), "sitemap.xml"), written)
+                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats), "sitemap.xml"), written)
     remove_stale(root, written)
     check_links(root, written)
 

@@ -34,7 +34,7 @@ blog/ ほか各言語の一覧・feed.xml、sitemap.xml、トップページの�
    order: 5                  入門の順番（start のときだけ意味がある。1 が「まずはここから」）
    draft: no                 yes なら日付が来ても出さない
    top: 1                    トップの「ガイド」に入門の次に出す順番（任意。今は whole-match=1・recital=2・soccer-camera=3・ultrawide-190=4・panorama-video-iphone=5。カードは6枚で、残りの1枚以上は新しい順）
-   hub: yes                  分類の中心の記事（任意）。同じ分類のほかの記事の「次に読む」の1本目にいつも出る（今は sports=whole-match・start=first-video）
+   hub: yes                  分類の中心の記事（任意）。同じ分類のほかの記事の「次に読む」の1本目にいつも出る（今は sports=whole-match・start=first-video）。分類のページ（/blog/sports/ など）でも先頭に大きく出る
    langs: ja                 出す言語（任意。無ければ4言語）。ja だけの記事は ja.md だけでよく、ほかの言語の一覧・RSS・トップ・llms.txt には出ない。ほかの言語からの post: リンクは文字だけになる
    ```
 
@@ -99,6 +99,7 @@ keywords: 検索語をカンマ区切りで（任意。言語ごとの基本語�
   | `viewer:` / `viewer:guide` | その言語の panovi viewer / その使い方 |
   | `https://…` | そのまま（Amazon は自動で `sponsored`） |
 
+- 分類のページ `/blog/<分類>/`（4言語）は、その言語で公開ずみの記事が2本以上ある分類だけ自動で作る。題とリードは build.py の `CAT_PAGE`。記事の上の分類の札・ブログ一覧の下・トップの「サッカーの試合を撮る」からリンクする。slug に分類の名前（sports など）は使えない
 - トップページから記事へリンクしたいときは、`index.html` と `en/index.html` の置きたい場所に
   `<!-- blog:post:<slug>:start --><!-- blog:post:<slug>:end -->` を書く。公開されると生成器が4言語で
   「くわしい手順：記事の題 →」のリンクを入れる（公開前は空なので、予約中の記事でも先に置いておける）
