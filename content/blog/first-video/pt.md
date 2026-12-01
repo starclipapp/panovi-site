@@ -10,11 +10,11 @@ O panovi é um app que transforma as imagens da esquerda e da direita em um só 
 
 ## Do que você precisa
 
-- **Dois iPhones** (iOS 18 ou posterior). Podem ser modelos diferentes. O app escolhe uma lente que os dois tenham
+- **Dois iPhones** (iOS 18 ou posterior). Podem ser modelos diferentes. O app escolhe uma lente que os dois tenham (com os dois na ultra-angular, dá para gravar até cerca de 190° — veja “[Cerca de 190° com dois iPhones](post:ultrawide-190)”)
 - **Um tripé e um suporte para prender os dois lado a lado**. Mostramos tudo com fotos em “[Como posicionar para uma emenda perfeita](post:tripod-setup|home:#tripod)”
 - O segundo pode ser o iPhone de alguém da família ou de um amigo. Gravar e transferir é grátis, então a pessoa só precisa instalar o app gratuito. Não é preciso ter a mesma Conta Apple
 
-> **Quer testar primeiro com um iPhone só?** O app traz vídeos de exemplo. Antes de arrumar o segundo iPhone, você já pode ver como fica o resultado quando dois são unidos.
+> **Quer testar primeiro com um iPhone só?** O app traz vídeos de exemplo. Antes de arrumar o segundo iPhone, você já pode ver como fica o resultado quando dois são unidos. Para gravar com um iPhone só, também existe o “[Gravar com um iPhone](post:one-iphone)”.
 
 ## 1. Conecte os dois iPhones
 

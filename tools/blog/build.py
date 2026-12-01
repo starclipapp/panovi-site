@@ -366,6 +366,15 @@ def cta(lang, slug, place=""):
             f'<a class="btn btn-fill" href="{appstore(lang)}" data-appstore="{esc(slug)}">{esc(u["cta_btn"])}</a></aside>')
 
 
+# 記事の「よくある質問」の終わりに、FAQ のページへの1行（記事と FAQ を本文でつなぐ）
+FAQ_MORE = {"ja": "ほかの質問は「よくある質問」のページへ →", "en": "More questions? See the full FAQ →",
+            "pt": "Mais dúvidas? Veja todas as perguntas frequentes →", "es": "¿Más dudas? Mira todas las preguntas frecuentes →"}
+
+
+def faq_more_line(lang):
+    return f'<p class="faq-more"><a href="{faq_path(lang)}">{esc(FAQ_MORE[lang])}</a></p>'
+
+
 def render_body(md, ctx):
     joiner = "" if ctx.lang == "ja" else " "
     out = []
@@ -416,6 +425,8 @@ def render_body(md, ctx):
             if ctx.in_faq:
                 ctx.faq.append([first[4:].strip(), []])
         elif first.startswith("## "):
+            if ctx.in_faq and not ctx.faq_all:
+                out.append(faq_more_line(ctx.lang))
             hid = anchor(first[3:], ctx.ids)
             ctx.toc.append((hid, first[3:].strip()))
             out.append(f'<h2 id="{hid}">{inline(first[3:], ctx)}</h2>')
@@ -452,6 +463,8 @@ def render_body(md, ctx):
         # 未公開の記事へのリンクだけの箇条書きは出さない（out が増えない）ので、前の段落を二重に入れない
         if ctx.in_faq and ctx.faq and not first.startswith("#") and len(out) > n_out:
             ctx.faq[-1][1].append(out[-1])
+    if ctx.in_faq and not ctx.faq_all:
+        out.append(faq_more_line(ctx.lang))
     return "\n".join(out)
 
 

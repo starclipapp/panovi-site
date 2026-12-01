@@ -1,7 +1,7 @@
 ---
 title: Frequently asked questions
 description: Common questions about panovi, the panoramic video app for iPhone — what you need, how to shoot, pricing, and what to do when something doesn't work.
-updated: 2026-11-28
+updated: 2026-12-01
 keywords: panoramic video app, panorama video iPhone, panoramic video with two iPhones, film whole soccer match fixed camera, record school sports day, record whole school play, ultra wide video iPhone, 360 camera alternative
 ---
 
@@ -13,7 +13,7 @@ panovi is an iPhone app that turns the left and right footage from two iPhones, 
 
 ### Can I shoot a panoramic video on iPhone?
 
-Yes. The iPhone camera's Pano mode makes a still photo, but with panovi you get a panoramic video where people and clouds keep moving. For a detailed comparison of the ways to do it, see “[How do you shoot a panoramic video on iPhone?](post:panorama-video-iphone)”.
+Yes. The iPhone camera's Pano mode makes a still photo, but with panovi you get a panoramic video where people and clouds keep moving. For a detailed comparison of the ways to do it, see “[How do you shoot a panoramic video on iPhone?](post:panorama-video-iphone)”. With Ultra Wide on both iPhones, you can film up to about 190° (“[About 190° with two iPhones](post:ultrawide-190)”).
 
 ### How is panovi different from a 360 camera?
 
@@ -87,7 +87,7 @@ Without touching the cameras, you can start and stop recording, check the seam, 
 
 ### Can I shoot with just one iPhone?
 
-Yes. “Record with one phone” records with the wide and ultra wide lenses at the same time and turns them into one video. You can zoom while you shoot, and the zoom is recorded too, so you can fix how close you get afterward. It works on iPhones that have an ultra wide lens and can record with two lenses at the same time.
+Yes. “Record with one phone” records with the wide and ultra wide lenses at the same time and turns them into one video. You can zoom while you shoot, and the zoom is recorded too, so you can fix how close you get afterward. It works on iPhones that have an ultra wide lens and can record with two lenses at the same time. See “[You can now shoot with one iPhone](post:one-iphone).”
 
 ### How is it different from filming with one phone or one wide-angle camera?
 
@@ -117,7 +117,7 @@ Yes. “Export for YouTube” turns it into a wide video at 8K size, or an 8K + 
 
 ### How do I watch on a big computer screen and zoom in?
 
-Paste the URL of a video you published on YouTube, or of an mp4, into [panovi viewer](viewer:), and you can zoom and pan around inside your browser. Nothing to install and no sign-up.
+Paste the URL of a video you published on YouTube, or of an mp4, into [panovi viewer](viewer:), and you can zoom and pan around inside your browser. Nothing to install and no sign-up. See “[How to use panovi viewer](viewer:guide).”
 
 ### Can I share the match video with family or the team?
 

@@ -4,7 +4,7 @@ description: How to build the mount that holds two iPhones on one tripod, and ho
 image_alt: Two iPhones on a tripod, set in a shallow V with their lenses meeting near the center
 ---
 
-How your panovi video turns out is mostly decided by how you place the iPhones before you shoot. That said, there isn't much to do. This post covers setting up the tripod and a few tips for placing the iPhones so the seam looks clean.
+How your panovi video turns out is mostly decided by how you place the iPhones before you shoot. That said, there isn't much to do. This post covers setting up the tripod and a few tips for placing the iPhones so the seam looks clean. If you want to shoot without a tripod, “[Record with one phone](post:one-iphone)” lets you film handheld with a single iPhone.
 
 ## How to build the tripod rig
 
@@ -29,6 +29,8 @@ The farther apart the lenses are, the more the left and right views differ, and 
 The left and right footage need to **overlap a little at their inner edges**. The app uses that overlapping area to line the two up.
 
 Angle both iPhones slightly inward, so the same scenery shows up at the inner edge of each. Tap **"Check the setup"** and the screen tells you how far to turn them. If it says to turn them a bit more inward, adjust them as it says.
+
+With both iPhones on Ultra Wide (0.5x), you can film up to about 190°. How to place them and what to watch for are in “[About 190° with two iPhones](post:ultrawide-190).”
 
 ## Tip 3: Use "Preview 3 seconds of motion" before the real thing
 

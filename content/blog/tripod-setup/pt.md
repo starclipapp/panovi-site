@@ -4,7 +4,7 @@ description: Como montar o suporte para colocar dois iPhones em um só tripé e 
 image_alt: Dois iPhones no tripé, em um V aberto, com as lentes bem próximas no centro
 ---
 
-O resultado do panovi depende quase todo de como você posiciona os iPhones antes de gravar. Mas não há muito o que fazer. Neste artigo, mostramos como preparar o tripé e os segredos para a emenda ficar bonita.
+O resultado do panovi depende quase todo de como você posiciona os iPhones antes de gravar. Mas não há muito o que fazer. Neste artigo, mostramos como preparar o tripé e os segredos para a emenda ficar bonita. Se quiser gravar sem tripé, o “[Gravar com um iPhone](post:one-iphone)” permite filmar com um iPhone só, na mão.
 
 ## Como montar o tripé
 
@@ -29,6 +29,8 @@ Quanto mais longe as lentes estiverem uma da outra, maior a diferença entre o q
 As imagens da esquerda e da direita precisam **se sobrepor um pouco nas bordas internas**. O app usa essa parte em comum como referência para alinhar as imagens.
 
 Vire os dois um pouco para dentro, para que a mesma cena apareça nas bordas internas dos dois. Para saber quanto virar, toque em **“Verificar alinhamento”** e a tela orienta você. Se aparecer um aviso pedindo para virar mais para dentro, é só ajustar.
+
+Com os dois na ultra-angular (0,5x), dá para gravar até cerca de 190°. Como posicionar e o que observar estão em “[Cerca de 190° com dois iPhones](post:ultrawide-190)”.
 
 ## Segredo 3: antes de gravar, use “Ver 3 segundos de movimento”
 

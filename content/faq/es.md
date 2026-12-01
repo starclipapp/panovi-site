@@ -1,7 +1,7 @@
 ---
 title: Preguntas frecuentes
 description: Lo que más nos preguntan sobre panovi, la app de video panorámico para iPhone. Qué necesitas, cómo grabar, precios y qué hacer cuando algo no sale bien.
-updated: 2026-11-28
+updated: 2026-12-01
 keywords: app de video panorámico, video panorámico iPhone, grabar video panorámico con iPhone, grabar partido de fútbol completo, cámara fija fútbol, grabar festival deportivo escolar, alternativa a cámara 360, diferencia con cámara 360
 ---
 
@@ -13,7 +13,7 @@ panovi es una app para iPhone que une las imágenes de la izquierda y de la dere
 
 ### ¿Se puede grabar video panorámico con el iPhone?
 
-Sí. El modo “Pano” de la cámara del iPhone hace fotos (imágenes fijas), pero con panovi puedes hacer un video panorámico en el que la gente y las nubes siguen en movimiento. Comparamos las distintas formas en “[¿Cómo grabar video panorámico con iPhone?](post:panorama-video-iphone)”.
+Sí. El modo “Pano” de la cámara del iPhone hace fotos (imágenes fijas), pero con panovi puedes hacer un video panorámico en el que la gente y las nubes siguen en movimiento. Comparamos las distintas formas en “[¿Cómo grabar video panorámico con iPhone?](post:panorama-video-iphone)”. Con los dos iPhone en ultra gran angular, puedes grabar hasta cerca de 190° (“[Cerca de 190° con dos iPhone](post:ultrawide-190)”).
 
 ### ¿En qué se diferencia panovi de una cámara 360°?
 
@@ -87,7 +87,7 @@ Sin tocar las cámaras, puedes iniciar y detener la grabación, revisar la zona 
 
 ### ¿Puedo grabar con un solo iPhone?
 
-Sí. “Grabar con un iPhone” graba al mismo tiempo con el lente gran angular y el ultra gran angular, y los une en un solo video. Puedes hacer zoom mientras grabas, y el movimiento del zoom se guarda, así que puedes corregir el acercamiento después. Funciona en los iPhone que tienen lente ultra gran angular y pueden grabar con dos lentes al mismo tiempo.
+Sí. “Grabar con un iPhone” graba al mismo tiempo con el lente gran angular y el ultra gran angular, y los une en un solo video. Puedes hacer zoom mientras grabas, y el movimiento del zoom se guarda, así que puedes corregir el acercamiento después. Funciona en los iPhone que tienen lente ultra gran angular y pueden grabar con dos lentes al mismo tiempo. Mira “[Ahora puedes grabar con un solo iPhone](post:one-iphone)”.
 
 ### ¿En qué se diferencia de grabar con un solo celular o una cámara gran angular?
 
@@ -117,7 +117,7 @@ Sí. Con “Exportar para YouTube” puedes crear un video horizontal en tamaño
 
 ### ¿Cómo veo el video en la pantalla grande de la computadora y me acerco?
 
-Pega la URL de un video que publicaste en YouTube, o la URL de un mp4, en [panovi viewer](viewer:), y podrás acercarte y moverte dentro del navegador. No hace falta instalar nada ni registrarse.
+Pega la URL de un video que publicaste en YouTube, o la URL de un mp4, en [panovi viewer](viewer:), y podrás acercarte y moverte dentro del navegador. No hace falta instalar nada ni registrarse. Mira “[Cómo usar panovi viewer](viewer:guide)”.
 
 ### ¿Puedo mostrar el video del partido a la familia o al equipo?
 

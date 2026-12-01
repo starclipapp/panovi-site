@@ -10,11 +10,11 @@ panovi is an app that turns the left and right footage from two iPhones, set sid
 
 ## What you need
 
-- **Two iPhones** (iOS 18 or later). They can be different models. The app picks a lens both can use
+- **Two iPhones** (iOS 18 or later). They can be different models. The app picks a lens both can use (with Ultra Wide on both, you can film up to about 190° — see “[About 190° with two iPhones](post:ultrawide-190)”)
 - **One tripod, plus a mount that holds the two side by side**. See "[Placing your iPhones for a clean stitch](post:tripod-setup|home:#tripod)" for details with photos
 - The second iPhone can be one you borrow from family or a friend. Recording and transfer are free, so they only need to install the free app. You don't need to share an Apple ID
 
-> **Want to try it with one iPhone first?** The app has sample videos built in. Before you find a second iPhone, you can see what a two-iPhone stitch looks like.
+> **Want to try it with one iPhone first?** The app has sample videos built in. Before you find a second iPhone, you can see what a two-iPhone stitch looks like. To shoot with just one iPhone, you can also use “[Record with one phone](post:one-iphone).”
 
 ## 1. Pair the two iPhones
 

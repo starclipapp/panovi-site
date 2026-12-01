@@ -4,7 +4,7 @@ description: Cómo armar el soporte para poner dos iPhone en un solo trípode y 
 image_alt: Dos iPhone en un trípode, en forma de V, con las cámaras juntas cerca del centro
 ---
 
-El resultado de panovi depende casi por completo de cómo colocas los iPhone antes de grabar. Pero no hay mucho que hacer. En este artículo te mostramos cómo preparar el trípode y algunos trucos para que la unión se vea limpia.
+El resultado de panovi depende casi por completo de cómo colocas los iPhone antes de grabar. Pero no hay mucho que hacer. En este artículo te mostramos cómo preparar el trípode y algunos trucos para que la unión se vea limpia. Si quieres grabar sin trípode, “[Grabar con un iPhone](post:one-iphone)” te deja grabar con un solo iPhone en la mano.
 
 ## Cómo armar el trípode
 
@@ -29,6 +29,8 @@ Cuanto más separadas están las cámaras, más diferente se ve la escena desde 
 Las imágenes de la izquierda y de la derecha **tienen que superponerse un poco en sus bordes interiores**. La app usa esa zona en común para alinearlas.
 
 Gira los dos iPhone un poco hacia adentro, para que el mismo paisaje aparezca en el borde interior de los dos. Para saber cuánto girarlos, toca **“Verificar alineación”** y la pantalla te lo dirá. Si te pide girarlos un poco más hacia adentro, hazle caso.
+
+Con los dos en ultra gran angular (0,5x), puedes grabar hasta cerca de 190°. Cómo colocarlos y qué cuidar está en “[Cerca de 190° con dos iPhone](post:ultrawide-190)”.
 
 ## Truco 3: antes de grabar, “Ver 3 segundos de movimiento”
 

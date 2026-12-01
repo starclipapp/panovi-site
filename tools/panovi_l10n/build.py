@@ -572,8 +572,13 @@ PRIVACY_TEXT = [
 # ───────────────────────── ビューア ─────────────────────────
 def viewer_table(lang):
     code = HTML_LANG[lang]
+    d = DIR[lang]
     return [
         ('<html lang="en">', f'<html lang="{code}">', 1),
+        ('<a href="/en/">Shoot with panovi</a>', f'<a href="/{d}/">' + {"pt": "Filmar com o panovi", "es": "Graba con panovi"}[lang] + "</a>", 1),
+        ('<a href="/en/blog/">Guides</a>', f'<a href="/{d}/blog/">' + {"pt": "Guias", "es": "Guías"}[lang] + "</a>", 1),
+        ("<span>Shoot wide video with two iPhones.</span>",
+         {"pt": "<span>Vídeos amplos se filmam com dois iPhones.</span>", "es": "<span>Los videos amplios se graban con dos iPhone.</span>"}[lang], 1),
         (L.viewer_menu("en"), L.viewer_menu(code), 1),
     ] + VIEWER_TEXT
 
@@ -678,8 +683,9 @@ def guide_table(lang):
     return [
         ('<html lang="en">', f'<html lang="{code}">', 1),
         (L.others("guide", "en", "\n    "), L.others("guide", code, "\n    "), 1),
-        ('<a href="../../en/">About panovi</a>',
-         f'<a href="../../{d}/">' + {"pt": "Sobre o panovi", "es": "Acerca de panovi"}[lang] + "</a>", 1),
+        ('<a href="../../en/">Shoot with panovi</a>',
+         f'<a href="../../{d}/">' + {"pt": "Filmar com o panovi", "es": "Graba con panovi"}[lang] + "</a>", 1),
+        ('<a href="/en/blog/">Guides</a>', f'<a href="/{d}/blog/">' + {"pt": "Guias", "es": "Guías"}[lang] + "</a>", 1),
     ] + GUIDE_TEXT
 
 
