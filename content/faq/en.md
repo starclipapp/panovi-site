@@ -75,11 +75,11 @@ Yes. Capture everything from edge to edge, then zoom in on your child when you w
 
 ### Can I film a whole soccer match with a fixed camera?
 
-Yes. Set the tripod in line with the halfway line and place two iPhones side by side, and you can film the whole match to the end in one video with both goals in frame. No one has to pan the camera. “[Film a whole soccer match](post:whole-match)” covers how to plan it.
+Yes. Set the tripod in line with the halfway line and place two iPhones side by side, and you can film the whole match to the end in one video with both goals in frame. No one has to pan the camera. “[Film a whole soccer match](post:whole-match)” covers how to plan it. With the camera left in place, you can watch and cheer too (“[Leave the camera in place and cheer the match](post:watch-and-cheer)”).
 
 ### Where should I put the tripod to film a youth soccer match?
 
-In line with the halfway line, as high up as you can. It's easier to get both goals in, players in front and behind overlap less, and the whole play is easier to follow. Use a stand or a bank if there is one. “[Film a whole soccer match](post:whole-match)” walks through the setup.
+In line with the halfway line, as high up as you can. It's easier to get both goals in, players in front and behind overlap less, and the whole play is easier to follow. Use a stand or a bank if there is one. “[Film a whole soccer match](post:whole-match)” walks through the setup. For where to stand with one phone, see “[How to film a youth soccer match with a phone](post:soccer-video-tips).”
 
 ### What can I do with a third iPhone as a remote?
 

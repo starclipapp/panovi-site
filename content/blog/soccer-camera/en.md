@@ -80,6 +80,8 @@ If you film from a fixed spot, where you set up matters most, whatever you use.
 - Film from **as high up as you can**, and players in front and behind overlap less, so the whole play is easier to follow. Use a stand or a bank if there is one
 - Pick a spot where people are unlikely to walk right in front of the camera
 
+For where to stand, how high to film, settings and what to bring when you film with one phone, see “[How to film a youth soccer match with a phone](post:soccer-video-tips).”
+
 For how to film with panovi — checking your setup, using a third iPhone as a remote, getting the battery and free space ready, and stitching the first and second halves together — see “[Film a whole soccer match](post:whole-match)”. For lining the two iPhones up neatly, see “[Placing your iPhones for a clean stitch](post:tripod-setup)”, with photos.
 
 For filming a stage from the audience, from one end to the other, such as a recital or a school play, see “[Where to put the tripod when filming a recital or school play](post:recital)”. Other common questions are answered in our “[FAQ](/en/faq/)”.

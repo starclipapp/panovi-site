@@ -85,5 +85,7 @@ It depends on the model, the temperature and the length of the match. While reco
 
 - [Getting started with panovi — shooting your first video](post:first-video)
 - [Placing your iPhones for a clean stitch — the tripod and the shallow V](post:tripod-setup)
+- [How to film a youth soccer match with a phone](post:soccer-video-tips)
+- [Leave the camera in place and cheer the match with your own eyes](post:watch-and-cheer)
 
 {{appstore}}

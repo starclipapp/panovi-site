@@ -1069,6 +1069,8 @@ SOCCER_GROUP = {
     "en": {"h": "Filming a soccer match", "links": [
         ("whole-match", "Film a whole youth soccer match from a tripod"),
         ("soccer-camera", "What to film a soccer match with: cameras compared"),
+        ("watch-and-cheer", "Leave the camera in place and cheer the match"),
+        ("soccer-video-tips", "How to film a youth soccer match with a phone"),
     ]},
     "pt": {"h": "Filmar um jogo de futebol", "links": [
         ("whole-match", "Filmar um jogo de futebol infantil inteiro no tripé"),
