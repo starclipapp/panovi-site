@@ -80,8 +80,8 @@ LANG_MENU_CSS = (
     ".nav-lang-list a:hover{background:rgba(244,243,238,.08)}"
     ".nav-lang-list a[aria-current]{color:var(--green);pointer-events:none}"
 )
-LANG_MENU_JS = ("<script>document.addEventListener('click',function(e){document.querySelectorAll('details.nav-lang[open]')"
-                ".forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});</script>")
+LANG_MENU_JS = ("<script>document.addEventListener('click',function(e){document.querySelectorAll('details.nav-lang[open],details.nav-menu[open]')"
+                ".forEach(function(d){if(!d.contains(e.target)||e.target.closest('a'))d.removeAttribute('open');});});</script>")
 
 
 def foot(cur, kind="main"):
@@ -93,6 +93,81 @@ def foot(cur, kind="main"):
 def others(kind, cur, sep=" · "):
     """今の言語以外へのリンクを区切りで並べる（プライバシー・ガイド用）。"""
     return sep.join(_a(kind, c, name, cur) for c, name, _ in LANGS if c != cur)
+
+
+
+# ───── 上の帯のメニュー（≡）。せまい幅（900px 以下）で、帯からはみ出した行き先を全部ここに入れる ─────
+# トップ・ブログ（生成器）・viewer・使い方の全ページで同じ形。pt・es は build.py が en の形をこれで置きかえる
+BLOG_PATH = {"ja": "/blog/", "en": "/en/blog/", "pt-BR": "/pt/blog/", "es": "/es/blog/"}
+FAQ_PATH = {"ja": "/faq/", "en": "/en/faq/", "pt-BR": "/pt/faq/", "es": "/es/faq/"}
+MENU_WORDS = {  # メニュー, panovi について, 使い方, 料金, ガイド, FAQ
+    "ja": ("メニュー", "panovi について", "使い方", "料金", "ガイド", "FAQ"),
+    "en": ("Menu", "About panovi", "How it works", "Pricing", "Guides", "FAQ"),
+    "pt-BR": ("Menu", "Sobre o panovi", "Como funciona", "Preços", "Guias", "FAQ"),
+    "es": ("Menú", "Acerca de panovi", "Cómo funciona", "Precios", "Guías", "FAQ"),
+}
+MENU_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>')
+
+
+def viewer_link(cur, extra=""):
+    """帯の panovi viewer へのボタン。せまい幅では「viewer」だけにする（.nv-pre を隠す）。4言語とも同じ字。"""
+    return f'<a href="{PAGES["viewer"][cur]}" class="nav-viewer"{extra}><span class="nv-pre">panovi </span>viewer</a>'
+
+
+def site_menu(cur, hrefs, here=""):
+    """≡ のメニュー。cur: 言語コード（ja / en / pt-BR / es）、hrefs: 言語コード → このページの各言語の URL、
+    here: いまのページの URL（同じ行き先に aria-current を付ける）。"""
+    w = MENU_WORDS[cur]
+    home = PAGES["main"][cur]
+    items = [(home, w[1]), (home + "#how", w[2]), (home + "#price", w[3]),
+             (BLOG_PATH[cur], w[4]), (FAQ_PATH[cur], w[5]), (PAGES["viewer"][cur], "panovi viewer")]
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == here else ""}>{t}</a>' for h, t in items)
+    langs = "".join(f'<a href="{hrefs[c]}" lang="{c}" hreflang="{c}"{" aria-current=\"page\"" if c == cur else ""}>{name}</a>'
+                    for c, name, _ in LANGS)
+    return (f'<details class="nav-menu"><summary aria-label="{w[0]}">{MENU_ICON}</summary>'
+            f'<div class="nav-menu-list">{links}'
+            f'<div class="nav-menu-lang" role="group" aria-label="{LANG_WORD[cur]}">{langs}</div></div></details>')
+
+
+# メニューの見た目（色は直に書く。トップ・ブログ・viewer で同じ）
+MENU_CSS = (
+    ".nav-menu{position:relative;display:none;flex:none}"
+    ".nav-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;"
+    "width:44px;height:44px;border-radius:999px;border:1px solid rgba(244,243,238,.13);color:#f4f3ee}"
+    ".nav-menu summary::-webkit-details-marker{display:none}"
+    ".nav-menu[open] summary,.nav-menu summary:hover{border-color:rgba(244,243,238,.34);background:rgba(244,243,238,.08)}"
+    ".nav-menu-list{position:absolute;right:0;top:calc(100% + 8px);width:min(270px,calc(100vw - 32px));padding:6px;"
+    "display:flex;flex-direction:column;background:#062b29;border:1px solid rgba(244,243,238,.13);border-radius:12px;"
+    "box-shadow:0 16px 44px rgba(0,0,0,.45);z-index:70}"
+    ".nav-menu-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15px;line-height:1.4;color:#f4f3ee;"
+    "text-decoration:none;white-space:nowrap}"
+    ".nav-menu-list a:hover{background:rgba(244,243,238,.08)}"
+    ".nav-menu-list a[aria-current]{color:#00f994}"
+    ".nav-menu-lang{display:flex;flex-wrap:wrap;gap:0 2px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(244,243,238,.13)}"
+    ".nav-menu-lang a{padding:9px 10px;font-size:13.5px}"
+    "@media(max-width:900px){.nav-menu{display:block}}"
+)
+
+
+
+# ───── viewer・使い方のページの上の帯（ほかのページと同じ行き先。ビューアの画面をせばめないよう、上に貼りつけない）─────
+APPSTORE_URL = {"ja": "https://apps.apple.com/jp/app/id6797261654"}
+APPSTORE_ANY_URL = "https://apps.apple.com/app/id6797261654"
+
+
+def site_nav(cur, kind):
+    """kind: "viewer" か "guide"。見た目は /viewer/site-nav.css。"""
+    w = MENU_WORDS[cur]
+    here = PAGES[kind][cur]
+    cur_attr = ' aria-current="page"' if kind == "viewer" else ""
+    return (f'<header class="site-nav"><div class="site-nav-in">'
+            f'<a class="site-brand" href="{PAGES["main"][cur]}"><img src="/img/icon.png" alt="" width="28" height="28"><b>panovi</b></a>'
+            f'<nav class="site-nav-links"><div class="nav-read"><a href="{BLOG_PATH[cur]}">{w[4]}</a><a href="{FAQ_PATH[cur]}">{w[5]}</a>'
+            f'{viewer_link(cur, cur_attr)}</div>'
+            f'<a class="site-nav-app" href="{APPSTORE_URL.get(cur, APPSTORE_ANY_URL)}" data-appstore="nav">App Store</a>\n'
+            # ↑ 行を分ける: pt・es を作るとき、日本語のある行の「//」から後ろはコメントとして消されるため（URL と「日本語」を同じ行に置かない）
+            f'{site_menu(cur, PAGES[kind], here)}</nav></div></header>')
 
 
 def viewer_menu(cur, indent="            "):

@@ -80,7 +80,6 @@ VIEWER = {"ja": "/viewer/", "en": "/viewer/en/", "pt": "/viewer/pt/", "es": "/vi
 HOME_FILE = {"ja": "index.html", "en": "en/index.html", "pt": "pt/index.html", "es": "es/index.html"}
 VIEWER = {"ja": "/viewer/", "en": "/viewer/en/", "pt": "/viewer/pt/", "es": "/viewer/es/"}
 # 上の帯の panovi viewer へのリンクの名前（何ができるかが分かる言葉。正式名は title に）
-VIEWER_NAV = {"ja": "寄って見る", "en": "Zoom viewer", "pt": "Ver com zoom", "es": "Ver con zoom"}
 VIEWER_GUIDE = {"ja": "/viewer/guide.html", "en": "/viewer/en/guide.html",
                 "pt": "/viewer/pt/guide.html", "es": "/viewer/es/guide.html"}
 NAMES = {code: (name, short) for code, name, short in L.LANGS}
@@ -560,10 +559,10 @@ a{color:var(--green)}
 .nav-read a:hover{background:rgba(244,243,238,.08)}
 .nav-read a[aria-current]{background:rgba(244,243,238,.1)}
 @media(max-width:700px){.nav-read a[href$="/faq/"]{display:none}}
-@media(max-width:600px){.nav .col{width:calc(100% - 32px)}.nav-in{gap:10px}.nav-links{gap:8px}.nav-read{padding:2px}.nav-read a:not([href*="/viewer/"]){display:none}.nav-read a{padding:5px 11px;font-size:13px;letter-spacing:0}.nav-links .nav-lang summary{width:38px;height:38px;padding:0;gap:0;justify-content:center;font-size:0}.nav-links .nav-lang summary::after{display:none}.brand,.brand img{flex-shrink:0}.nav-in .btn-sm{min-height:44px;padding:0 16px}}
-@media(max-width:360px){.nav-in,.nav-links{gap:6px}.nav-read a{padding:5px 8px;font-size:12px}.nav-links .nav-lang summary{width:34px;height:34px}.nav-in .btn-sm{padding:0 13px}}
-@media(max-width:420px){.brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-""" + L.LANG_MENU_CSS + """
+@media(max-width:600px){.nav .col{width:calc(100% - 32px)}.nav-in{gap:10px}.nav-links{gap:8px}.nav-read{padding:2px}.nav-read a:not([href*="/viewer/"]){display:none}.nav-read a{padding:5px 11px;font-size:13px;letter-spacing:0}.nav-links .nav-lang{display:none}.brand,.brand img{flex-shrink:0}.nav-in .btn-sm{min-height:44px;padding:0 16px}}
+@media(max-width:360px){.nav-in,.nav-links{gap:6px}.nav-read a{padding:5px 8px;font-size:12px}.nv-pre{display:none}.nav-menu summary{width:40px;height:40px}.nav-in .btn-sm{padding:0 13px}}
+@media(max-width:600px){.brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+""" + L.LANG_MENU_CSS + L.MENU_CSS + """
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:999px;
   text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
 .btn-fill{background:var(--green);color:#042a20}
@@ -735,9 +734,10 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
     <nav class="nav-links">
       <a class="wide" href="{home}">{esc(u['home'])}</a>
       <a class="wide" href="{home}#price">{esc(u['price'])}</a>
-      <div class="nav-read"><a href="{blog_path(lang)}"{' aria-current="page"' if path == blog_path(lang) else ''}>{esc(u['nav'])}</a><a href="{faq_path(lang)}"{' aria-current="page"' if path == faq_path(lang) else ''}>{esc(u['faq'])}</a><a href="{VIEWER[lang]}" title="panovi viewer">{esc(VIEWER_NAV[lang])}</a></div>
+      <div class="nav-read"><a href="{blog_path(lang)}"{' aria-current="page"' if path == blog_path(lang) else ''}>{esc(u['nav'])}</a><a href="{faq_path(lang)}"{' aria-current="page"' if path == faq_path(lang) else ''}>{esc(u['faq'])}</a>{L.viewer_link(LANGS[lang][0])}</div>
       {L.lang_menu(LANGS[lang][0], {LANGS[lg][0]: pp for lg, pp in (menu_paths or paths).items()})}
       <a class="btn btn-fill btn-sm" href="{appstore(lang)}" data-appstore="nav">App Store</a>
+      {L.site_menu(LANGS[lang][0], {LANGS[lg][0]: pp for lg, pp in (menu_paths or paths).items()}, path)}
     </nav>
   </div>
 </header>
