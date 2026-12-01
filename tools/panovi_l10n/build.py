@@ -79,6 +79,8 @@ def main_table(lang):
         (L.nav("en"), L.nav(code), 1),
         (L.site_menu("en", L.PAGES["main"]), L.site_menu(code, L.PAGES["main"]), 1),
         (L.viewer_link("en"), L.viewer_link(code), 1),
+        (L.sns_buttons("en", long=True), L.sns_buttons(code, long=True), 1),
+        (f'<p>{L.SNS_WORDS["en"][2]}</p>', f'<p>{L.SNS_WORDS[code][2]}</p>', 1),
         (L.foot("en"), L.foot(code), 1),
         # en はもとから国を指定しない形（2026-11-28）。jp の形が残っていたら0回で止まる
         (APPSTORE_JP, APPSTORE_ANY, 0),

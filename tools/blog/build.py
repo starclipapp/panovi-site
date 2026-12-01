@@ -562,7 +562,7 @@ a{color:var(--green)}
 @media(max-width:600px){.nav .col{width:calc(100% - 32px)}.nav-in{gap:10px}.nav-links{gap:8px}.nav-read{padding:2px}.nav-read a:not([href*="/viewer/"]){display:none}.nav-read a{padding:5px 11px;font-size:13px;letter-spacing:0}.nav-links .nav-lang{display:none}.brand,.brand img{flex-shrink:0}.nav-in .btn-sm{min-height:44px;padding:0 16px}}
 @media(max-width:360px){.nav-in,.nav-links{gap:6px}.nav-read a{padding:5px 8px;font-size:12px}.nv-pre{display:none}.nav-menu summary{width:40px;height:40px}.nav-in .btn-sm{padding:0 13px}}
 @media(max-width:600px){.brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-""" + L.LANG_MENU_CSS + L.MENU_CSS + """
+""" + L.LANG_MENU_CSS + L.MENU_CSS + L.SNS_CSS + """
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:999px;
   text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
 .btn-fill{background:var(--green);color:#042a20}
@@ -670,7 +670,7 @@ a.chip:hover{background:rgba(0,249,148,.12)}
 .co th{width:34%;color:var(--dim);font-weight:500;padding-right:16px}
 """
 
-GTAG = '<script src="/consent.js?v=20261128"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
+GTAG = '<script src="/consent.js?v=20261202"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
 
 FILTER_JS = """<script>
 (function(){
@@ -752,8 +752,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
   <a href="{blog_path(lang)}">{esc(u['nav'])}</a>
   <a href="{faq_path(lang)}">{esc(u['faq'])}</a>
   <a href="{blog_path(lang)}feed.xml">{u['feed']}</a>
-  <a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a>
-  <a href="{X_URL}" target="_blank" rel="noopener">X</a>
+  {L.sns_buttons()}
   <a href="{privacy}">{esc(u['privacy'])}</a>
   <a class="foot-sub" href="{company_path(lang)}">{esc(u['company'])}</a>
   {lang_links(paths, lang)}

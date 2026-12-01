@@ -115,6 +115,40 @@ def viewer_link(cur, extra=""):
     return f'<a href="{PAGES["viewer"][cur]}" class="nav-viewer"{extra}><span class="nv-pre">panovi </span>viewer</a>'
 
 
+
+# ───── YouTube・X（公式は1つずつ。英語・pt・es のページも同じ @panoviapp）─────
+YOUTUBE_URL = "https://www.youtube.com/@panoviapp"
+X_URL = "https://x.com/panoviapp"
+YT_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>')
+X_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3H8l4.7 6.2 5.5-6.2zm-1.1 17.5h1.8L7.1 4.1h-2l12 15.7z"/></svg>')
+SNS_WORDS = {  # 長い字（トップの節で使う）
+    "ja": ("YouTube で見る", "X でフォロー", "panovi で撮った映像は YouTube に。新しい機能のお知らせは X に。"),
+    "en": ("Watch on YouTube", "Follow on X", "Watch panovi videos on YouTube, and follow us on X for news about new features."),
+    "pt-BR": ("Assistir no YouTube", "Seguir no X", "Veja vídeos feitos com o panovi no YouTube e siga o X para saber das novidades."),
+    "es": ("Ver en YouTube", "Seguir en X", "Mira videos hechos con panovi en YouTube y sigue X para conocer las novedades."),
+}
+
+
+def sns_buttons(cur="en", long=False):
+    """YouTube・X のボタン2つ。外へは別のタブ。押された数は consent.js が sns_click で数える（data-sns）。
+    long=False は字が「YouTube」「X」だけで、どの言語でも同じ形。"""
+    yt, x = (SNS_WORDS[cur][0], SNS_WORDS[cur][1]) if long else ("YouTube", "X")
+    return (f'<span class="sns"><a class="sns-btn" href="{YOUTUBE_URL}" target="_blank" rel="noopener" data-sns="youtube">{YT_ICON}{yt}</a>'
+            f'<a class="sns-btn" href="{X_URL}" target="_blank" rel="noopener" data-sns="x">{X_ICON}{x}</a></span>')
+
+
+SNS_CSS = (
+    ".sns{display:inline-flex;flex-wrap:wrap;gap:8px}"
+    ".sns a.sns-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;"
+    "border:1px solid rgba(244,243,238,.22);color:#f4f3ee;font-size:13.5px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}"
+    ".sns a.sns-btn:hover{border-color:#00f994;background:rgba(0,249,148,.08)}"
+    ".sns a.sns-btn svg{width:16px;height:16px;flex:none}"
+    ".nav-menu-sns{margin-top:6px;padding:8px 6px 2px;border-top:1px solid rgba(244,243,238,.13)}"
+    ".sns-cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}"
+    ".sns-cta p{margin:0;color:#9fb0ac;font-size:14.5px;max-width:30em}"
+)
+
+
 def site_menu(cur, hrefs, here=""):
     """≡ のメニュー。cur: 言語コード（ja / en / pt-BR / es）、hrefs: 言語コード → このページの各言語の URL、
     here: いまのページの URL（同じ行き先に aria-current を付ける）。"""
@@ -127,6 +161,8 @@ def site_menu(cur, hrefs, here=""):
                     for c, name, _ in LANGS)
     return (f'<details class="nav-menu"><summary aria-label="{w[0]}">{MENU_ICON}</summary>'
             f'<div class="nav-menu-list">{links}'
+            f'<div class="nav-menu-sns">{sns_buttons(cur)}</div>\n'
+            # ↑ 行を分ける（URL の // と「日本語」を同じ行に置くと、pt・es を作るときにコメントとして消されるため）
             f'<div class="nav-menu-lang" role="group" aria-label="{LANG_WORD[cur]}">{langs}</div></div></details>')
 
 

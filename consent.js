@@ -108,6 +108,14 @@
     gtag("event", "appstore_click", p);
   });
 
+  // YouTube・X の公式アカウントへのリンクが押されたら sns_click を送る（platform: youtube / x、placement は上と同じ決め方）。
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://www.youtube.com/@panoviapp"], a[href^="https://x.com/panoviapp"]');
+    if (!a || !loaded) return;
+    gtag("event", "sns_click", { platform: /youtube/.test(a.href) ? "youtube" : "x", page: location.pathname,
+      placement: where(a), lang: document.documentElement.lang, transport_type: "beacon" });
+  });
+
   // どこまで読んだか。GA が自分で数える 90%（scroll）に加えて、25・50・75% を scroll_depth で送る（1ページ1回ずつ）。
   //   percent_scrolled: 25・50・75　page: ページのパス　lang: ページの言語
   var depthSent = {};
