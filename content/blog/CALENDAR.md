@@ -37,7 +37,9 @@
 ## 画像の決まり
 
 - 人が大きく映る映像は、掲載の許可があるものだけ。サッカーはトップのデモ（`hero-join-soccer`、`match-wide.jpg` `match-zoom.jpg`）だけ許可あり
-- `img/vr-sample.jpg` `img/viewer_poster.jpg` `img/viewer*.mp4` `img/soccer*` は別の試合で、**許可なし（2026-11-14）**。記事に使わない
+- 許可のある試合（ピンクのシャツの大人が映る試合: `hero-join-soccer`・`match-wide.jpg`・`match-zoom.jpg`・`watch-and-cheer-cover.jpg`・`film-whole-cover.jpg`）は**ぼかさない**。元のまま使う（2026-12-01 利用者の決定）
+- archive の許可なしの映像（別の試合: `soccer*`・`viewer*`・`vr-sample.jpg`）は、**顔と背番号の上半分をぼかした版だけを使う**（2026-12-01 利用者の決定）。ぼかし版は `img/blur/` にある（panorama8KYoutubeConv の `--blur number` で作成）。ぼかし版の保管ページ `/archive_20261028_blur/` で使用中
+- `img/vr-sample.jpg` `img/viewer_poster.jpg` `img/viewer*.mp4` `img/soccer*`（`img/` 直下のぼかしていない元）は**許可なし（2026-11-14）**。元の保管ページ `/archive_20261028/` だけが使う（あのページは書きかえない）。記事には使わない
 - 同じ写真を何本もの記事の顔にしない。アプリの画面が要る記事は、スクリーンショットをもらってから書く
 
 ## 書ける材料（アプリにある機能）
