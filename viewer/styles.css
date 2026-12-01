@@ -1040,3 +1040,173 @@ html.has-pseudo-fullscreen body {
 }
 .site-foot a { color: var(--muted); }
 .site-foot a:hover { color: var(--accent); }
+
+/* ───── スマホの使いやすさ（2026-12-02） ─────
+   PC: ⋯ ボタンは出さず、ズーム・表示位置・リセットはいままでどおり1列に並ぶ（.more-controls は箱を作らない）。
+   スマホ: 下の操作は「−10・再生・+10・全画面・⋯」の1列だけ。⋯ を押すとズーム・表示位置・リセットが出る。
+   押す所は 44px 以上。縦向きは映像を 4:3 に大きく、横向きは自動で全画面（app.js）。 */
+.more-controls {
+  display: contents;
+}
+
+.more-button {
+  display: none;
+}
+
+.icon-button svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.more-button[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  /* 上の欄: URL と「動画を開く」だけ。? と使い方と言語は上の帯（≡）と映像の下にある */
+  .source-actions .help-button,
+  .source-actions .guide-link,
+  .source-actions .lang-menu {
+    display: none;
+  }
+
+  .app-shell {
+    padding: 8px;
+  }
+
+  .source-panel {
+    padding: 10px;
+  }
+
+  /* 縦向きは映像を大きく */
+  .viewer-viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .control-deck {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .transport-controls {
+    justify-content: space-between;
+    padding: 0;
+    border: 0;
+  }
+
+  .transport-controls .icon-button,
+  .transport-controls .play-button {
+    flex: 1 1 0;
+    min-width: 44px;
+    height: 48px;
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+  }
+
+  .transport-controls .play-button {
+    flex-grow: 1.4;
+    font-size: 1.1rem;
+  }
+
+  .more-button {
+    display: block;
+  }
+
+  .more-controls {
+    display: none;
+  }
+
+  .more-controls.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .more-controls .control-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mini-button,
+  .utility-button {
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .more-controls .mini-button {
+    flex: 1 1 0;
+  }
+
+  .zoom-slider-label {
+    flex-basis: 100%;
+    max-width: none;
+    min-height: 44px;
+  }
+
+  .utility-controls .utility-button {
+    width: 100%;
+  }
+}
+
+/* 全画面（横向きのスマホ）: 操作は下の1列だけ、映像を最大に */
+@media (max-height: 520px) and (orientation: landscape) {
+  .more-button {
+    display: block;
+  }
+
+  .more-controls {
+    display: none;
+  }
+
+  .more-controls.is-open {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* PC の全画面は操作を隠して映像だけ。スマホの横向きは細い1列を下に出す（戻る・⋯・全画面を閉じる） */
+  .viewer-shell.is-pseudo-fullscreen .control-deck,
+  .viewer-shell:fullscreen .control-deck {
+    display: flex;
+    min-height: 0;
+    padding: 6px max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .viewer-shell.is-pseudo-fullscreen .transport-controls,
+  .viewer-shell:fullscreen .transport-controls {
+    width: auto;
+    gap: 8px;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .viewer-shell.is-pseudo-fullscreen .transport-controls .icon-button,
+  .viewer-shell.is-pseudo-fullscreen .transport-controls .play-button {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .viewer-shell.is-pseudo-fullscreen .more-controls.is-open {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .viewer-shell.is-pseudo-fullscreen .more-controls .control-group {
+    width: auto;
+  }
+
+  .viewer-shell.is-pseudo-fullscreen .zoom-slider-label {
+    flex-basis: 160px;
+  }
+}

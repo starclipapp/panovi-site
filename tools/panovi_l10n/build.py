@@ -587,6 +587,8 @@ def viewer_table(lang):
 
 
 VIEWER_TEXT = [
+    T('aria-label="Fullscreen"><svg', 'aria-label="Tela cheia"><svg', 'aria-label="Pantalla completa"><svg'),
+    T('aria-label="More controls (zoom and view)"', 'aria-label="Mais controles (zoom e posição)"', 'aria-label="Más controles (zoom y posición)"'),
     T('content="Paste a YouTube or mp4 URL and zoom / pan any wide video right in your browser."',
       'content="Cole uma URL do YouTube ou de um mp4 e dê zoom e percorra qualquer vídeo amplo direto no navegador."',
       'content="Pega una URL de YouTube o de un mp4 y haz zoom y recorre cualquier video amplio directamente en tu navegador."'),

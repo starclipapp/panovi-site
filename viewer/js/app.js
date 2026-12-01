@@ -261,6 +261,7 @@ async function openVideo(input, { enterFullscreen = false } = {}) {
   window.history.replaceState(null, '', searchForSource(source));
   showOnlyState(elements.loading);
   restoreViewport(source.key);
+  followOrientation();
 
   if (source.kind === 'file') {
     openFileVideo(source);
@@ -436,8 +437,37 @@ function syncViewportSize() {
 }
 
 document.addEventListener('fullscreenchange', syncViewportSize);
+
+// スマホ: 下の「全画面」ボタンと、ズーム・表示位置をまとめて出し入れする ⋯ ボタン
+const fullscreenButton = document.querySelector('#fullscreen-button');
+const moreButton = document.querySelector('#more-button');
+const moreControls = document.querySelector('#more-controls');
+fullscreenButton?.addEventListener('click', toggleFullscreen);
+moreButton?.addEventListener('click', () => {
+  const open = moreButton.getAttribute('aria-expanded') !== 'true';
+  moreButton.setAttribute('aria-expanded', String(open));
+  moreControls?.classList.toggle('is-open', open);
+  syncViewportSize();
+});
+
+// スマホを横にしたら、動画を開いているときは自動で全画面（ページの全体に映像を広げる）。縦に戻したら元へ。
+// 自分で全画面にしたときは、縦に戻しても閉じない。
+const phoneLandscape = window.matchMedia?.('(orientation: landscape) and (max-height: 520px)');
+const isTouchDevice = (navigator.maxTouchPoints ?? 0) > 0;
+let autoFullscreen = false;
+function followOrientation() {
+  if (!phoneLandscape || !isTouchDevice || !currentSource) return;
+  if (phoneLandscape.matches && !isFullscreen()) {
+    autoFullscreen = true;
+    setPseudoFullscreen(true);
+  } else if (!phoneLandscape.matches && autoFullscreen && isPseudoFullscreen()) {
+    autoFullscreen = false;
+    setPseudoFullscreen(false);
+  }
+}
+phoneLandscape?.addEventListener?.('change', followOrientation);
 window.addEventListener('resize', syncViewportSize);
-elements.exitFullscreen.addEventListener('click', () => setPseudoFullscreen(false));
+elements.exitFullscreen.addEventListener('click', () => { autoFullscreen = false; setPseudoFullscreen(false); });
 
 function zoomBy(factor) {
   const size = viewportSize();
