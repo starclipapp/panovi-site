@@ -44,8 +44,8 @@ APPSTORE_ANY = "https://apps.apple.com/app/id6797261654"
 
 # 運営会社（会社ページ・フッタ・構造化データの唯一の情報源）
 COMPANY_NAME = {"ja": "金子電器株式会社", "en": "Kaneko Denki Co., Ltd."}  # 英語の正式表記は無いので、この形に決めた（2026-11-13）
-COMPANY_ADDR = {"ja": "広島市安芸区中野15-5", "en": "15-5 Nakano, Aki-ku, Hiroshima, Japan"}
-COMPANY_PAGE_DATE = "2026-11-13"  # 会社ページを直したらここも直す（サイトマップの lastmod）
+COMPANY_ADDR = {"ja": "広島県広島市安芸区中野4丁目15-5", "en": "4-15-5 Nakano, Aki-ku, Hiroshima-shi, Hiroshima, Japan"}
+COMPANY_PAGE_DATE = "2026-12-03"  # 会社ページを直したらここも直す（サイトマップの lastmod）
 
 
 def company_name(lang):
@@ -60,10 +60,10 @@ def company_org(lang):
     """構造化データの Organization（運営会社）。"""
     if lang == "ja":
         addr = {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": "広島県",
-                "addressLocality": "広島市安芸区", "streetAddress": "中野15-5"}
+                "addressLocality": "広島市安芸区", "streetAddress": "中野4丁目15-5"}
     else:
         addr = {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": "Hiroshima",
-                "addressLocality": "Aki-ku, Hiroshima", "streetAddress": "15-5 Nakano"}
+                "addressLocality": "Aki-ku, Hiroshima-shi", "streetAddress": "4-15-5 Nakano"}
     return {"@type": "Organization", "name": company_name(lang), "address": addr,
             "brand": {"@type": "Brand", "name": "panovi"}, "url": SITE + LANGS[lang][1] + "company/",
             "sameAs": [YOUTUBE, X_URL]}
