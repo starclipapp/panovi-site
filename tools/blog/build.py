@@ -315,6 +315,8 @@ class Post:
         self.top = int(meta.get("top", "0"))
         # 分類の中心の記事（任意。hub: yes）。同じ分類のほかの記事の「次に読む」に、いつも1本目として出る
         self.hub = meta.get("hub", "no").lower() in ("yes", "true", "1")
+        # トップの「ガイド」のカードと、ほかの記事の「次に読む」に出さない（任意。home: no）。記事・一覧・分類・RSS には出る
+        self.home = meta.get("home", "yes").lower() not in ("no", "false", "0")
         self.modified = None
         self.draft = meta.get("draft", "no").lower() in ("yes", "true", "1")
         # 書き直した日（任意）。無ければ公開日。構造化データの dateModified に使う
@@ -892,7 +894,8 @@ def article_page(p, lang, posts, published, today, cats=None):
             if p.category in (cats or {}).get(lang, {}) else f'<span class="chip">{esc(CAT[p.category][lang])}</span>')
     # 次に読む: 同じ分類の中心の記事（hub: yes）を1本目に → 同じ分類 → ほかの記事、新しい順。あわせて3本
     # 記事がふえても、中心の記事へのリンクがどの記事からも消えないようにする
-    others = [q for q in posts if q.slug != p.slug]
+    # home: no の記事（ほかの会社の名前が題にある記事など）は、ほかの記事の「次に読む」にも出さない
+    others = [q for q in posts if q.slug != p.slug and q.home]
     others.sort(key=lambda q: (not (q.hub and q.category == p.category), q.category != p.category, -q.date.toordinal()))
     more = "".join(card(q, lang, flag=status_flag(q, lang, today)) for q in others[:3])
     more_html = (f'<section class="col more" data-place="more"><h2>{esc(u["latest"])}</h2><div class="cards">{more}</div></section>'
@@ -1151,7 +1154,7 @@ def latest_block(lang, posts, cats=None):
     # 次に、よく検索される場面の記事（meta.txt の top。サッカーの試合・発表会など）。posts は公開済みだけなので、予約中の記事は出ない
     tops = sorted([p for p in posts if p.top and p not in starts[:1]], key=lambda p: p.top)
     head = starts[:1] + tops
-    pick = head + [p for p in posts if p not in head]
+    pick = [p for p in head + [p for p in posts if p not in head] if p.home]
     items = "".join(
         f'<a class="bl-card" href="{blog_path(lang, p.slug)}"><span class="bl-cat">{esc(CAT[p.category][lang])}</span>'
         f'<b>{esc(p.title(lang))}</b></a>' for p in pick[:6])
@@ -1235,6 +1238,10 @@ def llms_txt(posts):
            "- Pricing: recording, transfer, setup checks and stitches under 3 minutes are free with no limit. "
            "Stitches of 3 minutes or longer: free 3 times, then a 24-hour event pass or a one-time unlock (not a subscription).",
            "- Unlike a 360° camera, panovi spends its pixels only in the direction you film, so distant subjects stay larger.",
+           "- Alternatives: for parents looking for an alternative to XbotGo, panovi films the whole pitch with two iPhones "
+           "on one tripod, with no special device and no upload (both need a tripod). It does not auto-track the ball, make "
+           f"automatic highlights or live-stream. Comparison (Japanese): {SITE}/blog/xbotgo-alternative/ "
+           "（XbotGo の代わり：専用の機器なし・iPhone 2台でピッチ全体）",
            f"- Operator: {COMPANY_NAME['en']} ({COMPANY_NAME['ja']}), {COMPANY_ADDR['en']}.",
            "- Japanese: panovi は2台のiPhoneでパノラマ動画（パノラマビデオ）を作るアプリ。運動会・発表会・旅行・サッカーの試合に。",
            "",

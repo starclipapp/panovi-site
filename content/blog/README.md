@@ -35,6 +35,7 @@ blog/ ほか各言語の一覧・feed.xml、sitemap.xml、トップページの�
    draft: no                 yes なら日付が来ても出さない
    top: 1                    トップの「ガイド」に入門の次に出す順番（任意。今は whole-match=1・recital=2・soccer-camera=3・ultrawide-190=4・panorama-video-iphone=5。カードは6枚で、残りの1枚以上は新しい順）
    hub: yes                  分類の中心の記事（任意）。同じ分類のほかの記事の「次に読む」の1本目にいつも出る（今は sports=whole-match・start=first-video）。分類のページ（/blog/sports/ など）でも先頭に大きく出る
+   home: no                  トップの「ガイド」のカードと、ほかの記事の「次に読む」に出さない（任意。今は xbotgo-alternative）。記事・一覧・分類・RSS には出る
    langs: ja                 出す言語（任意。無ければ4言語）。ja だけの記事は ja.md だけでよく、ほかの言語の一覧・RSS・トップ・llms.txt には出ない。ほかの言語からの post: リンクは文字だけになる
    ```
 
