@@ -488,6 +488,13 @@ def render_body(md, ctx):
                     fail(f"{ctx.slug}/{ctx.lang}: 動画・画像が無い: {x}")
             out.append(f'<figure class="vid"><video src="{esc(src)}" poster="{esc(poster)}" autoplay muted loop playsinline '
                        f'preload="metadata" aria-label="{esc(cap)}"></video><figcaption>{inline(cap, ctx)}</figcaption></figure>')
+        elif m := re.fullmatch(r"\{\{short:([A-Za-z0-9_-]*)\|([^}]+)\}\}", b.strip()):
+            # YouTube のショート（縦の動画）の埋め込み（{{short:動画のID|説明}}）。ID が空のうちは何も出さない（置き場所だけ先に作れる）
+            vid, cap = m.group(1), m.group(2).strip()
+            if vid:
+                out.append(f'<figure class="short" style="margin:1.4em auto 0;max-width:340px"><iframe style="display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:12px;background:#000" src="https://www.youtube-nocookie.com/embed/{esc(vid)}" title="{esc(cap)}" '
+                           f'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
+                           f'allowfullscreen></iframe><figcaption>{inline(cap, ctx)}</figcaption></figure>')
         elif m := re.fullmatch(r"\{\{box:([^}]+)\}\}", first.strip()):
             # 小さな箱（{{box:見出し}} のあとに箇条書き）
             if not all(ln.startswith("- ") for ln in lines[1:]) or len(lines) < 2:
