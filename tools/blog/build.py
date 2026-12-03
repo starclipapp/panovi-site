@@ -372,6 +372,7 @@ class Ctx:
         self.faq_all = False  # FAQ ページ: すべての節の ### を問いとして集める
         self.ids = set()
         self.toc = []         # [(id, 見出し)]  ## の目次
+        self.posts = {}       # slug → 記事（{{next:slug}} のカードに題・画像を出す）
 
 
 def strip_tags(h):
@@ -432,6 +433,20 @@ FAQ_MORE = {"ja": "ほかの質問は「よくある質問」のページへ →
             "pt": "Mais dúvidas? Veja todas as perguntas frequentes →", "es": "¿Más dudas? Mira todas las preguntas frecuentes →"}
 
 
+NEXT_LABEL = {"ja": "あわせて読む", "en": "Related guide", "pt": "Leia também", "es": "Lee también"}
+
+
+def next_card(q, lang):
+    # 見た目は style に直接書く（共通の CSS に足すと、使わないページまで全部変わるため）
+    pic = (f'<img src="{esc(q.image)}" alt="" loading="lazy" style="width:96px;height:72px;object-fit:cover;'
+           f'border-radius:8px;flex:none;margin:0">' if q.image else "")
+    return (f'<a class="nextcard" data-place="next-mid" href="{blog_path(lang, q.slug)}" style="display:flex;gap:14px;'
+            f'align-items:center;margin:1.8em 0;padding:12px 14px;background:var(--ink2);border:1px solid var(--rule);'
+            f'border-radius:12px;color:inherit;text-decoration:none">{pic}<span style="display:flex;flex-direction:column;gap:4px;min-width:0">'
+            f'<span style="font-size:12px;letter-spacing:.06em;color:var(--green)">{esc(NEXT_LABEL[lang])} →</span>'
+            f'<b style="font-size:15.5px;line-height:1.5">{esc(q.title(lang))}</b></span></a>')
+
+
 def faq_more_line(lang):
     return f'<p class="faq-more"><a href="{faq_path(lang)}">{esc(FAQ_MORE[lang])}</a></p>'
 
@@ -457,6 +472,14 @@ def render_body(md, ctx):
         elif m := re.fullmatch(r"\{\{appstore:([a-z0-9-]+)\}\}", b.strip()):
             # ほかの場所の枠（{{appstore:borrow}} など）。GA の placement はその名前
             out.append(cta(ctx.lang, ctx.slug, m.group(1)))
+        elif m := re.fullmatch(r"\{\{next:([a-z0-9-]+)\}\}", b.strip()):
+            # 本文のとちゅうの「あわせて読む」カード（{{next:slug}}）。記事の終わりまで読まない人にも次の記事を見せる。
+            # 押された数は consent.js の internal_click（placement=next-mid）。先の記事が未公開なら出さない
+            q = ctx.posts.get(m.group(1))
+            if m.group(1) not in ctx.published or q is None:
+                ctx.warnings.append(f"{ctx.slug}/{ctx.lang}: まだ公開されていない記事 {m.group(1)} のカードは出さない")
+            else:
+                out.append(next_card(q, ctx.lang))
         elif m := re.fullmatch(r"\{\{video:([^|}]+)\|([^|}]+)\|([^}]+)\}\}", b.strip()):
             # 音なし・くり返しの短い動画（{{video:動画|ポスター画像|説明}}）
             src, poster, cap = (x.strip() for x in m.groups())
@@ -842,6 +865,7 @@ def json_ld(p, lang, faq=()):
 
 def article_page(p, lang, posts, published, today, cats=None):
     ctx = Ctx(lang, published, p.slug)
+    ctx.posts = {q.slug: q for q in posts}
     body_html = render_body(p.text[lang][1], ctx)
     u = UI[lang]
     # 本文の中に同じ画像があるとき・本文が動画で始まるときは、上に重ねて出さない（顔の写真は一覧と SNS 用）
@@ -854,7 +878,7 @@ def article_page(p, lang, posts, published, today, cats=None):
     others = [q for q in posts if q.slug != p.slug]
     others.sort(key=lambda q: (not (q.hub and q.category == p.category), q.category != p.category, -q.date.toordinal()))
     more = "".join(card(q, lang, flag=status_flag(q, lang, today)) for q in others[:3])
-    more_html = (f'<section class="col more"><h2>{esc(u["latest"])}</h2><div class="cards">{more}</div></section>'
+    more_html = (f'<section class="col more" data-place="more"><h2>{esc(u["latest"])}</h2><div class="cards">{more}</div></section>'
                  if more else "")
     body = f"""<article class="col-n post">
   <p class="crumb"><a href="{blog_path(lang)}">← {esc(u['back'])}</a></p>

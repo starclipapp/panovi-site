@@ -116,6 +116,20 @@
       placement: where(a), lang: document.documentElement.lang, transport_type: "beacon" });
   });
 
+  // サイトの中のほかのページへのリンクが押されたら internal_click を送る（読んだ人が次にどこへ行ったか）。
+  //   page: 今のページ　link_to: 行き先のパス
+  //   placement: 上と同じ決め方（記事の終わりのカード more・本文のとちゅうのカード next-mid など）。記事の本文の文字のリンクは prose
+  //   同じページの中の移動（#だけ違う）と、App Store（appstore_click で数える）は送らない
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !loaded || a.hostname !== location.hostname) return;
+    if (a.pathname === location.pathname) return;
+    var pl = where(a);
+    if (pl === "body" && a.closest(".prose")) pl = "prose";  // 記事の本文の中の文字のリンク
+    gtag("event", "internal_click", { page: location.pathname, link_to: a.pathname, placement: pl,
+      lang: document.documentElement.lang, transport_type: "beacon" });
+  });
+
   // どこまで読んだか。GA が自分で数える 90%（scroll）に加えて、25・50・75% を scroll_depth で送る（1ページ1回ずつ）。
   //   percent_scrolled: 25・50・75　page: ページのパス　lang: ページの言語
   var depthSent = {};

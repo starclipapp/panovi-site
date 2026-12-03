@@ -30,6 +30,8 @@ Not sure what to film with? See “[What should you use to film a youth soccer m
 
 Once set up, use **"Check the setup"** to check the overlap, and **"Preview 3 seconds of motion"** to make sure both goals are in frame. Get this done before kickoff.
 
+{{next:tripod-setup}}
+
 ## A third iPhone as a remote in your hand
 
 If you have a third iPhone, it can be a remote in your hand. Just scan the first iPhone's QR code and choose **"Use as remote"**. You can also add one later with **"Add a remote"**.
@@ -62,6 +64,8 @@ After you stop recording, each recorded set appears in your library. With **"Sti
 - **Zoom in within the app**: double-tap to zoom in, drag to pan left and right. Play away from the ball is all still there in the frame
 - **Share with the team**: use "Export for YouTube" to make it 8K size, and it stays sharp even on a big screen. Set it to unlisted, and only people who have the URL can watch it
 - **Zoom in on any screen**: On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan the wide video in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around
+
+{{next:first-video}}
 
 ## Frequently asked questions
 

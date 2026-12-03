@@ -30,6 +30,8 @@ Em dúvida sobre o que usar? Veja “[Qual câmera usar para filmar jogo de fute
 
 Depois de posicionar, use **“Verificar alinhamento”** para ver a sobreposição e **“Ver 3 segundos de movimento”** para conferir se as duas traves aparecem. Faça isso antes do pontapé inicial.
 
+{{next:tripod-setup}}
+
 ## Um terceiro iPhone como controle remoto na sua mão
 
 Se você tiver um terceiro iPhone, ele vira um controle remoto na sua mão. Basta ler o código QR do primeiro iPhone e escolher **“Usar como controle”**. Também dá para incluir depois, em **“Adicionar controle”**.
@@ -62,6 +64,8 @@ Quando você para a gravação, cada par de vídeos aparece na biblioteca. Com *
 - **Dê zoom no app**: toque duas vezes para dar zoom e arraste para os lados. Tudo o que acontece longe da bola também fica guardado na imagem
 - **Compartilhe com o time**: em “Exportar para uso no YouTube”, exporte em tamanho 8K para os detalhes continuarem nítidos até em uma tela grande. Se publicar como não listado, só quem tiver o link consegue assistir
 - **Zoom em qualquer tela**: No celular, dê zoom com os dedos na tela cheia do YouTube; no computador, dê zoom e mova o vídeo horizontal no [panovi viewer](viewer:); na TV, envie ao YouTube em “8K + VR” e mude o ponto de vista
+
+{{next:first-video}}
 
 ## Perguntas frequentes
 
