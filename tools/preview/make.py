@@ -4,6 +4,8 @@
 使いかた（リポジトリの一番上で）:
     sh tools/preview.sh <枝>            # その枝で足した・変えた記事を全部
     sh tools/preview.sh <枝> <slug>...   # 記事を指定
+    記事を変えていない枝（手で書いたページだけを変えた枝。archive_20261028_blur/ など）は、
+    その枝で変えた .html を、そのまま確認ページにする（preview/<一番上のフォルダ>-<ランダム>/ の下に、同じ並びで）
 
 何をするか:
   1. <枝> を一時の作業場（git worktree）に出し、予約・下書きも入れて丸ごと作る（build.py --preview）
@@ -73,8 +75,16 @@ def main():
     if not slugs:
         slugs = sorted({p.split("/")[2] for p in changed
                         if p.startswith("content/blog/") and p.count("/") >= 3})
+    # 記事でなく、手で書いたページ（.html）を変えた枝: {名前: [(下の道, 元のファイル)]}
+    pages = {}
     if not slugs:
-        fail(f"{branch} で変えた記事が見つかりません（slug を指定してください）")
+        for f in changed:
+            if f.endswith(".html") and "/" in f and f.split("/")[0] not in ("content", "preview", "tools", "blog") \
+                    and f.split("/")[0] not in LANG_PREFIX:
+                top, rest = f.split("/", 1)
+                pages.setdefault(top, []).append((rest.removesuffix("index.html"), f))
+    if not slugs and not pages:
+        fail(f"{branch} で変えた記事・ページが見つかりません（slug を指定してください）")
     # その枝で足した・変えた画像・動画（main の公開中のものは、そのまま本物の URL で読める）
     new_assets = {"/" + p for p in changed
                   if re.match(r"(img|viewer)/.+\.(jpe?g|png|webp|gif|svg|mp4|mov|webm)$", p, re.I)}
@@ -88,6 +98,22 @@ def main():
         subprocess.run([sys.executable, "tools/blog/build.py", "--preview", str(out)], cwd=wt, check=True,
                        stdout=subprocess.DEVNULL)
         made, skipped = [], set()
+        for name, files in pages.items():
+            dest = existing_dir(name) or ROOT / "preview" / f"{name}-{secrets.token_hex(5)}"
+            for sub, f in files:
+                html = (wt / f).read_text(encoding="utf-8")
+                html, sk = prepare(html, wt, new_assets, branch)
+                skipped |= sk
+                m = re.search(r'<html[^>]*\blang="([a-z]{2})', html)
+                plain = tmp / "plain" / name / sub / "index.html"
+                plain.parent.mkdir(parents=True, exist_ok=True)
+                plain.write_text(html, encoding="utf-8")
+                encrypt(plain, enc / name / sub, pw, sl, m.group(1) if m else "ja")
+                target = dest / sub / "index.html"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(add_noindex((enc / name / sub / "index.html").read_text(encoding="utf-8")),
+                                  encoding="utf-8")
+                made.append("/" + str(target.relative_to(ROOT)).removesuffix("index.html"))
         for slug in slugs:
             dest = existing_dir(slug) or ROOT / "preview" / f"{slug}-{secrets.token_hex(5)}"
             for lang, pre in LANG_PREFIX.items():
@@ -132,6 +158,9 @@ def prepare(html, wt, new_assets, branch):
     # GA を外す（consent.js が GA と、App Store・SNS の数えを読み込む）
     html = re.sub(r'<!-- Google tag \(gtag\.js\) -->\s*', "", html)
     html = re.sub(r'<script[^>]+src="/consent\.js[^"]*"[^>]*></script>\s*', "", html)
+    # 手で書いた古いページ（archive など）の、じかに書いた GA
+    html = re.sub(r'<script[^>]+src="https://www\.googletagmanager\.com/gtag/js[^"]*"[^>]*></script>\s*', "", html)
+    html = re.sub(r"<script>(?:(?!</script>).)*gtag\('config'(?:(?!</script>).)*</script>\s*", "", html, flags=re.S)
     html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + BANNER.format(b=branch), html, count=1)
     skipped = set()
 
