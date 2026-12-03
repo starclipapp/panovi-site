@@ -375,6 +375,8 @@ class Ctx:
         self.ids = set()
         self.toc = []         # [(id, 見出し)]  ## の目次
         self.posts = {}       # slug → 記事（{{next:slug}} のカードに題・画像を出す）
+        self.h2 = ""          # いま書いている ## の見出し
+        self.next_end = set()  # 「次に読む」のカードに出した slug（記事の下の「ガイド」のカードには重ねて出さない）
 
 
 def strip_tags(h):
@@ -438,15 +440,35 @@ FAQ_MORE = {"ja": "ほかの質問は「よくある質問」のページへ →
 NEXT_LABEL = {"ja": "あわせて読む", "en": "Related guide", "pt": "Leia também", "es": "Lee también"}
 
 
-def next_card(q, lang):
-    # 見た目は style に直接書く（共通の CSS に足すと、使わないページまで全部変わるため）
-    pic = (f'<img src="{esc(q.image)}" alt="" loading="lazy" style="width:96px;height:72px;object-fit:cover;'
+# 本文の「## 次に読む」の見出し（この見出しの下の、記事へのリンクだけの箇条書きは、絵つきのカードにする）
+NEXT_HEAD = {"ja": "次に読む", "en": "Read next", "pt": "Leia também", "es": "Sigue leyendo"}
+CLAMP2 = "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"
+
+
+def next_card(q, lang, label=True, desc=False, place="next-mid"):
+    """記事へのカード（絵・題）。見た目は style に直接書く（共通の CSS に足すと、使わないページまで全部変わるため）。
+    label: 「あわせて読む →」を上に出す（1枚だけのとき）　desc: 説明を2行まで出す（記事の終わりの「次に読む」）"""
+    big = desc
+    w, h = (120, 90) if big else (96, 72)
+    pic = (f'<img src="{esc(q.image)}" alt="" loading="lazy" style="width:{w}px;height:{h}px;object-fit:cover;'
            f'border-radius:8px;flex:none;margin:0">' if q.image else "")
-    return (f'<a class="nextcard" data-place="next-mid" href="{blog_path(lang, q.slug)}" style="display:flex;gap:14px;'
-            f'align-items:center;margin:1.8em 0;padding:12px 14px;background:var(--ink2);border:1px solid var(--rule);'
+    top = (f'<span style="font-size:12px;letter-spacing:.06em;color:var(--green)">{esc(NEXT_LABEL[lang])} →</span>'
+           if label else "")
+    sub = (f'<span style="font-size:13px;line-height:1.6;color:var(--dim);{CLAMP2}">{esc(q.desc(lang))}</span>'
+           if desc else "")
+    dp = f' data-place="{place}"' if place else ""
+    return (f'<a class="nextcard"{dp} href="{blog_path(lang, q.slug)}" style="display:flex;gap:14px;'
+            f'align-items:center;margin:{"1.8em 0" if label else "0"};padding:12px 14px;background:var(--ink2);'
+            f'border:1px solid {"rgba(0,249,148,.35)" if big else "var(--rule)"};'
             f'border-radius:12px;color:inherit;text-decoration:none">{pic}<span style="display:flex;flex-direction:column;gap:4px;min-width:0">'
-            f'<span style="font-size:12px;letter-spacing:.06em;color:var(--green)">{esc(NEXT_LABEL[lang])} →</span>'
-            f'<b style="font-size:15.5px;line-height:1.5">{esc(q.title(lang))}</b></span></a>')
+            f'{top}<b style="font-size:{"16px" if big else "15.5px"};line-height:1.5;{CLAMP2 if big else ""}">{esc(q.title(lang))}</b>{sub}</span></a>')
+
+
+def next_cards(qs, lang, place, head=""):
+    """何枚かのカードを縦に並べる。place は GA の placement（next-mid・next-end）"""
+    h = (f'<p style="margin:0 0 2px;font-size:12px;letter-spacing:.06em;color:var(--green)">{esc(head)}</p>' if head else "")
+    return (f'<div class="nextcards" data-place="{place}" style="display:grid;gap:10px;margin:1.6em 0">{h}'
+            + "".join(next_card(q, lang, label=False, desc=place == "next-end", place="") for q in qs) + "</div>")
 
 
 def faq_more_line(lang):
@@ -474,14 +496,20 @@ def render_body(md, ctx):
         elif m := re.fullmatch(r"\{\{appstore:([a-z0-9-]+)\}\}", b.strip()):
             # ほかの場所の枠（{{appstore:borrow}} など）。GA の placement はその名前
             out.append(cta(ctx.lang, ctx.slug, m.group(1)))
-        elif m := re.fullmatch(r"\{\{next:([a-z0-9-]+)\}\}", b.strip()):
-            # 本文のとちゅうの「あわせて読む」カード（{{next:slug}}）。記事の終わりまで読まない人にも次の記事を見せる。
-            # 押された数は consent.js の internal_click（placement=next-mid）。先の記事が未公開なら出さない
-            q = ctx.posts.get(m.group(1))
-            if m.group(1) not in ctx.published or q is None:
-                ctx.warnings.append(f"{ctx.slug}/{ctx.lang}: まだ公開されていない記事 {m.group(1)} のカードは出さない")
-            else:
-                out.append(next_card(q, ctx.lang))
+        elif m := re.fullmatch(r"\{\{next:([a-z0-9-]+(?:,[a-z0-9-]+)*)\}\}", b.strip()):
+            # 本文のとちゅうの「あわせて読む」カード（{{next:slug}}、何本でも {{next:a,b,c}}）。
+            # 記事の終わりまで読まない人にも次の記事を見せる。押された数は consent.js の internal_click（placement=next-mid）。
+            # 先の記事が未公開なら、そのカードは出さない
+            qs = []
+            for sl in m.group(1).split(","):
+                if sl not in ctx.published or sl not in ctx.posts:
+                    ctx.warnings.append(f"{ctx.slug}/{ctx.lang}: まだ公開されていない記事 {sl} のカードは出さない")
+                else:
+                    qs.append(ctx.posts[sl])
+            if len(qs) == 1:
+                out.append(next_card(qs[0], ctx.lang))
+            elif qs:
+                out.append(next_cards(qs, ctx.lang, "next-mid", NEXT_LABEL[ctx.lang]))
         elif m := re.fullmatch(r"\{\{video:([^|}]+)\|([^|}]+)\|([^}]+)\}\}", b.strip()):
             # 音なし・くり返しの短い動画（{{video:動画|ポスター画像|説明}}）
             src, poster, cap = (x.strip() for x in m.groups())
@@ -524,6 +552,7 @@ def render_body(md, ctx):
             ctx.toc.append((hid, first[3:].strip()))
             out.append(f'<h2 id="{hid}">{inline(first[3:], ctx)}</h2>')
             ctx.in_faq = ctx.faq_all or first[3:].strip() == FAQ_HEADING[ctx.lang]
+            ctx.h2 = first[3:].strip()
         elif all(ln.startswith("|") for ln in lines) and len(lines) >= 3 and re.fullmatch(r"[|:\- ]+", lines[1]):
             cells = lambda ln: [c.strip() for c in ln.strip().strip("|").split("|")]
             head = "".join(f"<th>{inline(c, ctx)}</th>" for c in cells(lines[0]))
@@ -537,6 +566,23 @@ def render_body(md, ctx):
             if cap:
                 fig += f"<figcaption>{inline(cap, ctx)}</figcaption>"
             out.append(fig + "</figure>")
+        elif (ctx.h2 == NEXT_HEAD[ctx.lang] and ctx.posts
+              and all(re.fullmatch(r"- \[[^\]]+\]\([^)\s]+\)", ln.strip()) for ln in lines)
+              and any(re.fullmatch(r"- \[[^\]]+\]\(post:[a-z0-9-]+\)", ln.strip()) for ln in lines)):
+            # 「次に読む」の、リンク1本ずつの箇条書き → 記事へのリンクは絵と説明つきのカード（placement=next-end）、
+            # それ以外（よくある質問・トップの節など）は、カードの下に文字のリンクで。未公開の記事は出さない
+            qs, rest = [], []
+            for ln in lines:
+                mm = re.fullmatch(r"- \[[^\]]+\]\(post:([a-z0-9-]+)\)", ln.strip())
+                if not mm:
+                    rest.append(ln[2:])
+                elif mm.group(1) in ctx.published and mm.group(1) in ctx.posts:
+                    qs.append(ctx.posts[mm.group(1)])
+            ctx.next_end |= {q.slug for q in qs}
+            if qs:
+                out.append(next_cards(qs, ctx.lang, "next-end"))
+            if rest:
+                out.append("<ul>" + "".join(f"<li>{inline(it, ctx)}</li>" for it in rest) + "</ul>")
         elif all(re.match(r"- ", ln) for ln in lines):
             # リンク1本だけの項目（「次に読む」など）は、先の記事が未公開なら項目ごと出さない
             items = [ln[2:] for ln in lines
@@ -895,7 +941,7 @@ def article_page(p, lang, posts, published, today, cats=None):
     # 次に読む: 同じ分類の中心の記事（hub: yes）を1本目に → 同じ分類 → ほかの記事、新しい順。あわせて3本
     # 記事がふえても、中心の記事へのリンクがどの記事からも消えないようにする
     # home: no の記事（ほかの会社の名前が題にある記事など）は、ほかの記事の「次に読む」にも出さない
-    others = [q for q in posts if q.slug != p.slug and q.home]
+    others = [q for q in posts if q.slug != p.slug and q.home and q.slug not in ctx.next_end]
     others.sort(key=lambda q: (not (q.hub and q.category == p.category), q.category != p.category, -q.date.toordinal()))
     more = "".join(card(q, lang, flag=status_flag(q, lang, today)) for q in others[:3])
     more_html = (f'<section class="col more" data-place="more"><h2>{esc(u["latest"])}</h2><div class="cards">{more}</div></section>'

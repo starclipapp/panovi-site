@@ -22,6 +22,8 @@ keywords: XbotGo 代わり, XbotGo 代替, XbotGo 比較, サッカー 試合 �
 - **試合の流れや並び（ポジション）を、全体で見たい**：だれがどこにいたかが、1本の映像でわかります
 - **撮るときに追わなくても、見るときに寄れる**：スマホ・パソコン・テレビで、あとから見たい所へ寄れます（下の表）
 
+{{next:film-whole-zoom-later,watch-and-cheer,team-match-record}}
+
 ## しくみとできることのちがい
 
 | | panovi | XbotGo（Chameleon） |
