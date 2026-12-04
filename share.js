@@ -1,6 +1,9 @@
 /* 共有ボタン（全ページ共通）。ページには置き場所と読み込みだけを書く:
      <div class="share" data-share></div>
-     <script src="/share.js?v=20261202" defer></script>
+     <script src="/share.js?v=20261205" defer></script>
+   置き場所（data-share の値。GA の share の placement になる）:
+     top … 題（h1）のすぐ下。小さい形（share-compact）。スマホでは1行で横にすべる
+     （空）… フッター
    - SNS の読み込み用スクリプトは使わない。ボタンはただのリンク（速さ・プライバシーのため）
    - 共有する URL は <link rel="canonical">（無ければ今の URL から ?・# を外したもの）、題は <title>
    - 言葉は <html lang> で切りかえる（ja・en・pt・es）
@@ -26,6 +29,12 @@
     ".share-btn:hover,.share-btn:focus-visible{border-color:currentColor;background:rgba(127,127,127,.12)}" +
     ".share-btn svg{width:15px;height:15px;flex:none}" +
     ".share-btn[data-done]{border-color:#00c878}" +
+    ".share-compact{padding:14px 0 4px;gap:8px 10px}" +
+    ".share-compact .share-head{font-size:12.5px}" +
+    ".share-compact .share-btn{min-height:34px;padding:0 12px;font-size:12.5px}" +
+    "@media(max-width:600px){.share-compact{flex-wrap:nowrap}.share-compact .share-list{flex-wrap:nowrap;overflow-x:auto;" +
+    "-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.share-compact .share-list::-webkit-scrollbar{display:none}" +
+    ".share-compact .share-head{white-space:nowrap}}" +
     "@media(max-width:420px){.share-btn{padding:0 13px;font-size:13px}}";
 
   // 線だけの小さな印（ブランドのロゴは使わない）
@@ -44,9 +53,11 @@
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
-  function track(method) {
+  // placement: top（題の下）・footer
+  function track(method, placement) {
     if (typeof window.gtag === "function") {
-      window.gtag("event", "share", { method: method, content_type: "page", item_id: location.pathname });
+      window.gtag("event", "share", { method: method, content_type: "page", item_id: location.pathname,
+        placement: placement || "footer" });
     }
   }
   function copy(text) {
@@ -62,6 +73,8 @@
 
   function render(box) {
     var t = L[lang()], url = pageUrl(), title = document.title, u = encodeURIComponent(url), ti = encodeURIComponent(title);
+    var place = box.getAttribute("data-share") || "footer";
+    if (place === "top") box.classList.add("share-compact");
     var by = {
       x: ["x", "X", "https://x.com/intent/tweet?text=" + ti + "&url=" + u],
       line: ["line", "LINE", "https://social-plugins.line.me/lineit/share?url=" + u],
@@ -88,16 +101,16 @@
       if (!b) return;
       var to = b.getAttribute("data-share-to");
       if (to === "device") {
-        navigator.share({ title: title, url: url }).then(function () { track("device"); }, function () {});
+        navigator.share({ title: title, url: url }).then(function () { track("device", place); }, function () {});
       } else if (to === "copy") {
         copy(url).then(function () {
           var s = b.querySelector("span");
           s.textContent = t.copied; b.setAttribute("data-done", "");
           setTimeout(function () { s.textContent = t.copy; b.removeAttribute("data-done"); }, 2000);
-          track("copy");
+          track("copy", place);
         }, function () { window.prompt(t.copy, url); });
       } else {
-        track(to);
+        track(to, place);
       }
     });
   }

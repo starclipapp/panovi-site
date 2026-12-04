@@ -783,7 +783,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
   </div>
 </header>
 <main>
-{body}
+{share_top(body)}
 </main>
 <div class="col share" data-share></div>
 {follow_line(lang) if og_type == "article" else ""}<footer class="col foot">
@@ -800,10 +800,18 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
   {lang_links(paths, lang)}
 </footer>
 {L.LANG_MENU_JS}
-<script src="/share.js?v=20261202" defer></script>
+<script src="/share.js?v=20261205" defer></script>
 {scripts}</body>
 </html>
 """
+
+
+SHARE_TOP = '<div class="share" data-share="top"></div>'
+
+
+def share_top(body):
+    """題（h1）のすぐ下に共有ボタン（/share.js が小さい形で描く。GA の placement=top）。フッターの共有はそのまま"""
+    return re.sub(r"(</h1>)", lambda m: m.group(1) + "\n  " + SHARE_TOP, body, count=1)
 
 
 def card(p, lang, big=False, label=None, flag=""):

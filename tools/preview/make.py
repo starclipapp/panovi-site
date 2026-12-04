@@ -4,6 +4,8 @@
 使いかた（リポジトリの一番上で）:
     sh tools/preview.sh <枝>            # その枝で足した・変えた記事を全部
     sh tools/preview.sh <枝> <slug>...   # 記事を指定
+    sh tools/preview.sh <枝> index.html en/index.html whole-match   # ページ（.html）と記事をまぜて指定もできる
+      （一番上のページ index.html・en/index.html などは preview/top-<ランダム>/ の下に置く）
     記事を変えていない枝（手で書いたページだけを変えた枝。archive_20261028_blur/ など）は、
     その枝で変えた .html を、そのまま確認ページにする（preview/<一番上のフォルダ>-<ランダム>/ の下に、同じ並びで）
 
@@ -68,16 +70,23 @@ def salt():
 def main():
     if len(sys.argv) < 2:
         fail("使いかた: sh tools/preview.sh <枝> [slug ...]")
-    branch, slugs = sys.argv[1], sys.argv[2:]
+    branch, args = sys.argv[1], sys.argv[2:]
+    slugs = [a for a in args if not a.endswith(".html")]
     git("rev-parse", "--verify", branch)
     base = git("merge-base", "origin/main", branch).strip()
     changed = git("diff", "--name-only", "--diff-filter=AM", base, branch).split()
-    if not slugs:
+    if not args:
         slugs = sorted({p.split("/")[2] for p in changed
                         if p.startswith("content/blog/") and p.count("/") >= 3})
     # 記事でなく、手で書いたページ（.html）を変えた枝: {名前: [(下の道, 元のファイル)]}
     pages = {}
-    if not slugs:
+    for f in (a for a in args if a.endswith(".html")):
+        head = f.split("/", 1)[0]
+        if "/" in f and head not in LANG_PREFIX:
+            pages.setdefault(head, []).append((f.split("/", 1)[1].removesuffix("index.html"), f))
+        else:
+            pages.setdefault("top", []).append((f.removesuffix("index.html"), f))
+    if not args and not slugs:
         for f in changed:
             if f.endswith(".html") and "/" in f and f.split("/")[0] not in ("content", "preview", "tools", "blog") \
                     and f.split("/")[0] not in LANG_PREFIX:
@@ -88,6 +97,8 @@ def main():
     # その枝で足した・変えた画像・動画（main の公開中のものは、そのまま本物の URL で読める）
     new_assets = {"/" + p for p in changed
                   if re.match(r"(img|viewer)/.+\.(jpe?g|png|webp|gif|svg|mp4|mov|webm)$", p, re.I)}
+    # その枝で変えた共通のスクリプト（/share.js など）は、ページの中に埋めこむ（main の古い版を読まないように）
+    new_assets |= {"/" + p for p in changed if p.endswith(".js") and not p.startswith(("tools/", "preview/"))}
     pw = password()
     sl = salt()
 
@@ -102,6 +113,9 @@ def main():
             dest = existing_dir(name) or ROOT / "preview" / f"{name}-{secrets.token_hex(5)}"
             for sub, f in files:
                 html = (wt / f).read_text(encoding="utf-8")
+                # 元のページの「./js/app.js」などの相対の道が、確認ページの場所でも元のフォルダを指すように
+                base = "/" + f.rsplit("/", 1)[0] + "/" if "/" in f else "/"
+                html = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + f'<base href="{base}">', html, count=1)
                 html, sk = prepare(html, wt, new_assets, branch)
                 skipped |= sk
                 m = re.search(r'<html[^>]*\blang="([a-z]{2})', html)
@@ -176,6 +190,14 @@ def prepare(html, wt, new_assets, branch):
         mime = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
         return m.group(1) + f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode() + m.group(3)
 
+    def inline_js(m):
+        path = m.group(1)
+        f = wt / path.lstrip("/")
+        if path not in new_assets or not f.is_file():
+            return m.group(0)
+        return "<script>" + f.read_text(encoding="utf-8").replace("</script", "<\\/script") + "</script>"
+
+    html = re.sub(r'<script[^>]*\ssrc="(/[^"?]+\.js)(?:\?[^"]*)?"[^>]*></script>', inline_js, html)
     html = re.sub(r'((?:src|poster|href|content)=")(/[^"]+)(")', inline, html)
     return html, skipped
 
