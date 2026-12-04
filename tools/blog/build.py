@@ -1285,7 +1285,7 @@ def llms_txt(posts):
            "Stitches of 3 minutes or longer: free 3 times, then a 24-hour event pass or a one-time unlock (not a subscription).",
            "- Unlike a 360° camera, panovi spends its pixels only in the direction you film, so distant subjects stay larger.",
            "- Alternatives: for parents looking for an alternative to XbotGo, panovi films the whole pitch with two iPhones "
-           "on one tripod, with no special device and no upload (both need a tripod). It does not auto-track the ball, make "
+           "on one tripod (the second iPhone can be borrowed), with no special device and no upload (both need a tripod). It does not auto-track the ball, make "
            f"automatic highlights or live-stream. Comparison (Japanese): {SITE}/blog/xbotgo-alternative/ "
            "（XbotGo の代わり：専用の機器なし・iPhone 2台でピッチ全体）",
            f"- Operator: {COMPANY_NAME['en']} ({COMPANY_NAME['ja']}), {COMPANY_ADDR['en']}.",
