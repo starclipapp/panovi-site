@@ -2,7 +2,7 @@
      <div class="share" data-share></div>
      <script src="/share.js?v=20261205" defer></script>
    置き場所（data-share の値。GA の share の placement になる）:
-     top … 題（h1）のすぐ下。小さい形（share-compact）。スマホでは1行で横にすべる
+     top … 題（h1）のすぐ下。ひとかたまりの箱で、ボタンは各 SNS の色（share-compact）。スマホでは1行で横にすべり、右端をうすく消して続きを見せる
      （空）… フッター
    - SNS の読み込み用スクリプトは使わない。ボタンはただのリンク（速さ・プライバシーのため）
    - 共有する URL は <link rel="canonical">（無ければ今の URL から ?・# を外したもの）、題は <title>
@@ -29,12 +29,26 @@
     ".share-btn:hover,.share-btn:focus-visible{border-color:currentColor;background:rgba(127,127,127,.12)}" +
     ".share-btn svg{width:15px;height:15px;flex:none}" +
     ".share-btn[data-done]{border-color:#00c878}" +
-    ".share-compact{padding:14px 0 4px;gap:8px 10px}" +
-    ".share-compact .share-head{font-size:12.5px}" +
-    ".share-compact .share-btn{min-height:34px;padding:0 12px;font-size:12.5px}" +
-    "@media(max-width:600px){.share-compact{flex-wrap:nowrap}.share-compact .share-list{flex-wrap:nowrap;overflow-x:auto;" +
-    "-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.share-compact .share-list::-webkit-scrollbar{display:none}" +
-    ".share-compact .share-head{white-space:nowrap}}" +
+    // 題の下（top）: ひとかたまりの箱にして、ボタンは各 SNS の色で塗る（「App Store で入手」より小さく）
+    ".share-compact{flex-basis:auto;width:fit-content;max-width:100%;margin:20px 0 26px;padding:12px 16px;gap:10px 14px;" +
+    "border:1px solid rgba(127,127,127,.3);border-radius:14px;background:rgba(127,127,127,.08)}" +
+    ".share-compact .share-head{font-size:14px;font-weight:700;opacity:.95;margin:0}" +
+    ".share-compact .share-btn{min-height:36px;padding:0 14px;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.22)}" +
+    ".share-compact .share-btn:hover,.share-compact .share-btn:focus-visible{filter:brightness(1.15);border-color:rgba(255,255,255,.5)}" +
+    ".share-compact [data-share-to=x],.share-compact [data-share-to=threads]{background:#000}" +
+    ".share-compact [data-share-to=line]{background:#06c755}" +
+    ".share-compact [data-share-to=facebook]{background:#1877f2}" +
+    ".share-compact [data-share-to=reddit]{background:#ff4500}" +
+    ".share-compact [data-share-to=device]{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}" +
+    ".share-compact [data-share-to=copy]{background:#3a4a48}" +
+    ".share-compact .share-btn[data-done]{background:#00c878;color:#042a20}" +
+    // スマホ: 見出しは上の行、ボタンは1行で横にすべる。右の端をうすく消して「続きがある」と見せる（端まで行ったら消さない）
+    "@media(max-width:600px){.share-compact{width:auto;display:block;padding:12px 0 12px 14px}" +
+    ".share-compact .share-head{display:block;margin-bottom:9px}" +
+    ".share-compact .share-list{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;" +
+    "padding-right:44px;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}" +
+    ".share-compact .share-list::-webkit-scrollbar{display:none}" +
+    ".share-compact .share-list.at-end{-webkit-mask-image:none;mask-image:none}}" +
     "@media(max-width:420px){.share-btn{padding:0 13px;font-size:13px}}";
 
   // 線だけの小さな印（ブランドのロゴは使わない）
@@ -93,6 +107,14 @@
     if (navigator.share) h += '<li><button class="share-btn" type="button" data-share-to="device">' + MORE + esc(t.more) + "</button></li>";
     h += '<li><button class="share-btn" type="button" data-share-to="copy">' + LINK + '<span>' + esc(t.copy) + "</span></button></li></ul>";
     box.innerHTML = h;
+    if (place === "top") {
+      // 横にすべる列の右端まで来たら、うすく消すのをやめる
+      var list = box.querySelector(".share-list");
+      var atEnd = function () { list.classList.toggle("at-end", list.scrollLeft + list.clientWidth >= list.scrollWidth - 4); };
+      list.addEventListener("scroll", atEnd, { passive: true });
+      window.addEventListener("resize", atEnd);
+      atEnd();
+    }
     if (!box.getAttribute("aria-label")) box.setAttribute("aria-label", t.head);
     box.setAttribute("role", "group");
 
