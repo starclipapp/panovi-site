@@ -12,10 +12,10 @@
    見た目もここで一緒に入れる（CSS を別のファイルにしない）。色はまわりの文字色に合わせる。 */
 (function () {
   var L = {
-    ja: { head: "このページを共有", copy: "リンクをコピー", copied: "コピーしました", more: "Instagram など" },
-    en: { head: "Share this page", copy: "Copy link", copied: "Copied", more: "Instagram & more" },
-    pt: { head: "Compartilhar esta página", copy: "Copiar link", copied: "Link copiado", more: "Instagram e mais" },
-    es: { head: "Compartir esta página", copy: "Copiar enlace", copied: "Enlace copiado", more: "Instagram y más" }
+    ja: { head: "共有", copy: "リンクをコピー", copied: "コピーしました", more: "Instagram など" },
+    en: { head: "Share", copy: "Copy link", copied: "Copied", more: "Instagram & more" },
+    pt: { head: "Compartilhar", copy: "Copiar link", copied: "Link copiado", more: "Instagram e mais" },
+    es: { head: "Compartir", copy: "Copiar enlace", copied: "Enlace copiado", more: "Instagram y más" }
   };
   var CSS =
     ".share{flex-basis:100%;margin:0 auto;padding:22px 0 26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;line-height:1.4}" +
@@ -33,7 +33,8 @@
     ".share-compact{flex-basis:auto;width:fit-content;max-width:100%;margin:20px 0 26px;padding:12px 16px;gap:10px 14px;" +
     "border:1px solid rgba(127,127,127,.3);border-radius:14px;background:rgba(127,127,127,.08)}" +
     ".share-compact .share-head{font-size:14px;font-weight:700;opacity:.95;margin:0}" +
-    ".share-compact .share-btn{min-height:36px;padding:0 14px;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.22)}" +
+    ".share-compact{flex-wrap:nowrap}.share-compact .share-head{flex:none}.share-compact .share-list{min-width:0;gap:6px}" +
+    ".share-compact .share-btn{min-height:36px;padding:0 12px;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.22)}" +
     ".share-compact .share-btn:hover,.share-compact .share-btn:focus-visible{filter:brightness(1.15);border-color:rgba(255,255,255,.5)}" +
     ".share-compact [data-share-to=x],.share-compact [data-share-to=threads]{background:#000}" +
     ".share-compact [data-share-to=line]{background:#06c755}" +
@@ -42,9 +43,10 @@
     ".share-compact [data-share-to=device]{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}" +
     ".share-compact [data-share-to=copy]{background:#3a4a48}" +
     ".share-compact .share-btn[data-done]{background:#00c878;color:#042a20}" +
-    // スマホ: 見出しは上の行、ボタンは1行で横にすべる。右の端をうすく消して「続きがある」と見せる（端まで行ったら消さない）
-    "@media(max-width:600px){.share-compact{width:auto;display:block;padding:12px 0 12px 14px}" +
-    ".share-compact .share-head{display:block;margin-bottom:9px}" +
+    // スマホ: 見出しとボタンを1行に。ボタンは横にすべる。右の端をうすく消して「続きがある」と見せる（端まで行ったら消さない）
+    "@media(max-width:600px){.share-compact{width:auto;flex-wrap:nowrap;padding:10px 0 10px 14px;gap:10px}" +
+    ".share-compact .share-head{flex:none;white-space:nowrap}" +
+    ".share-compact .share-list{min-width:0}" +
     ".share-compact .share-list{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;" +
     "padding-right:44px;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}" +
     ".share-compact .share-list::-webkit-scrollbar{display:none}" +
