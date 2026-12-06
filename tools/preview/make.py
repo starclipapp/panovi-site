@@ -14,6 +14,8 @@
   2. 記事のページから GA（/consent.js）を外し、上に「公開前の確認」の帯を足す
   3. main にまだ無い画像（その枝で足したもの）は、ページの中に埋めこむ（暗号の中に入るので、外からは見えない）。
      動画など大きいもの（2MB を超える）は埋めこまず、確認ページには出さない（名前を知らせる）
+     公開に使うと決まった大きい動画は、PANOVI_PREVIEW_KEEP_LARGE=1 で、本物の道（/img/…）のまま残す。
+     そのときは、その動画を確認ページの枝にも入れて push する（公開のリポジトリなので、だれでも見られる。決まったものだけ）
   4. staticrypt で暗号にし、noindex を足して、今の作業ツリーの preview/<slug>-<ランダム>/ に置く
      （同じ記事の preview/ がもうあれば、その場所を使い直す。URL が変わらない）
 
@@ -149,7 +151,8 @@ def main():
         for u in made:
             print(f"https://panovi.app{u}")
         for s in sorted(skipped):
-            print(f"（確認ページに入れなかった大きいファイル: {s}）", file=sys.stderr)
+            keep = os.environ.get("PANOVI_PREVIEW_KEEP_LARGE") == "1"
+            print(f"（{'埋めこまず、本物の道のまま残した' if keep else '確認ページに入れなかった'}大きいファイル: {s}）", file=sys.stderr)
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, capture_output=True)
         shutil.rmtree(tmp, ignore_errors=True)
@@ -186,6 +189,8 @@ def prepare(html, wt, new_assets, branch):
         f = wt / path.lstrip("/")
         if not f.is_file() or f.stat().st_size > INLINE_MAX:
             skipped.add(path)
+            if f.is_file() and os.environ.get("PANOVI_PREVIEW_KEEP_LARGE") == "1":
+                return m.group(0)
             return m.group(1) + "" + m.group(3)
         mime = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
         return m.group(1) + f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode() + m.group(3)
