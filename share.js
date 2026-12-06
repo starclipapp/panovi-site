@@ -3,6 +3,7 @@
      <script src="/share.js?v=20261205" defer></script>
    置き場所（data-share の値。GA の share の placement になる）:
      top … 題（h1）のすぐ下。ひとかたまりの箱で、ボタンは各 SNS の色（share-compact）。スマホでは1行で横にすべり、右端をうすく消して続きを見せる
+     next … 記事の「次に読む」のすぐ前。見た目は top と同じ箱
      （空）… フッター
    - SNS の読み込み用スクリプトは使わない。ボタンはただのリンク（速さ・プライバシーのため）
    - 共有する URL は <link rel="canonical">（無ければ今の URL から ?・# を外したもの）、題は <title>
@@ -69,7 +70,7 @@
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
-  // placement: top（題の下）・footer
+  // placement: top（題の下）・next（「次に読む」の前）・footer
   function track(method, placement) {
     if (typeof window.gtag === "function") {
       window.gtag("event", "share", { method: method, content_type: "page", item_id: location.pathname,
@@ -90,7 +91,8 @@
   function render(box) {
     var t = L[lang()], url = pageUrl(), title = document.title, u = encodeURIComponent(url), ti = encodeURIComponent(title);
     var place = box.getAttribute("data-share") || "footer";
-    if (place === "top") box.classList.add("share-compact");
+    var compact = place === "top" || place === "next";
+    if (compact) box.classList.add("share-compact");
     var by = {
       x: ["x", "X", "https://x.com/intent/tweet?text=" + ti + "&url=" + u],
       line: ["line", "LINE", "https://social-plugins.line.me/lineit/share?url=" + u],
@@ -109,7 +111,7 @@
     if (navigator.share) h += '<li><button class="share-btn" type="button" data-share-to="device">' + MORE + esc(t.more) + "</button></li>";
     h += '<li><button class="share-btn" type="button" data-share-to="copy">' + LINK + '<span>' + esc(t.copy) + "</span></button></li></ul>";
     box.innerHTML = h;
-    if (place === "top") {
+    if (compact) {
       // 横にすべる列の右端まで来たら、うすく消すのをやめる
       var list = box.querySelector(".share-list");
       var atEnd = function () { list.classList.toggle("at-end", list.scrollLeft + list.clientWidth >= list.scrollWidth - 4); };

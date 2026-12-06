@@ -553,6 +553,9 @@ def render_body(md, ctx):
                 out.append(faq_more_line(ctx.lang))
             hid = anchor(first[3:], ctx.ids)
             ctx.toc.append((hid, first[3:].strip()))
+            if ctx.posts and first[3:].strip() == NEXT_HEAD[ctx.lang]:
+                # 記事の「次に読む」のすぐ前にも共有ボタン（題の下と同じ小さい箱。GA の placement=next）
+                out.append(SHARE_NEXT)
             out.append(f'<h2 id="{hid}">{inline(first[3:], ctx)}</h2>')
             ctx.in_faq = ctx.faq_all or first[3:].strip() == FAQ_HEADING[ctx.lang]
             ctx.h2 = first[3:].strip()
@@ -692,7 +695,10 @@ a.chip:hover{background:rgba(0,249,148,.12)}
 .hero-img{margin:30px 0 8px;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
 .prose{font-size:clamp(15.5px,1.8vw,17px);line-height:2.05}
 /* 記事の題の下の共有の箱（/share.js の share-compact）と本文の間をあける */
-.post .share-compact{margin-bottom:60px}
+.post .share-compact[data-share=top]{margin-bottom:60px}
+/* 「次に読む」の前の共有の箱: 上の節（よくある質問など）とあける */
+.post .share-compact[data-share=next]{margin:2.4em 0 0}
+.prose .share-list{padding-left:0}.prose .share-list li+li{margin-top:0}.prose .share-list li{color:inherit}
 .post h1+.prose{margin-top:24px}
 .prose>*+*{margin-top:1.5em}
 .prose h2{margin-top:2.6em;font-size:clamp(21px,3vw,27px);font-weight:800;line-height:1.4;letter-spacing:-.02em;
@@ -853,13 +859,14 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
   {lang_links(paths, lang)}
 </footer>
 {L.LANG_MENU_JS}
-<script src="/share.js?v=20261205" defer></script>
+<script src="/share.js?v=20261206" defer></script>
 {scripts}</body>
 </html>
 """
 
 
 SHARE_TOP = '<div class="share" data-share="top"></div>'
+SHARE_NEXT = '<div class="share" data-share="next"></div>'
 
 
 def share_top(body):
