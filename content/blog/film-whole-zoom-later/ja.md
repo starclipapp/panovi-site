@@ -59,6 +59,10 @@ panovi（パノビ）なら、ボールを追いかけなくても試合は撮�
 | パソコン | 横長の動画を [panovi viewer](viewer:) で、拡大・縮小・左右へ移動 |
 | テレビ | 「8K + VR」で YouTube に上げると、視点を動かして見られる |
 
+{{video:/img/blur/soccer-turf-tv.mp4|/img/blur/soccer-turf-tv-poster.jpg|見本：全体を撮った1本から、ボールのまわりへ寄って、動きに合わせて動かした20秒（音なし）。追いかけて撮らなくても、見るときにこう見られます。人は大きなモザイクで隠しています|16/9}}
+
+- [全体の映像を、panovi viewer で自分で寄って見回す](/viewer/?url=https%3A%2F%2Fpanovi.app%2Fimg%2Fblur%2Fsoccer-turf-viewer.mp4)
+
 YouTube に上げるときは「限定公開」にしておけば、URL を知っている人だけが見られます。
 
 - [テレビで見回す手順：「8K + VR」で書き出して YouTube へ](post:youtube-8k-vr)

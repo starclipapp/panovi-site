@@ -510,13 +510,16 @@ def render_body(md, ctx):
                 out.append(next_card(qs[0], ctx.lang))
             elif qs:
                 out.append(next_cards(qs, ctx.lang, "next-mid", NEXT_LABEL[ctx.lang]))
-        elif m := re.fullmatch(r"\{\{video:([^|}]+)\|([^|}]+)\|([^}]+)\}\}", b.strip()):
-            # 音なし・くり返しの短い動画（{{video:動画|ポスター画像|説明}}）
-            src, poster, cap = (x.strip() for x in m.groups())
+        elif m := re.fullmatch(r"\{\{video:([^|}]+)\|([^|}]+)\|([^|}]+)(?:\|(\d+(?:\.\d+)?/\d+(?:\.\d+)?))?\}\}", b.strip()):
+            # 音なし・くり返しの短い動画（{{video:動画|ポスター画像|説明}}）。ふつうは横3:1に切って見せる。
+            # 縦横の比をつけると（{{video:…|説明|16/9}}）、その比のまま、切らずに全部見せる（両ゴールまで入ったパノラマ・16:9 の映像など）
+            src, poster, cap = (x.strip() for x in m.groups()[:3])
+            ar = m.group(4)
             for x in (src, poster):
                 if not (SITE_ROOT / x.lstrip("/")).is_file():
                     fail(f"{ctx.slug}/{ctx.lang}: 動画・画像が無い: {x}")
-            out.append(f'<figure class="vid"><video src="{esc(src)}" poster="{esc(poster)}" autoplay muted loop playsinline '
+            st = f' style="aspect-ratio:{ar};object-fit:contain"' if ar else ""
+            out.append(f'<figure class="vid"><video{st} src="{esc(src)}" poster="{esc(poster)}" autoplay muted loop playsinline '
                        f'preload="metadata" aria-label="{esc(cap)}"></video><figcaption>{inline(cap, ctx)}</figcaption></figure>')
         elif m := re.fullmatch(r"\{\{short:([A-Za-z0-9_-]*)\|([^}]+)\}\}", b.strip()):
             # YouTube のショート（縦の動画）の埋め込み（{{short:動画のID|説明}}）。ID が空のうちは何も出さない（置き場所だけ先に作れる）

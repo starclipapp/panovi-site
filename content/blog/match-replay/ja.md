@@ -35,6 +35,10 @@ panovi（パノビ）で撮った動画は、2台のiPhoneで左右を撮って�
 - 左右それぞれを4Kで撮ってつないでいるので、1台で同じ広さを撮るより細かく残っています。寄っても見やすいのはそのためです
 - ボールのないところで、わが子が走っていたか、声を出していたか。**カメラが追わなかったところ**まで見返せます
 
+{{video:/img/blur/soccer-turf-pano.mp4|/img/blur/soccer-turf-pano-poster.jpg|見本：panovi で撮ってつないだ試合の15秒（音なし）。両ゴールまで1本に入っています。人は大きなモザイクで隠しています|1920/522}}
+
+- [この試合の映像を、panovi viewer で寄って見回す](/viewer/?url=https%3A%2F%2Fpanovi.app%2Fimg%2Fblur%2Fsoccer-turf-viewer.mp4)
+
 ![同じ映像から寄った一場面](/img/match-zoom.jpg "同じ1本から、見たいところへ寄れます")
 
 ## 大きな画面で、家族と見る
