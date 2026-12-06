@@ -14,7 +14,7 @@ panovi（パノビ）なら、わが子を追いかけて撮らなくても大�
 {{box:いるもの}}
 - iPhone 2台（1台は家族のiPhoneを借りてもOK → [安心して貸すには？](post:borrow-iphone)）
 - 三脚1本と、2台を並べる金具（[組み方](post:tripod-setup)）
-- アプリ panovi（基本無料・アプリ内課金あり）→ [App Store](https://apps.apple.com/jp/app/id6797261654)
+- アプリ panovi（基本無料）→ [App Store](https://apps.apple.com/jp/app/id6797261654)
 
 **iPhone が2台ない？** 2台目は、**家族や友だちの iPhone を借りてOK**です。ちがう機種でも、ちがう Apple ID でも使えます（QRコードでつなぎます）。貸した人にお金はかかりません。
 

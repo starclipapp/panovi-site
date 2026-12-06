@@ -13,7 +13,7 @@ With panovi, you can film a whole soccer match with both goals in frame, **just 
 {{box:What you need}}
 - Two iPhones (one can be borrowed from family)
 - A tripod and a mount that holds both iPhones ([how to build it](post:tripod-setup))
-- The panovi app (free to use, with in-app purchases) → [App Store](https://apps.apple.com/app/id6797261654)
+- The panovi app (free to start) → [App Store](https://apps.apple.com/app/id6797261654)
 
 ![A soccer field from end to end](/img/match-wide.jpg "When you film: get everything in, goal to goal")
 ![A moment zoomed in from the same footage](/img/match-zoom.jpg "When you watch: zoom in wherever you like, from the same video")
@@ -79,7 +79,7 @@ Two for filming. A third iPhone can be a remote in your hand, so you can start a
 
 ### Does it cost anything to film a whole match?
 
-Recording is free, for any length. panovi is free to use, with in-app purchases. See the [App Store](https://apps.apple.com/app/id6797261654) for details.
+Recording is free, for any length. panovi is free to start. See the [App Store](https://apps.apple.com/app/id6797261654) for details.
 
 ### Will the battery last until the end of the match?
 

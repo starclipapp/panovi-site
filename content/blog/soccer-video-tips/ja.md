@@ -73,7 +73,7 @@ panovi（パノビ）は、**2台のiPhoneを三脚に並べて置き、左右�
 
 ![同じ映像から寄った一場面](/img/match-zoom.jpg "同じ1本から、見たいところへ寄れます")
 
-2台目は、家族のiPhoneを借りてもかまいません。panovi は基本無料で使えます（アプリ内課金あり）。くわしくは [App Store](https://apps.apple.com/jp/app/id6797261654) で。
+2台目は、家族のiPhoneを借りてもかまいません。panovi は基本無料で使えます。くわしくは [App Store](https://apps.apple.com/jp/app/id6797261654) で。
 
 iPhoneが1台しかないときは、広角と超広角で同時に録る「1台で撮る」もあります（「[iPhone 1台でも撮れるようになりました](post:one-iphone)」）。
 

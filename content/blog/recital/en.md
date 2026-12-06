@@ -102,7 +102,7 @@ When you stop recording, tap **"Stitch recordings"** to join the two into one vi
 
 When watching, **double-tap to zoom in and drag to pan left and right**. The whole stage and your child's face, all from the same video.
 
-panovi is free to use, with in-app purchases. See the [App Store](https://apps.apple.com/app/id6797261654) for details.
+panovi is free to start. See the [App Store](https://apps.apple.com/app/id6797261654) for details.
 
 ## Frequently asked questions
 

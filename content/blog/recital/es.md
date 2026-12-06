@@ -102,7 +102,7 @@ Cuando detengas la grabación, toca **“Unir grabaciones”** para juntarlo tod
 
 Al verlo, **toca dos veces para acercar y arrastra hacia los lados**. Todo el escenario y la cara de tu hijo, en el mismo video.
 
-panovi es gratis, con compras dentro de la app. Mira los detalles en la [App Store](https://apps.apple.com/app/id6797261654).
+panovi es gratis para empezar. Mira los detalles en la [App Store](https://apps.apple.com/app/id6797261654).
 
 ## Preguntas frecuentes
 

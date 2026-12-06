@@ -68,7 +68,7 @@ Funciona cuando los dos iPhone tienen cámara ultra gran angular. Si uno no la t
 
 ### ¿Cambia el precio o el tiempo de grabación?
 
-No. El precio y el tiempo de grabación son los mismos que con la forma normal de dos iPhone. panovi es gratis, con compras dentro de la app.
+No. El precio y el tiempo de grabación son los mismos que con la forma normal de dos iPhone. panovi es gratis para empezar.
 
 ## Sigue leyendo
 

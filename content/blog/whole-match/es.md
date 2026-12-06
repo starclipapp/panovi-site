@@ -13,7 +13,7 @@ Con panovi, grabas un partido de fútbol entero, con las dos porterías en la im
 {{box:Qué necesitas}}
 - Dos iPhone (uno puede ser prestado por alguien de la familia)
 - Un trípode y un soporte para los dos iPhone ([cómo armarlo](post:tripod-setup))
-- La app panovi (gratis, con compras dentro de la app) → [App Store](https://apps.apple.com/app/id6797261654)
+- La app panovi (gratis para empezar) → [App Store](https://apps.apple.com/app/id6797261654)
 
 ![La cancha de fútbol de extremo a extremo](/img/match-wide.jpg "Al grabar: deja todo en la imagen, de portería a portería")
 ![Una escena acercada del mismo video](/img/match-zoom.jpg "Al verlo: acércate a lo que quieras, en el mismo video")
@@ -79,7 +79,7 @@ Dos para grabar. Si tienes un tercer iPhone, puede ser tu control remoto: inicia
 
 ### ¿Cuesta dinero grabar un partido?
 
-Grabar es gratis, sin importar los minutos. panovi es gratis, con compras dentro de la app. Mira los detalles en la [App Store](https://apps.apple.com/app/id6797261654).
+Grabar es gratis, sin importar los minutos. panovi es gratis para empezar. Mira los detalles en la [App Store](https://apps.apple.com/app/id6797261654).
 
 ### ¿La batería dura hasta el final del partido?
 

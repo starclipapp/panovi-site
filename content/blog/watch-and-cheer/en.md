@@ -14,7 +14,7 @@ With panovi, you don't have to chase your child with the camera. Set two iPhones
 {{box:What you need}}
 - Two iPhones (one can be borrowed from family → [lending an iPhone safely](post:borrow-iphone))
 - A tripod and a mount that holds both iPhones ([how to build it](post:tripod-setup))
-- The panovi app (free to use, with in-app purchases) → [App Store](https://apps.apple.com/app/id6797261654)
+- The panovi app (free to start) → [App Store](https://apps.apple.com/app/id6797261654)
 
 **Only have one iPhone?** It's fine to **borrow a second one from family or a friend**. It can be a different model with a different Apple ID (the two connect with a QR code). Lending it costs the owner nothing.
 

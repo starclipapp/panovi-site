@@ -14,7 +14,7 @@ panovi（パノビ）なら、サッカーの試合は**iPhone 2台を三脚に�
 {{box:いるもの}}
 - iPhone 2台（1台は家族のiPhoneを借りてもOK）
 - 三脚1本と、2台を並べる金具（[組み方](post:tripod-setup)）
-- アプリ panovi（基本無料・アプリ内課金あり）→ [App Store](https://apps.apple.com/jp/app/id6797261654)
+- アプリ panovi（基本無料）→ [App Store](https://apps.apple.com/jp/app/id6797261654)
 
 ![サッカーのグラウンドを端から端まで](/img/match-wide.jpg "撮るとき：両ゴールまで、全部入れておく")
 ![同じ映像から寄った一場面](/img/match-zoom.jpg "見るとき：同じ1本から、見たいところへ寄る")
@@ -81,7 +81,7 @@ panovi（パノビ）なら、サッカーの試合は**iPhone 2台を三脚に�
 
 ### 試合1本を撮ると、料金はかかりますか？
 
-撮影は何分でも無料です。panovi は基本無料で使えます（アプリ内課金あり）。くわしくは [App Store](https://apps.apple.com/jp/app/id6797261654) で。
+撮影は何分でも無料です。panovi は基本無料で使えます。くわしくは [App Store](https://apps.apple.com/jp/app/id6797261654) で。
 
 ### 電池は試合の最後までもちますか？
 

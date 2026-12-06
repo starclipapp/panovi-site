@@ -102,7 +102,7 @@ Quando parar a gravação, toque em **“Unir gravações”** para juntar tudo 
 
 Na hora de assistir, **toque duas vezes para ampliar e arraste para os lados**. O palco inteiro e o rosto do seu filho, tudo no mesmo vídeo.
 
-O panovi é grátis para usar, com compras dentro do app. Veja os detalhes na [App Store](https://apps.apple.com/app/id6797261654).
+O panovi é grátis para começar. Veja os detalhes na [App Store](https://apps.apple.com/app/id6797261654).
 
 ## Perguntas frequentes
 

@@ -31,7 +31,7 @@ Aquí está la diferencia con una cámara normal. Aunque hagas zoom, **la grabac
 
 Al tocar “Combinar y revisar”, la app alinea las imágenes de los dos lentes. Con **“Ver 3 segundos”** revisas rápido cómo queda, y con **“Guardar en Fotos”** lo guardas en la app Fotos.
 
-El precio es igual que con dos iPhone: gratis, con compras dentro de la app.
+El precio es igual que con dos iPhone: gratis para empezar.
 
 > **Si no se superponen bien**: al grabar paisajes lejanos, las imágenes se superponen de forma más limpia.
 

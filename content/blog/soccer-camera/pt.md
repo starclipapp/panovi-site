@@ -61,7 +61,7 @@ O panovi é um app que **coloca dois iPhones lado a lado num tripé e transforma
 
 Você precisa de dois iPhones, um tripé e um suporte para deixar os dois lado a lado. Pode usar um iPhone emprestado da família ou de um amigo. Se os dois iPhones tiverem lente ultra-angular, dá para filmar até cerca de 190 graus (a largura muda conforme o posicionamento).
 
-O panovi é grátis para usar, com compras dentro do app. Não há assinatura.
+O panovi é grátis para começar. Não há assinatura.
 
 ## Tabela comparativa
 
@@ -72,7 +72,7 @@ O panovi é grátis para usar, com compras dentro do app. Não há assinatura.
 | Câmera que segue a bola | Sim | Só o que ela acompanha | Depende do produto | Equipamento próprio | Muda de produto para produto. Confira os custos além do aparelho |
 | Câmera 360° | Sim | Sim | Dá, mas os pixels se dividem em todas as direções | Uma câmera 360° | Equipamento próprio |
 | Uma câmera de ação | Sim | Costuma caber, mas os distantes ficam pequenos | Dá, com o detalhe de uma câmera só | Câmera e algo para prender | Equipamento próprio |
-| Dois iPhones (panovi) | Sim | Sim | Sim (4K de cada lado) | Dois iPhones, tripé e suporte | Sem câmera própria e sem assinatura. Grátis, com compras dentro do app |
+| Dois iPhones (panovi) | Sim | Sim | Sim (4K de cada lado) | Dois iPhones, tripé e suporte | Sem câmera própria e sem assinatura. Grátis para começar |
 
 ## O tripé e onde colocar
 

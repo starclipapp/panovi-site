@@ -73,7 +73,7 @@ panovi is an app that **sets two iPhones side by side on a tripod and turns the 
 
 ![A moment zoomed in from the same footage](/img/match-zoom.jpg "Zoom in wherever you like, from the same video")
 
-The second iPhone can be borrowed from family. panovi is free to use, with in-app purchases. See the [App Store](https://apps.apple.com/app/id6797261654) for details.
+The second iPhone can be borrowed from family. panovi is free to start. See the [App Store](https://apps.apple.com/app/id6797261654) for details.
 
 If you only have one iPhone, there's also “Record with one phone,” which records with the wide and ultra wide lenses at the same time (“[You can now shoot with one iPhone](post:one-iphone)”).
 

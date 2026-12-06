@@ -61,7 +61,7 @@ panovi es una app que **coloca dos iPhone uno al lado del otro en un trípode y 
 
 Necesitas dos iPhone, un trípode y un soporte para ponerlos uno al lado del otro. Puedes usar un iPhone prestado de tu familia o de un amigo. Si los dos iPhone tienen lente ultra gran angular, puedes grabar hasta unos 190 grados (el ancho cambia según cómo los coloques).
 
-panovi es gratis, con compras dentro de la app. No hay suscripción.
+panovi es gratis para empezar. No hay suscripción.
 
 ## Tabla comparativa
 
@@ -72,7 +72,7 @@ panovi es gratis, con compras dentro de la app. No hay suscripción.
 | Cámara que sigue el balón | Sí | Solo lo que sigue | Depende del producto | Equipo propio | Cambia según el producto. Revisa los costos además del aparato |
 | Cámara 360° | Sí | Sí | Sí, pero los píxeles se reparten en todas las direcciones | Una cámara 360° | Equipo propio |
 | Una cámara de acción | Sí | Suelen entrar, pero los lejanos salen pequeños | Sí, con el detalle de una sola cámara | Cámara y algo para sujetarla | Equipo propio |
-| Dos iPhone (panovi) | Sí | Sí | Sí (4K de cada lado) | Dos iPhone, trípode y soporte | Sin cámara propia y sin suscripción. Gratis, con compras dentro de la app |
+| Dos iPhone (panovi) | Sí | Sí | Sí (4K de cada lado) | Dos iPhone, trípode y soporte | Sin cámara propia y sin suscripción. Gratis para empezar |
 
 ## El trípode y dónde colocarlo
 

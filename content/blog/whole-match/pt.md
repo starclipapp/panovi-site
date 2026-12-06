@@ -13,7 +13,7 @@ Com o panovi, você filma um jogo de futebol inteiro, com as duas traves na imag
 {{box:O que você precisa}}
 - Dois iPhones (um pode ser emprestado de alguém da família)
 - Um tripé e um suporte para os dois iPhones ([como montar](post:tripod-setup))
-- O app panovi (grátis para usar, com compras dentro do app) → [App Store](https://apps.apple.com/app/id6797261654)
+- O app panovi (grátis para começar) → [App Store](https://apps.apple.com/app/id6797261654)
 
 ![Um campo de futebol, de ponta a ponta](/img/match-wide.jpg "Ao filmar: deixe tudo na imagem, de trave a trave")
 ![Uma cena com zoom do mesmo vídeo](/img/match-zoom.jpg "Ao assistir: dê zoom onde quiser, no mesmo vídeo")
@@ -79,7 +79,7 @@ Dois para filmar. Um terceiro vira um controle remoto na sua mão: sem tocar nas
 
 ### Filmar um jogo inteiro custa alguma coisa?
 
-Gravar é grátis, com qualquer duração. O panovi é grátis para usar, com compras dentro do app. Veja os detalhes na [App Store](https://apps.apple.com/app/id6797261654).
+Gravar é grátis, com qualquer duração. O panovi é grátis para começar. Veja os detalhes na [App Store](https://apps.apple.com/app/id6797261654).
 
 ### A bateria aguenta até o fim do jogo?
 
