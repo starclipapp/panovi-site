@@ -55,6 +55,8 @@ O panovi é um app que **coloca dois iPhones lado a lado num tripé e transforma
 - **Zoom em qualquer tela**: No celular, dê zoom com os dedos na tela cheia do YouTube; no computador, dê zoom e mova o vídeo horizontal no [panovi viewer](viewer:); na TV, envie ao YouTube em “8K + VR” e mude o ponto de vista
 - **O que acontece longe da bola também fica**: a câmera não muda de direção, então tudo continua na imagem
 
+![Exemplo do panovi: um campo de grama sintética com os dois gols em uma só imagem](/img/blur/soccer-turf-pano.webp "Exemplo: um vídeo gravado e unido com o panovi. O campo inteiro, de um gol ao outro (as pessoas estão escondidas com um mosaico grande)")
+
 ![Uma cena com zoom do mesmo vídeo](/img/match-zoom.jpg "Do mesmo vídeo, você dá zoom onde quiser")
 
 Você precisa de dois iPhones, um tripé e um suporte para deixar os dois lado a lado. Pode usar um iPhone emprestado da família ou de um amigo. Se os dois iPhones tiverem lente ultra-angular, dá para filmar até cerca de 190 graus (a largura muda conforme o posicionamento).

@@ -55,6 +55,8 @@ panovi is an app that **puts two iPhones side by side on a tripod and turns the 
 - **Zoom in on any screen**: On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan the wide video in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around
 - **Play away from the ball is still there**: the camera never turns, so everything stays in the frame
 
+![A panovi sample: a green artificial-turf pitch with both goals in one frame](/img/blur/soccer-turf-pano.webp "Sample: one video filmed and stitched with panovi. The whole pitch, goal to goal (people are hidden with large mosaic blocks)")
+
 ![A moment zoomed in from the same footage](/img/match-zoom.jpg "Zoom in wherever you want, all from the same video")
 
 You need two iPhones, one tripod and a mount to hold the two side by side. Borrowing an iPhone from family or a friend is fine. If both iPhones have an ultra wide lens, you can film as wide as about 190 degrees (the width depends on how you set them up).
