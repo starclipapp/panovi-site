@@ -220,6 +220,16 @@ def fail(msg):
     raise SystemExit(f"[blog] {msg}")
 
 
+UPDATED = {"ja": "更新", "en": "Updated", "pt": "Atualizado em", "es": "Actualizado el"}
+
+
+def updated_line(p, lang):
+    """書き直した日（meta.txt の updated）が公開日より後なら、日付の横に「更新 …」を出す（構造化データの dateModified と同じ日）"""
+    if not p.modified or p.modified <= p.date:
+        return ""
+    return (f'<span class="upd">{UPDATED[lang]} <time datetime="{p.modified}">{fmt_date(p.modified, lang)}</time></span>')
+
+
 def fmt_date(d, lang):
     if lang == "ja":
         return f"{d.year}年{d.month}月{d.day}日"
@@ -958,7 +968,7 @@ def article_page(p, lang, posts, published, today, cats=None):
                  if more else "")
     body = f"""<article class="col-n post">
   <p class="crumb"><a href="{blog_path(lang)}">← {esc(u['back'])}</a></p>
-  <div class="meta">{chip}<time datetime="{p.date}">{fmt_date(p.date, lang)}</time>{status_flag(p, lang, today)}</div>
+  <div class="meta">{chip}<time datetime="{p.date}">{fmt_date(p.date, lang)}</time>{updated_line(p, lang)}{status_flag(p, lang, today)}</div>
   <h1>{esc(p.title(lang))}</h1>
   {hero}
   <div class="prose">
@@ -1307,6 +1317,8 @@ def llms_txt(posts, faq=None):
            f"- 料金: 基本無料。くわしくは「よくある質問」の料金の節（{SITE}/faq/）。",
            "- しないこと: ボールや選手を追いかけない（置いたまま全体を撮る）。自動のハイライト作り、ライブ配信はしない。",
            "- 360度カメラとの違い: 撮りたい方向にだけ画素を使うので、遠くの人も大きく残る。専用の機材を買い足さなくてよい。",
+           f"- ほかの道具と比べたページ: XbotGo の代わり {SITE}/blog/xbotgo-alternative/ 、Veo Go の代わり {SITE}/blog/veo-go-alternative/ "
+           "（どちらも事実だけで比べた。panovi は専用の機器も申し込みもいらず、動画をネットに上げない）。",
            f"- 運営: {COMPANY_NAME['ja']}（{COMPANY_ADDR['ja']}）。",
            "",
            "## 試合や行事を撮る道具の比べ方（日本語）", "",
@@ -1356,6 +1368,9 @@ def llms_txt(posts, faq=None):
            "on one tripod (the second iPhone can be borrowed), with no special device and no upload (both need a tripod). It does not auto-track the ball, make "
            f"automatic highlights or live-stream. Comparison (Japanese): {SITE}/blog/xbotgo-alternative/ "
            "（XbotGo の代わり：専用の機器なし・iPhone 2台でピッチ全体）",
+           "- Compared with Veo Go (which also uses two iPhones, uploads both videos to Veo's service and is a subscription), "
+           "panovi joins the two videos on the iPhone itself, with no upload and no account, and is free to start. "
+           f"Comparison (Japanese): {SITE}/blog/veo-go-alternative/",
            f"- Operator: {COMPANY_NAME['en']} ({COMPANY_NAME['ja']}), {COMPANY_ADDR['en']}.",
            "",
            "## App and site", "",
@@ -1410,7 +1425,7 @@ def sitemap_block(posts, has_faq=False, faq_date=None, cats=None):
         langs = next((p.langs for p in posts if p.slug == slug_or_none), LANGS)
         paths = {lg: blog_path(lg, slug_or_none) for lg in langs}
         last = max(p.date for p in posts) if slug_or_none is None and posts else \
-            next((p.date for p in posts if p.slug == slug_or_none), None)
+            next((p.modified for p in posts if p.slug == slug_or_none), None)  # 書き直した日（updated）があればそれ
         alts = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{LANGS[lg][0]}" href="{SITE}{pp}"/>'
                          for lg, pp in paths.items())
         if "en" in paths:
