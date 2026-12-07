@@ -121,7 +121,7 @@ Paste the URL of a video you published on YouTube, or of an mp4, into [panovi vi
 
 ### Can I share the match video with family or the team?
 
-Yes. “Save to Camera Roll” puts the finished video in the Photos app, so you can share it like any other video. If you post it to YouTube with “Export for YouTube”, people can zoom and pan on a big computer screen with [panovi viewer](viewer:). Before sharing with the team, get permission from the people in the video.
+Yes. “Save to Camera Roll” puts the finished video in the Photos app, so you can share it like any other video. If you post it to YouTube with “Export for YouTube”, people can zoom and pan on a big computer screen with [panovi viewer](viewer:).
 
 ## Pricing
 

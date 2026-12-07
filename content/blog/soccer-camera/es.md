@@ -102,7 +102,7 @@ Depende del modelo, de la temperatura y de la duración del partido. En panovi, 
 
 ### ¿Qué debo tener en cuenta al grabar el partido de mi hijo?
 
-Primero, revisa las normas para grabar del equipo, del torneo y del lugar. En algunos lugares no se permite el trípode, o solo se puede grabar desde una zona concreta. Antes de mostrar el video al equipo o subirlo a internet, pide permiso a las personas que salen en él.
+Primero, revisa las normas para grabar del equipo, del torneo y del lugar. En algunos lugares no se permite el trípode, o solo se puede grabar desde una zona concreta.
 
 ## Sigue leyendo
 

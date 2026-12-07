@@ -121,7 +121,7 @@ Cole o link de um vídeo publicado no YouTube, ou a URL de um mp4, no [panovi vi
 
 ### Dá para mostrar o vídeo do jogo para a família ou para o time?
 
-Dá. Em “Salvar em Fotos”, o vídeo pronto vai para o app Fotos, e você compartilha como qualquer outro vídeo. Se publicar no YouTube com “Exportar para uso no YouTube”, dá para assistir dando zoom na tela grande do computador com o [panovi viewer](viewer:). Antes de mostrar para o time, peça permissão para as pessoas que aparecem no vídeo.
+Dá. Em “Salvar em Fotos”, o vídeo pronto vai para o app Fotos, e você compartilha como qualquer outro vídeo. Se publicar no YouTube com “Exportar para uso no YouTube”, dá para assistir dando zoom na tela grande do computador com o [panovi viewer](viewer:).
 
 ## Preços
 

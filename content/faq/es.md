@@ -121,7 +121,7 @@ Pega la URL de un video que publicaste en YouTube, o la URL de un mp4, en [panov
 
 ### ¿Puedo mostrar el video del partido a la familia o al equipo?
 
-Sí. Con “Guardar en Fotos”, el video terminado queda en la app Fotos y lo compartes como cualquier otro video. Si lo subes a YouTube con “Exportar para YouTube”, se puede ver acercándose en la pantalla grande de la computadora con [panovi viewer](viewer:). Antes de mostrarlo al equipo, pide permiso a las personas que salen en el video.
+Sí. Con “Guardar en Fotos”, el video terminado queda en la app Fotos y lo compartes como cualquier otro video. Si lo subes a YouTube con “Exportar para YouTube”, se puede ver acercándose en la pantalla grande de la computadora con [panovi viewer](viewer:).
 
 ## Precios
 

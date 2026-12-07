@@ -109,7 +109,6 @@ The full routine for filming a match with panovi is in “[Film a whole soccer m
 ## Filming rules and manners
 
 - Tournaments, venues and teams may have rules about filming and tripods. Check first
-- Before sending the video to team members or posting it online, get permission from the children and families in it
 - Don't let your tripod or bags block the way for players, referees or other spectators
 
 ## Frequently asked questions

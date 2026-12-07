@@ -102,7 +102,7 @@ Depende do modelo, da temperatura e da duração do jogo. No panovi, use a econo
 
 ### O que é preciso cuidar ao filmar o jogo do meu filho?
 
-Primeiro, confira as regras de filmagem do time, do torneio e do local. Alguns lugares não permitem tripé ou só deixam filmar de uma área definida. Antes de mostrar o vídeo para o time ou publicar na internet, peça permissão para as pessoas que aparecem nele.
+Primeiro, confira as regras de filmagem do time, do torneio e do local. Alguns lugares não permitem tripé ou só deixam filmar de uma área definida.
 
 ## Leia também
 

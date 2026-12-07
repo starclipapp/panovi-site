@@ -104,7 +104,7 @@ It depends on the model, the temperature and how long the match is. With panovi,
 
 ### What should I keep in mind when filming my child's match?
 
-First, check the filming rules of the team, the tournament and the venue. Some places don't allow tripods, or only allow filming from a set area. Before you show the video to the team or post it online, get permission from the people in it.
+First, check the filming rules of the team, the tournament and the venue. Some places don't allow tripods, or only allow filming from a set area.
 
 ## Read next
 
