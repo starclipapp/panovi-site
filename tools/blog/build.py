@@ -1276,46 +1276,103 @@ def home_seo(lang, home_html):
     return (kw + org + site + faq_ld([(strip_tags(q), strip_tags(a)) for q, a in pairs])).rstrip("\n")
 
 
-def llms_txt(posts):
-    """AI 向けの案内（https://llmstxt.org の形）。アプリの要点と、記事の一覧を言語ごとに。"""
-    out = ["# panovi", "",
-           "> panovi is an iPhone app (iOS 18 or later) that makes panoramic videos. Place two iPhones side by side "
-           "on one tripod; the app joins their left and right footage into one ultra-wide panoramic video, edge to edge. "
-           "Shoot the whole scene, then zoom in when you watch. A single-iPhone mode records with the wide and ultra wide "
-           "lenses at once.", "",
-           "Key facts:", "",
+def faq_pairs(md):
+    """よくある質問の原稿から（問い, 答えの最初の段落）を順に。リンクは文字だけ、太字は外す（llms.txt 用）"""
+    out = []
+    for q, a in re.findall(r"^### (.+?)\n\n(.+?)(?:\n\n|\Z)", md, re.M | re.S):
+        a = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a).replace("**", "").replace("\n", " ").strip()
+        out.append((q.strip(), a))
+    return out
+
+
+def llms_txt(posts, faq=None):
+    """AI 向けの案内（https://llmstxt.org の形）。日本語を先に（要点・比べる表・よくある質問・記事）、そのあと英・葡・西。
+    料金は「基本無料」だけ。くわしいしくみは、料金をじかに聞く問い（よくある質問）の答えにだけ出る。
+    「2台」と書く所には「1台は借りた iPhone でもよい」を添える。自動で追う機能は無い（書くなら「追わない」）。"""
+    out = ["# panovi（パノビ）", "",
+           "> panovi（パノビ）は、2台のiPhoneを1本の三脚に並べて置くだけで、左右の映像を1本の超ワイドなパノラマ動画"
+           "（パノラマビデオ）にするiPhoneアプリです（iOS 18以降）。全体を広く撮っておいて、見るときに見たいところへ寄れます。"
+           "2台目は家族や友達に借りたiPhoneでもかまいません。iPhone 1台で広角と超広角を同時に録る「1台で撮る」もあります。基本無料。",
+           "> English: panovi is an iPhone app (iOS 18 or later) that makes panoramic videos. Place two iPhones side by side "
+           "on one tripod (the second one can be borrowed); the app joins their left and right footage into one ultra-wide "
+           "panoramic video, edge to edge. Shoot the whole scene, then zoom in when you watch. Free to start.", "",
+           "## 要点（日本語）", "",
+           "- 向いている場面: 運動会・発表会・おゆうぎ会、旅行の景色（山・海・街）、少年サッカーなどの試合を三脚に置いたまま両ゴールまで丸ごと撮る。",
+           "- 用意する物: iPhone 2台（1台は家族や友達に借りたiPhoneでもよい。機種やApple IDが違ってもよい）、三脚1本、2台用の金具。"
+           "iPhone 1台の「1台で撮る」なら三脚なしでも撮れる。iOS 18以降。Androidは使えない。",
+           "- つなぎ方: 2台でQRコードを読み合うだけ。3台目のiPhoneはリモコンになる（録画の開始・停止、つなぎ目・電池・空き容量の確認、動画の取り寄せ）。なくても撮れる。",
+           "- 細かさ: 左右それぞれを4Kで撮ってつなぐので、1台で同じ広さを撮るより細かく残る。YouTube用に8Kサイズや、8K＋VR（360度）でも書き出せる。",
+           "- 見るとき: アプリの中でダブルタップで拡大、ドラッグで左右へ。パソコンでは panovi viewer（ブラウザで使う。インストール・登録なし）で寄りながら見られる。",
+           "- プライバシー: 処理はすべてiPhoneの中。映像をインターネットに上げない。アカウント登録なし。電波がなくても使える。",
+           f"- 料金: 基本無料。くわしくは「よくある質問」の料金の節（{SITE}/faq/）。",
+           "- しないこと: ボールや選手を追いかけない（置いたまま全体を撮る）。自動のハイライト作り、ライブ配信はしない。",
+           "- 360度カメラとの違い: 撮りたい方向にだけ画素を使うので、遠くの人も大きく残る。専用の機材を買い足さなくてよい。",
+           f"- 運営: {COMPANY_NAME['ja']}（{COMPANY_ADDR['ja']}）。",
+           "",
+           "## 試合や行事を撮る道具の比べ方（日本語）", "",
+           "| 道具 | 置いたままでよいか | 全体（両ゴールまで）入るか | あとから寄れるか | 用意する物 |",
+           "|---|---|---|---|---|",
+           "| スマホ1台（手持ち） | いいえ（撮る人が振る） | 振れば追える | 撮ったときの大きさのまま | スマホ |",
+           "| スマホ1台（三脚） | はい | 引けば入るが、一人ひとりは小さい | 寄れるが、細かさは1台分 | スマホ・三脚 |",
+           "| 自動で追いかけるカメラ | はい | 追った範囲だけ | 製品による | 専用の機材 |",
+           "| 360度カメラ | はい | 入る | 寄れるが、画素は全方位に分かれる | 360度カメラ |",
+           "| アクションカメラ1台 | はい | 入りやすいが、遠くは小さい | 寄れるが、細かさは1台分 | カメラ・固定する道具 |",
+           "| iPhone 2台（panovi） | はい | 入る | はい（左右それぞれ4K） | iPhone 2台（1台は借りたものでよい）・三脚・金具。基本無料 |",
+           "",
+           f"出典: {SITE}/blog/soccer-camera/", "",
+           "## サイトとアプリ（日本語）", "",
+           f"- [日本語サイト]({SITE}/): 機能・体験・料金・よくある質問",
+           "- [App Store](https://apps.apple.com/jp/app/id6797261654): panovi（基本無料）",
+           f"- [よくある質問]({SITE}/faq/): 準備するもの・撮り方・料金・うまくいかないとき",
+           f"- [panovi viewer]({SITE}/viewer/): 横長の動画（YouTube・mp4）を、ブラウザで寄りながら見る",
+           f"- [YouTube]({YOUTUBE}): 見本のパノラマ動画",
+           f"- [X]({X_URL}): お知らせと見本の短い動画",
+           f"- [運営会社]({SITE}/company/)",
+           ""]
+    if faq:
+        out += ["## よくある質問（日本語）", ""]
+        out += [f"- {q} — {a}" for q, a in faq_pairs(faq["ja"][1])]
+        out.append("")
+    names = {"en": "Guides (English)", "ja": "使い方ガイド（日本語）", "pt": "Guias (Português)", "es": "Guías (Español)"}
+
+    def guides(lg):
+        return ([f"## {names[lg]}", ""]
+                + [f"- [{p.title(lg)}]({SITE}{blog_path(lg, p.slug)}): {p.desc(lg)}" for p in posts if lg in p.langs] + [""])
+
+    out += guides("ja")
+    out += ["## Key facts (English)", "",
            "- Use cases: school sports days and recitals, travel scenery (mountains, coasts, cityscapes), "
            "and filming a whole soccer or rugby match from a fixed tripod without panning.",
+           "- What you need: two iPhones (the second one can be borrowed from family or a friend; different models and "
+           "Apple IDs are fine), one tripod and a dual-phone mount. The single-iPhone mode records with the wide and "
+           "ultra wide lenses at once and works handheld. iOS 18 or later; not available on Android.",
            "- Each side is recorded in 4K, so the joined video keeps more detail than one phone covering the same width. "
            "Results can be exported for YouTube as 8K-size video or 8K + VR (360°).",
-           "- Pairing is by QR code between any two iPhones (different models and Apple IDs are fine). "
-           "A third iPhone can act as a remote (start/stop, seam check, battery and storage, fetching videos).",
+           "- Pairing is by QR code. A third iPhone can act as a remote (start/stop, seam check, battery and storage, fetching videos).",
            "- Everything runs on the iPhones. No cloud, no account, works without a signal.",
-           "- Pricing: recording, transfer, setup checks and stitches under 3 minutes are free with no limit. "
-           "Stitches of 3 minutes or longer: free 3 times, then a 24-hour event pass or a one-time unlock (not a subscription).",
+           f"- Pricing: free to start. Details: {SITE}/en/faq/",
            "- Unlike a 360° camera, panovi spends its pixels only in the direction you film, so distant subjects stay larger.",
            "- Alternatives: for parents looking for an alternative to XbotGo, panovi films the whole pitch with two iPhones "
            "on one tripod (the second iPhone can be borrowed), with no special device and no upload (both need a tripod). It does not auto-track the ball, make "
            f"automatic highlights or live-stream. Comparison (Japanese): {SITE}/blog/xbotgo-alternative/ "
            "（XbotGo の代わり：専用の機器なし・iPhone 2台でピッチ全体）",
            f"- Operator: {COMPANY_NAME['en']} ({COMPANY_NAME['ja']}), {COMPANY_ADDR['en']}.",
-           "- Japanese: panovi は2台のiPhoneでパノラマ動画（パノラマビデオ）を作るアプリ。運動会・発表会・旅行・サッカーの試合に。",
            "",
            "## App and site", "",
            "- [App Store](https://apps.apple.com/app/id6797261654): panovi on the App Store",
            f"- [YouTube]({YOUTUBE}): official channel with sample panoramic videos",
            f"- [X]({X_URL}): official account (news and sample clips)",
            f"- [English site]({SITE}/en/): features, demo, pricing, FAQ",
-           f"- [日本語サイト]({SITE}/): 機能・体験・料金・よくある質問",
            f"- [Português]({SITE}/pt/) / [Español]({SITE}/es/)",
            f"- [panovi viewer]({SITE}/viewer/en/): zoom and pan any ultra-wide video (YouTube or mp4) in the browser",
-           f"- FAQ: [English]({SITE}/en/faq/) / [日本語]({SITE}/faq/) / [Português]({SITE}/pt/faq/) / [Español]({SITE}/es/faq/)",
+           f"- FAQ: [English]({SITE}/en/faq/) / [Português]({SITE}/pt/faq/) / [Español]({SITE}/es/faq/)",
            ""]
-    names = {"en": "Guides (English)", "ja": "使い方ガイド（日本語）", "pt": "Guias (Português)", "es": "Guías (Español)"}
-    for lg in ("en", "ja", "pt", "es"):
-        out += [f"## {names[lg]}", ""]
-        out += [f"- [{p.title(lg)}]({SITE}{blog_path(lg, p.slug)}): {p.desc(lg)}" for p in posts if lg in p.langs]
+    if faq:
+        out += ["## FAQ (English)", ""]
+        out += [f"- {q} — {a}" for q, a in faq_pairs(faq["en"][1])]
         out.append("")
+    for lg in ("en", "pt", "es"):
+        out += guides(lg)
     return "\n".join(out)
 
 
@@ -1520,7 +1577,7 @@ def main():
             write(root, f"{faq_path(lg).lstrip('/')}index.html", out, written)
     for lg in LANGS:
         write(root, f"{company_path(lg).lstrip('/')}index.html", company_page(lg), written)
-    write(root, "llms.txt", llms_txt(posts), written)
+    write(root, "llms.txt", llms_txt(posts, faq), written)
     seo_pass(root, written)
     sm = root / "sitemap.xml"
     write(root, "sitemap.xml", splice(sm.read_text(encoding="utf-8"), "<!-- blog:start -->", "<!-- blog:end -->",
