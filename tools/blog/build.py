@@ -53,6 +53,29 @@ def company_name(lang):
 
 
 YOUTUBE = "https://www.youtube.com/@panoviapp"  # panovi の公式チャンネル（2026-11-14 開設）
+
+
+YT_WATCH = {"ja": "YouTube で見る", "en": "Watch on YouTube", "pt": "Ver no YouTube", "es": "Ver en YouTube"}
+
+
+def yt_lite(vid, thumb, title, cap_html, lang):
+    """YouTube の動画を、押したときだけ読みこむ形で出す（トップのページも同じ HTML を手で書いている）。
+    押すまでは手元のサムネイル画像と再生の印だけ。押すと youtube-nocookie の iframe に入れかわる。"""
+    js = ("var f=document.createElement('iframe');"
+          f"f.src='https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&amp;rel=0';"
+          "f.title=this.getAttribute('aria-label');"
+          "f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';"
+          "f.allowFullscreen=true;"
+          "f.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000';"
+          "this.replaceWith(f)")
+    return (f'<figure class="yt" style="margin:1.4em 0 0">'
+            f'<button type="button" aria-label="{esc(title)}" onclick="{js}" '
+            f'style="position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer">'
+            f'<img src="{esc(thumb)}" alt="" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">'
+            f'<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">'
+            f'<path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/>'
+            f'<path d="M45 24 27 14v20z" fill="#fff"/></svg></button>'
+            f'<figcaption>{cap_html}{"（" if lang == "ja" else " ("}<a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{esc(YT_WATCH[lang])}</a>{"）" if lang == "ja" else ")"}</figcaption></figure>')
 X_URL = "https://x.com/panoviapp"  # panovi の公式 X（2026-11-24 開設）
 
 
@@ -541,6 +564,12 @@ def render_body(md, ctx):
             st = f' style="aspect-ratio:{ar};object-fit:contain"' if ar else ""
             out.append(f'<figure class="vid"><video{st} src="{esc(src)}" poster="{esc(poster)}" autoplay muted loop playsinline '
                        f'preload="metadata" aria-label="{esc(cap)}"></video><figcaption>{inline(cap, ctx)}</figcaption></figure>')
+        elif m := re.fullmatch(r"\{\{youtube:([A-Za-z0-9_-]{11})\|([^|}]+)\|([^|}]+)\|([^|}]+)\}\}", b.strip()):
+            # YouTube の横の動画（{{youtube:動画のID|サムネイル画像|題|説明}}）。押すまでは手元の画像だけ（YouTube を読みこまない・軽い）
+            vid, thumb, title, cap = (x.strip() for x in m.groups())
+            if not (SITE_ROOT / thumb.lstrip("/")).is_file():
+                fail(f"{ctx.slug}/{ctx.lang}: サムネイル画像が無い: {thumb}")
+            out.append(yt_lite(vid, thumb, title, inline(cap, ctx), ctx.lang))
         elif m := re.fullmatch(r"\{\{short:([A-Za-z0-9_-]*)\|([^}]+)\}\}", b.strip()):
             # YouTube のショート（縦の動画）の埋め込み（{{short:動画のID|説明}}）。ID が空のうちは何も出さない（置き場所だけ先に作れる）
             vid, cap = m.group(1), m.group(2).strip()
