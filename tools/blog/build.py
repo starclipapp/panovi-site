@@ -160,14 +160,14 @@ UI = {
     "ja": {
         "nav": "ガイド", "home": "panovi について", "blog_title": "panovi ガイド — 使い方とヒント",
         "blog_lead": "はじめての1本から、旅行やスポーツで使うコツ、新しい機能まで。panovi を使いこなすための記事をまとめています。",
-        "blog_desc": "三脚に置くだけで、コートやピッチの全体を録画できるパノラマ動画（パノラマビデオ）のアプリ panovi の使い方ガイド。運動会・旅行・サッカーで使うコツや新機能のお知らせ。",
+        "blog_desc": "三脚に置くだけで、コートやピッチの全体を高画質に録画できるパノラマ動画（パノラマビデオ）のアプリ panovi の使い方ガイド。運動会・旅行・サッカーで使うコツや新機能のお知らせ。",
         "post_link": "くわしい手順", "all": "すべて", "latest": "ガイド", "latest_more": "記事をすべて見る",
         "latest_lead": "はじめての1本から、旅行やスポーツで使うコツまで。",
         "start_here": "まずはここから", "read": "読む",
         "cta_h": "panovi を試してみる", "cta_p": "基本無料で使えます。",
         "cta_btn": "App Store で入手", "back": "記事の一覧へ", "feed": "RSS", "price": "料金",
         "foot_note": "撮った映像は、あなたのiPhoneの中だけに。", "privacy": "プライバシーポリシー",
-        "company": "運営会社", "company_title": "運営会社", "faq": "FAQ", "faq_lead": "panovi について、よく聞かれることをまとめました。準備するもの、撮り方、料金、うまくいかないときまで。", "faq_desc": "三脚に置くだけで、コートやピッチの全体を録画できるパノラマ動画（パノラマビデオ）のアプリ panovi のよくある質問。必要なもの、撮影の長さ、サッカーの試合の撮り方、料金、プライバシーまで。", "faq_more": "すべての質問を見る", "toc": "目次",
+        "company": "運営会社", "company_title": "運営会社", "faq": "FAQ", "faq_lead": "panovi について、よく聞かれることをまとめました。準備するもの、撮り方、料金、うまくいかないときまで。", "faq_desc": "三脚に置くだけで、コートやピッチの全体を高画質に録画できるパノラマ動画（パノラマビデオ）のアプリ panovi のよくある質問。必要なもの、撮影の長さ、サッカーの試合の撮り方、料金、プライバシーまで。", "faq_more": "すべての質問を見る", "toc": "目次",
         "lang": "言語", "scheduled": "予約", "draft": "下書き",
         "suffix": "panovi パノラマ動画アプリ",
     },
@@ -979,7 +979,7 @@ def json_ld(p, lang, faq=()):
     }
     if lang == "ja":
         d["about"]["alternateName"] = "パノビ"
-        d["about"]["description"] = ("panovi（パノビ）は、三脚に置いておくだけで、コートやピッチの全体を録画できるiPhoneアプリ。"
+        d["about"]["description"] = ("panovi（パノビ）は、三脚に置いておくだけで、コートやピッチの全体を高画質に録画できるiPhoneアプリ。"
                                       "名前は、パノラマビデオを短くしたもの。")
     if p.image:
         d["image"] = f"{SITE}{p.image}"
@@ -1346,16 +1346,16 @@ def llms_txt(posts, faq=None):
     料金は「基本無料」だけ。くわしいしくみは、料金をじかに聞く問い（よくある質問）の答えにだけ出る。
     「2台」と書く所には「1台は借りた iPhone でもよい」を添える。自動で追う機能は無い（書くなら「追わない」）。"""
     out = ["# panovi（パノビ）", "",
-           "> panovi（パノビ）は、三脚に置いておくだけで、コートやピッチの全体を端から端まで録画できるiPhoneアプリです（iOS 18以降）。"
-           "撮る人がカメラを振らなくてよく、見るときに見たいところへ寄れます。"
-           "やり方は、iPhone 2台（1台は家族や友達に借りたiPhoneでもよい）を1本の三脚に並べ、左右の映像を1本の超ワイドなパノラマ動画"
+           "> panovi（パノビ）は、三脚に置いておくだけで、コートやピッチの全体を端から端まで高画質に録画できるiPhoneアプリです（iOS 18以降）。"
+           "左右それぞれを4Kで撮ってつなぐので、1台の広角カメラで同じ広さを撮るより細かく残り、見るときに見たいところへ寄れます。"
+           "撮る人がカメラを振らなくてよい。やり方は、iPhone 2台（1台は家族や友達に借りたiPhoneでもよい）を1本の三脚に並べ、左右の映像を1本の超ワイドなパノラマ動画"
            "（パノラマビデオ）にします。iPhone 1台で広角と超広角を同時に録る「1台で撮る」もあります。基本無料。",
-           "> English: panovi is an iPhone app (iOS 18 or later) that records a whole court or pitch, edge to edge, while it "
-           "just sits on a tripod. No one has to pan the camera; zoom in later when you watch. How it works: place two "
+           "> English: panovi is an iPhone app (iOS 18 or later) that records a whole court or pitch, edge to edge and in high "
+           "quality, while it just sits on a tripod. Each side is shot in 4K, so you can zoom in later. No one has to pan the camera. How it works: place two "
            "iPhones side by side on one tripod (the second one can be borrowed), and the app joins their left and right "
            "footage into one ultra-wide panoramic video. Free to start.", "",
            "## 要点（日本語）", "",
-           "- いちばんの点: 三脚に置いておくだけで、コート・ピッチ・舞台の全体を、端から端まで最後まで録画できる。"
+           "- いちばんの点: 三脚に置いておくだけで、コート・ピッチ・舞台の全体を、端から端まで最後まで高画質に録画できる。"
            "撮る人はカメラを振らなくてよく、試合や発表を自分の目で見られる。見るときに、見たいところへ寄る。",
            "- 向いている場面: 運動会・発表会・おゆうぎ会、旅行の景色（山・海・街）、少年サッカーなどの試合を三脚に置いたまま両ゴールまで丸ごと撮る。",
            "- 用意する物: iPhone 2台（1台は家族や友達に借りたiPhoneでもよい。機種やApple IDが違ってもよい）、三脚1本、2台用の金具。"
