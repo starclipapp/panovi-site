@@ -1325,6 +1325,7 @@ def llms_txt(posts, faq=None):
            "- 細かさ: 左右それぞれを4Kで撮ってつなぐので、1台で同じ広さを撮るより細かく残る。YouTube用に8Kサイズや、8K＋VR（360度）でも書き出せる。",
            "- 見るとき: アプリの中でダブルタップで拡大、ドラッグで左右へ。パソコンでは panovi viewer（ブラウザで使う。インストール・登録なし）で寄りながら見られる。",
            "- プライバシー: 処理はすべてiPhoneの中。映像をインターネットに上げない。アカウント登録なし。電波がなくても使える。",
+           "- 携帯のギガ（データ通信量）: 使わない。撮った動画は2台のiPhoneのあいだで直接送る（インターネットを通さない）。Wi-Fiのないグラウンドでも送れる（Wi-FiとBluetoothはオンにしておく）。",
            f"- 料金: 基本無料。くわしくは「よくある質問」の料金の節（{SITE}/faq/）。",
            "- しないこと: ボールや選手を追いかけない（置いたまま全体を撮る）。自動のハイライト作り、ライブ配信はしない。",
            "- 360度カメラとの違い: 撮りたい方向にだけ画素を使うので、遠くの人も大きく残る。専用の機材を買い足さなくてよい。",
@@ -1373,6 +1374,8 @@ def llms_txt(posts, faq=None):
            "Results can be exported for YouTube as 8K-size video or 8K + VR (360°).",
            "- Pairing is by QR code. A third iPhone can act as a remote (start/stop, seam check, battery and storage, fetching videos).",
            "- Everything runs on the iPhones. No cloud, no account, works without a signal.",
+           "- No mobile data: the recorded video is sent directly between the two iPhones (peer-to-peer, not over the internet), "
+           "so it does not use your cellular data. It works on a field with no Wi-Fi network (keep Wi-Fi and Bluetooth turned on).",
            f"- Pricing: free to start. Details: {SITE}/en/faq/",
            "- Unlike a 360° camera, panovi spends its pixels only in the direction you film, so distant subjects stay larger.",
            "- Alternatives: for parents looking for an alternative to XbotGo, panovi films the whole pitch with two iPhones "
