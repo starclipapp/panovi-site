@@ -223,6 +223,16 @@ def fail(msg):
 UPDATED = {"ja": "更新", "en": "Updated", "pt": "Atualizado em", "es": "Actualizado el"}
 
 
+BYLINE = {"ja": ("文", "（panovi を作っている会社）"), "en": ("By", " (the maker of panovi)"),
+          "pt": ("Por", " (a empresa que faz o panovi)"), "es": ("Por", " (la empresa que hace panovi)")}
+
+
+def byline(lang):
+    """書いた人（運営会社）。構造化データの author と同じ。会社のページへ"""
+    a, b = BYLINE[lang]
+    return (f'<span class="by">{a} <a href="{company_path(lang)}" rel="author">{esc(company_name(lang))}</a>{esc(b)}</span>')
+
+
 def updated_line(p, lang):
     """書き直した日（meta.txt の updated）が公開日より後なら、日付の横に「更新 …」を出す（構造化データの dateModified と同じ日）"""
     if not p.modified or p.modified <= p.date:
@@ -669,6 +679,7 @@ a{color:var(--green)}
   border:1px solid rgba(0,249,148,.4);border-radius:999px;padding:2px 11px;line-height:1.7}
 .flag{display:inline-block;font-size:11.5px;color:#042a20;background:#ffd25c;border-radius:4px;padding:1px 8px;margin-left:6px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;color:var(--dim)}
+.meta .by a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* 一覧 */
 .head{padding:64px 0 28px}
 .head h1{font-size:clamp(30px,5vw,50px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
@@ -968,7 +979,7 @@ def article_page(p, lang, posts, published, today, cats=None):
                  if more else "")
     body = f"""<article class="col-n post">
   <p class="crumb"><a href="{blog_path(lang)}">← {esc(u['back'])}</a></p>
-  <div class="meta">{chip}<time datetime="{p.date}">{fmt_date(p.date, lang)}</time>{updated_line(p, lang)}{status_flag(p, lang, today)}</div>
+  <div class="meta">{chip}<time datetime="{p.date}">{fmt_date(p.date, lang)}</time>{updated_line(p, lang)}{byline(lang)}{status_flag(p, lang, today)}</div>
   <h1>{esc(p.title(lang))}</h1>
   {hero}
   <div class="prose">
