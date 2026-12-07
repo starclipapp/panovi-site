@@ -105,7 +105,12 @@
     reset();
   });
   // ★**最初の絵が出てから**ポスターを外す。でないと読み込みのあいだ真っ黒になる。
-  const ready = () => { root.classList.add('is-ready'); reset(); };
+  //   ★始めの見え方へ戻すのは、映像ごとに最初の1回だけ。'playing' は一時停止からの再開や
+  //     読み込みの待ちのあとにも来るので、毎回 reset すると、寄っていた所が勝手に戻ってしまう。
+  const ready = () => {
+    if (root.classList.contains('is-ready')) return;
+    root.classList.add('is-ready'); reset();
+  };
   video.addEventListener('loadeddata', ready);
   video.addEventListener('playing', ready);
   // 横に長すぎて再生できない端末向けの控え
@@ -166,6 +171,39 @@
     b.addEventListener('click', () => { begin(); whole(); hideHint(); }));
   root.querySelectorAll('[data-act="reset"]').forEach((b) =>
     b.addEventListener('click', () => { begin(); reset(); hideHint(); }));
+
+  // 映像のえらびなおし（W279）。#xp の中に [data-scene] のカードがあるときだけ動く（無いページは今までどおり）。
+  //   カード: data-src / data-fallback / data-poster / data-ar / data-start / data-loading / data-note
+  //   ★読みこむのは、押されたカードの映像だけ。最初の映像も、今までどおり「動かしてみる」を押してから。
+  const scenes = Array.from(root.querySelectorAll('[data-scene]'));
+  const poster = root.querySelector('.xp-poster');
+  function setScene(card) {
+    const d = card.dataset;
+    // 大きい映像の場所が空のとき（公開前の確認ページは 2MB をこえる映像を外す）は、控えの小さい版を使う
+    const src = d.src || d.fallback;
+    if (!src || (video.dataset.src === src && started)) return;
+    scenes.forEach((c) => {
+      const on = c === card;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    video.dataset.src = src;
+    video.dataset.fallback = d.fallback || '';
+    if (d.ar) AR = parseFloat(d.ar) || AR;
+    if (poster && d.poster) poster.src = d.poster;
+    root.classList.remove('is-ready');
+    root.querySelectorAll('[data-scene-text="start"]').forEach((el) => { if (d.start) el.textContent = d.start; });
+    root.querySelectorAll('[data-scene-text="loading"]').forEach((el) => { if (d.loading) el.textContent = d.loading; });
+    if (note && d.note) note.textContent = d.note;
+    if (started) {
+      video.src = src;
+      video.play().catch(() => {});
+    } else {
+      video.removeAttribute('src');
+    }
+    reset();
+  }
+  scenes.forEach((c) => c.addEventListener('click', () => { setScene(c); begin(); }));
 
   addEventListener('resize', () => layout(true));
   reset();

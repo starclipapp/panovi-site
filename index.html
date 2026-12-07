@@ -248,6 +248,7 @@ h2 em{font-style:normal;color:var(--green)}
 .xp.is-ready .xp-poster{display:none}
 .xp.is-live .xp-poster{opacity:1}
 .xp:not(.is-live) .xp-film{display:none}
+.xp.is-live:not(.is-ready) .xp-film{opacity:0}
 .xp-loading{position:absolute;inset:auto 0 0;display:none;justify-content:center;padding:14px;
   font-size:13px;color:#eaf1ee}
 .xp.is-live:not(.is-ready) .xp-loading{display:flex}
@@ -269,6 +270,14 @@ h2 em{font-style:normal;color:var(--green)}
 .xp-chip:disabled{opacity:.34;cursor:default}
 .xp-zoom{font-size:13px;color:var(--green);font-weight:700;min-width:3.6em;text-align:right}
 .xp-note{margin-top:14px;font-size:12.5px;color:var(--dim)}
+.xp-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:480px;padding-top:14px}
+.xp-scene{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:44px;padding:5px 5px 8px;border:1px solid var(--rule);
+  border-radius:10px;background:transparent;color:var(--paper);font:inherit;font-size:13px;font-weight:700;line-height:1.3;cursor:pointer;text-align:center}
+.xp-scene img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;opacity:.75}
+.xp-scene:hover{border-color:var(--green)}
+.xp-scene.is-on{border-color:var(--green);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.xp-scene.is-on img{opacity:1}
+.xp-scene:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .links{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
 
 /* 締め */
@@ -413,19 +422,40 @@ h2 em{font-style:normal;color:var(--green)}
   </div>
   <!-- ★既定は少し引いた表示（0.88×）。上下に細い黒帯が出る=「映像の縦は全部見えている」が
        ひと目で伝わる。そこから寄る＋/ホイール/ピンチで自由に寄れる。 -->
-  <div class="col xp rise" id="xp" data-max-zoom="2" data-zoom="0.4" data-cx="0.62" data-cy="0.50" data-ar="2.9217">
+  <div class="col xp rise" id="xp" data-max-zoom="2" data-zoom="0.4" data-cx="0.5" data-cy="0.50" data-ar="3.6711">
     <div class="xp-stage">
-      <img class="xp-poster" src="/img/hero.jpg" alt="" loading="lazy">
+      <img class="xp-poster" src="/img/blur/soccer-turf-viewer-poster.jpg" alt="" loading="lazy">
       <div class="xp-film">
         <video playsinline muted loop preload="none"
-               data-src="/img/kintoki.mp4" data-fallback="/img/hero.mp4"></video>
+               data-src="/img/blur/soccer-turf-viewer.mp4" data-fallback="/img/blur/soccer-turf-pano.mp4"></video>
       </div>
       <div class="xp-start">
         <button class="btn btn-fill" type="button" data-act="start">映像を動かしてみる</button>
-        <p>金時山で撮った結合映像です。押すと読み込みが始まります（約16秒・19MB）</p>
+        <p data-scene-text="start">緑の芝のサッカーの試合を、置いたまま撮ってつないだ映像です。押すと読み込みが始まります（約15秒・14MB）</p>
       </div>
-      <div class="xp-loading">読み込んでいます…（19MB）</div>
+      <div class="xp-loading" data-scene-text="loading">読み込んでいます…（14MB）</div>
       <div class="xp-hint">ドラッグで左右へ　ホイール／ピンチで寄る</div>
+    </div>
+    <!-- W279: 下の小さいカードで映像を切りかえる。最初に読むのはサッカーだけ。ほかはカードを押してから読む（viewer.js の data-scene） -->
+    <div class="xp-scenes" role="group" aria-label="見る映像をえらぶ">
+      <button class="xp-scene is-on" type="button" aria-pressed="true" data-scene
+              data-src="/img/blur/soccer-turf-viewer.mp4" data-fallback="/img/blur/soccer-turf-pano.mp4"
+              data-poster="/img/blur/soccer-turf-viewer-poster.jpg" data-ar="3.6711"
+              data-start="緑の芝のサッカーの試合を、置いたまま撮ってつないだ映像です。押すと読み込みが始まります（約15秒・14MB）"
+              data-loading="読み込んでいます…（14MB）"
+              data-note="緑の芝のサッカーの試合を、両ゴールまで1本に撮った実際の結合結果。約15秒・無音です。人は大きなモザイクで隠しています。"><img src="/img/blur/xp-turf.webp" alt="" width="96" height="54"><span>サッカー</span></button>
+      <button class="xp-scene" type="button" aria-pressed="false" data-scene
+              data-src="/img/kintoki.mp4" data-fallback="/img/hero.mp4"
+              data-poster="/img/hero.jpg" data-ar="2.9217"
+              data-start="金時山で撮った結合映像です。押すと読み込みが始まります（約16秒・19MB）"
+              data-loading="読み込んでいます…（19MB）"
+              data-note="金時山で撮った実際の結合結果。4008×1356・約16秒・無音です。"><img src="/img/xp/mountain.webp" alt="" width="96" height="54" loading="lazy"><span>山頂から</span></button>
+      <button class="xp-scene" type="button" aria-pressed="false" data-scene
+              data-src="/img/city-pano.mp4" data-fallback="/img/city-pano-1920.mp4"
+              data-poster="/img/city-pano-poster.jpg" data-ar="3.3684"
+              data-start="街と電車を撮った結合映像です。押すと読み込みが始まります（約6秒・4MB）"
+              data-loading="読み込んでいます…（4MB）"
+              data-note="駅の近くで、街と電車を撮った実際の結合結果。約6秒・無音です。"><img src="/img/xp/city.webp" alt="" width="96" height="54" loading="lazy"><span>街と電車</span></button>
     </div>
     <div class="xp-bar">
       <button class="xp-chip" data-act="play" type="button">再生</button>
@@ -439,7 +469,7 @@ h2 em{font-style:normal;color:var(--green)}
       <span class="gap"></span>
       <span class="xp-zoom">1.0×</span>
     </div>
-    <p class="xp-note">金時山で撮った実際の結合結果。4008×1356・約16秒・無音です。</p>
+    <p class="xp-note">緑の芝のサッカーの試合を、両ゴールまで1本に撮った実際の結合結果。約15秒・無音です。人は大きなモザイクで隠しています。</p>
     <div class="links">
       <a class="btn btn-line" href="/viewer/?url=https%3A%2F%2Fpanovi.app%2Fimg%2Fblur%2Fsoccer-turf-viewer.mp4">サッカーの試合で寄ってみる（panovi viewer）</a>
       <a class="btn btn-line" href="/viewer/">もっと自由に見る（panovi viewer）</a>
@@ -679,7 +709,7 @@ document.querySelectorAll('.band video').forEach((v) => vio.observe(v));
   if (calm) vids.forEach((v) => { v.autoplay = false; v.pause(); v.controls = true; });
 })();
 </script>
-<script src="/viewer.js?v=20261101"></script>
+<script src="/viewer.js?v=20261208"></script>
 <div class="lb" id="lightbox" hidden><img alt=""></div>
 <script>
 (function(){
