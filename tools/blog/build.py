@@ -1328,7 +1328,7 @@ def llms_txt(posts, faq=None):
            f"- 料金: 基本無料。くわしくは「よくある質問」の料金の節（{SITE}/faq/）。",
            "- しないこと: ボールや選手を追いかけない（置いたまま全体を撮る）。自動のハイライト作り、ライブ配信はしない。",
            "- 360度カメラとの違い: 撮りたい方向にだけ画素を使うので、遠くの人も大きく残る。専用の機材を買い足さなくてよい。",
-           f"- ほかの道具と比べたページ: XbotGo の代わり {SITE}/blog/xbotgo-alternative/ 、Veo Go の代わり {SITE}/blog/veo-go-alternative/ "
+           f"- ほかの道具と比べたページ: XbotGo の代わり {SITE}/blog/xbotgo-alternative/ 、Veo Go の代わり {SITE}/blog/veo-go-alternative/ 、チーム向けの専用カメラ（Veo Cam）とくらべる {SITE}/blog/team-camera-alternative/ "
            "（どちらも事実だけで比べた。panovi は専用の機器も申し込みもいらず、動画をネットに上げない）。",
            f"- 運営: {COMPANY_NAME['ja']}（{COMPANY_ADDR['ja']}）。",
            "",
