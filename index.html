@@ -98,7 +98,9 @@ a{color:inherit}
 /* ───── 一枚目: 流れる映像の上で「2本 → 1本」を見せる ───── */
 .hero{position:relative;padding:80px 0 44px;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease}
+.hero-bg img.is-off{opacity:0}
+@media(prefers-reduced-motion:reduce){.hero-bg img{transition:none}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(180deg,rgba(4,32,31,.62) 0%,rgba(4,32,31,.38) 30%,rgba(4,32,31,.92) 80%,var(--ink) 100%)}
 .hero-head{text-align:center}
@@ -319,7 +321,7 @@ h2 em{font-style:normal;color:var(--green)}
 
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
-    <img src="/img/blur/soccer-turf-pano-poster.jpg" alt="" style="object-position:12% 50%">
+    <img src="/img/blur/soccer-turf-pano-poster.jpg" alt="" style="object-position:12% 50%" data-bg="0">
   </div>
   <div class="col hero-head">
     <span class="kicker">set it down, record it all</span>
@@ -340,8 +342,8 @@ h2 em{font-style:normal;color:var(--green)}
       </div>
       <div class="join-nav" aria-label="デモの切り替え">
         <button class="join-chip is-on" type="button" data-join="0">サッカー</button>
-        <button class="join-chip" type="button" data-join="1">山頂から</button>
-        <button class="join-chip" type="button" data-join="2">街と電車</button>
+        <button class="join-chip" type="button" data-join="1" data-bg-src="/img/hero.jpg" data-bg-pos="58% 50%" data-bg-dim=".72">山頂から</button>
+        <button class="join-chip" type="button" data-join="2" data-bg-src="/img/city-pano-poster.jpg" data-bg-pos="50% 50%" data-bg-dim=".62">街と電車</button>
       </div>
       <figcaption>実際に2台のiPhoneで撮った映像です（無音）。サッカーの人は、大きなモザイクで隠しています。</figcaption>
     </figure>
@@ -702,6 +704,32 @@ document.querySelectorAll('.band video').forEach((v) => vio.observe(v));
       else v.pause();
     });
     chips.forEach((c, k) => c.classList.toggle('is-on', k === i));
+    setBg(i);
+  }
+  // 後ろのぼかした背景も、いま見せている映像にそろえる（Q215）。
+  //   ★背景の絵は、そのシーンへ切りかわったときに初めて作る（ページを開いた時点では読みこまない）。
+  //     絵は、サッカーと同じく「1本にした横長の静止画」（左右2枚の poster だと間の黒い帯と＋が背景に出るため）。
+  const bgBox = document.querySelector('.hero-bg');
+  const bgs = {};
+  if (bgBox) { const first = bgBox.querySelector('img[data-bg="0"]'); if (first) bgs[0] = first; }
+  function setBg(i){
+    if (!bgBox) return;
+    let img = bgs[i];
+    if (!img) {
+      const c = chips[i];
+      if (!c || !c.dataset.bgSrc) return;
+      img = document.createElement('img');
+      img.alt = ''; img.decoding = 'async'; img.className = 'is-off';
+      img.dataset.bg = String(i);
+      if (c.dataset.bgPos) img.style.objectPosition = c.dataset.bgPos;
+      // 空の白い雲などが明るい絵は、文字が読めるように少し暗くする
+      if (c.dataset.bgDim) img.style.filter = 'brightness(' + c.dataset.bgDim + ')';
+      img.src = c.dataset.bgSrc;
+      bgBox.appendChild(img);
+      bgs[i] = img;
+    }
+    const reveal = () => { if (i !== cur) return; Object.keys(bgs).forEach((k) => bgs[k].classList.toggle('is-off', +k !== i)); };
+    if (img.complete && img.naturalWidth) reveal(); else img.addEventListener('load', reveal, { once: true });
   }
   vids.forEach((v, k) => v.addEventListener('ended', () => { if (k === cur && !calm) show((k + 1) % vids.length); }));
   chips.forEach((c, k) => c.addEventListener('click', () => show(k)));
