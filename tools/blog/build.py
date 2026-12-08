@@ -744,11 +744,11 @@ a.chip:hover{background:rgba(0,249,148,.12)}
 .post .lead{margin-top:16px;color:var(--dim);font-size:clamp(15px,1.8vw,17px)}
 .hero-img{margin:30px 0 8px;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
 .prose{font-size:clamp(15.5px,1.8vw,17px);line-height:2.05}
-/* 記事の題の下の共有の箱（/share.js の share-compact）と本文の間をあける */
-.post .share-compact[data-share=top]{margin-bottom:60px}
+/* 記事の題の下の共有の箱（/share.js の pvs-c）と本文の間をあける */
+.post .pvs-c[data-share=top]{margin-bottom:60px}
 /* 「次に読む」の前の共有の箱: 上の節（よくある質問など）とあける */
-.post .share-compact[data-share=next]{margin:2.4em 0 0}
-.prose .share-list{padding-left:0}.prose .share-list li+li{margin-top:0}.prose .share-list li{color:inherit}
+.post .pvs-c[data-share=next]{margin:2.4em 0 0}
+.prose .pvs-l{padding-left:0}.prose .pvs-l li+li{margin-top:0}.prose .pvs-l li{color:inherit}
 .post h1+.prose{margin-top:24px}
 .prose>*+*{margin-top:1.5em}
 .prose h2{margin-top:2.6em;font-size:clamp(21px,3vw,27px);font-weight:800;line-height:1.4;letter-spacing:-.02em;
@@ -909,7 +909,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
   {lang_links(paths, lang)}
 </footer>
 {L.LANG_MENU_JS}
-<script src="/share.js?v=20261206" defer></script>
+<script src="/share.js?v=20261208" defer></script>
 {scripts}</body>
 </html>
 """
