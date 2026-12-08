@@ -12,7 +12,13 @@ import { classifyShortcut, isShortcutTypingTarget } from './shortcuts.js';
 import { createViewportSaveScheduler, loadViewportState } from './storage.js';
 import { createViewportModel } from './viewport-model.js';
 import { createHtmlVideoPlayer } from './html-video-player.js';
-import { parseVideoSource, searchForSource, sourceInputFromSearch } from './video-source.js';
+import {
+  isLikelyVideoFile,
+  localFileSource,
+  parseVideoSource,
+  searchForSource,
+  sourceInputFromSearch,
+} from './video-source.js';
 import { createYouTubePlayer, loadYouTubeApi } from './youtube-player.js';
 
 const elements = {
@@ -145,6 +151,8 @@ function setPlayerError(error) {
 }
 
 function updateSourceLink(source) {
+  // 手元の動画は「直接開く」リンクを出さない（blob: の URL は、この画面の中でしか使えない）
+  elements.youtubeLink.classList.toggle('is-hidden', Boolean(source.local));
   elements.youtubeLink.href = source.url;
   elements.youtubeLink.textContent = source.kind === 'youtube' ? t('YouTubeで開く ↗') : t('動画を直接開く ↗');
 }
@@ -238,8 +246,68 @@ function openFileVideo(source) {
     },
     onStateChange: updatePlaybackState,
     onMutedAutoplay: () => showToast(t('自動再生のためミュートで再生中です。Mで解除できます。')),
-    onError: setPlayerError,
+    onError: (error) => setPlayerError(currentSource?.local ? describeLocalFileError(error) : error),
   });
+}
+
+/// 手元の動画が再生できなかったときの言葉。いちばん多いのは、HEVC（iPhone の標準の形式）を
+/// 読めないブラウザ。そのときは、何をすればよいかまで書く。
+function describeLocalFileError(error) {
+  const code = error?.code;
+  if (code !== 3 && code !== 4) return error;
+  const probe = document.createElement('video');
+  const hevc = probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"')
+    || probe.canPlayType('video/mp4; codecs="hev1.1.6.L153.B0"');
+  if (!hevc) {
+    return {
+      ...error,
+      message: t('このブラウザでは、この動画の形式を再生できないようです。iPhone で撮った動画（HEVC）は、Safari か Chrome の新しい版で開いてみてください。パソコンなら、H.264 の mp4 に書き出した動画なら開けます。'),
+    };
+  }
+  return {
+    ...error,
+    message: t('この動画ファイルは再生できませんでした。ファイルが壊れていないか、ほかの動画で試してみてください。'),
+  };
+}
+
+let localObjectUrl = null;
+function releaseLocalObjectUrl(except) {
+  if (localObjectUrl && localObjectUrl !== except) URL.revokeObjectURL(localObjectUrl);
+  if (localObjectUrl !== except) localObjectUrl = null;
+}
+
+/// 手元の動画を開く（W281）。ファイルの中身は読み込まず、URL.createObjectURL で
+/// ブラウザに直接わたす。数GBあっても、メモリへ全部は載らない（見る所だけ読む）。
+function openLocalFile(file, { enterFullscreen = false } = {}) {
+  if (!isLikelyVideoFile(file)) {
+    elements.urlError.textContent = t('動画ファイルを選んでください。');
+    return;
+  }
+  const source = localFileSource(file);
+  releaseLocalObjectUrl();
+  localObjectUrl = source.url;
+  openSource(source, { enterFullscreen });
+  openFileVideo(source);
+  showToast(t('この端末の中だけで再生しています。動画はどこにも送っていません。'));
+}
+
+function openSource(source, { enterFullscreen = false } = {}) {
+  elements.urlError.textContent = '';
+  elements.urlInput.removeAttribute('aria-invalid');
+  if (enterFullscreen && !isFullscreen()) {
+    void toggleFullscreen({ quiet: Boolean(source.local) });
+  }
+  const request = requestGate.begin();
+  currentSource = source;
+  if (!source.local) releaseLocalObjectUrl();
+  updateSourceLink(source);
+  // 手元の動画は URL に残さない（再読み込みしても開けない blob: が残るだけなので、?url を外す）
+  window.history.replaceState(null, '', source.local ? window.location.pathname : searchForSource(source));
+  if (source.local) elements.urlInput.value = '';
+  showOnlyState(elements.loading);
+  restoreViewport(source.key);
+  followOrientation();
+  return request;
 }
 
 async function openVideo(input, { enterFullscreen = false } = {}) {
@@ -250,24 +318,16 @@ async function openVideo(input, { enterFullscreen = false } = {}) {
     return;
   }
 
-  elements.urlError.textContent = '';
-  elements.urlInput.removeAttribute('aria-invalid');
-  if (enterFullscreen && !isFullscreen()) {
-    void toggleFullscreen();
-  }
-  const request = requestGate.begin();
-  currentSource = source;
-  updateSourceLink(source);
-  window.history.replaceState(null, '', searchForSource(source));
-  showOnlyState(elements.loading);
-  restoreViewport(source.key);
-  followOrientation();
+  const request = openSource(source, { enterFullscreen });
 
   if (source.kind === 'file') {
     openFileVideo(source);
     return;
   }
+  await openYouTube(source, request);
+}
 
+async function openYouTube(source, request) {
   const { videoId } = source;
   try {
     if (player && playerKind === 'youtube') {
@@ -305,7 +365,13 @@ elements.form.addEventListener('submit', (event) => {
   openVideo(elements.urlInput.value, { enterFullscreen: elements.openFullscreen.checked });
 });
 
-elements.retry.addEventListener('click', () => openVideo(elements.urlInput.value));
+elements.retry.addEventListener('click', () => {
+  if (currentSource?.local) {
+    openSource(currentSource);
+    openFileVideo(currentSource);
+  }
+  else openVideo(elements.urlInput.value);
+});
 elements.play.addEventListener('click', () => player?.toggle());
 elements.rewind.addEventListener('click', () => player?.seekBy(-10));
 elements.forward.addEventListener('click', () => player?.seekBy(10));
@@ -408,7 +474,7 @@ function setPseudoFullscreen(active) {
   syncViewportSize();
 }
 
-async function toggleFullscreen() {
+async function toggleFullscreen({ quiet = false } = {}) {
   if (!supportsNativeFullscreen) {
     setPseudoFullscreen(!isPseudoFullscreen());
     return;
@@ -423,7 +489,9 @@ async function toggleFullscreen() {
       await elements.viewerShell.requestFullscreen();
     }
   } catch {
-    showToast(t('フルスクリーン表示を開始できませんでした。'));
+    // 手元の動画は、ファイルを選んだあと・落としたあとに全画面を頼むので、ブラウザに断られることがある。
+    // そのときは黙って、ふつうの大きさで見せる。
+    if (!quiet) showToast(t('フルスクリーン表示を開始できませんでした。'));
   }
 }
 
@@ -523,6 +591,75 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault();
   executeCommand(command);
 });
+
+// ── 手元の動画を開く（W281）──────────────────────────────
+//   ・「手元の動画を開く」ボタン（iPhone では「写真」「ファイル」から選べる）
+//   ・パソコンでは、ページへドラッグ＆ドロップ
+//   ★部品と文言は、ここで作る（4つの言語のページの HTML を同じに保つため。文言は i18n.js）。
+function installLocalFileOpener() {
+  const actions = elements.form.querySelector('.source-actions');
+  const submit = actions?.querySelector('.primary-button');
+  if (!actions || !submit) return;
+
+  const label = document.createElement('label');
+  label.className = 'secondary-button file-button';
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'video/*,.mp4,.m4v,.mov';
+  input.className = 'file-input';
+  input.id = 'local-file-input';
+  const text = document.createElement('span');
+  text.textContent = t('手元の動画を開く');
+  label.append(input, text);
+  submit.after(label);
+
+  input.addEventListener('change', () => {
+    const file = input.files?.[0];
+    if (file) openLocalFile(file, { enterFullscreen: elements.openFullscreen.checked });
+    input.value = '';
+  });
+
+  const note = document.createElement('p');
+  note.className = 'local-note';
+  const privacy = document.createElement('span');
+  privacy.textContent = t('手元の動画は、どこにも送りません。この端末の中だけで再生します。');
+  const drop = document.createElement('span');
+  drop.className = 'local-note-drop';
+  drop.textContent = t('パソコンでは、この画面へドラッグ＆ドロップでも開けます。');
+  note.append(privacy, ' ', drop);
+  const emptyLinks = elements.empty.querySelector('.text-link')?.closest('p');
+  if (emptyLinks) emptyLinks.before(note);
+  else elements.empty.append(note);
+
+  // ドラッグ＆ドロップ: ページのどこへ落としても開く（落とした先でブラウザが動画を開いてしまわないように）
+  let depth = 0;
+  const hasFiles = (event) => [...(event.dataTransfer?.types ?? [])].includes('Files');
+  document.addEventListener('dragenter', (event) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    depth += 1;
+    elements.viewerShell.classList.add('is-drop-target');
+  });
+  document.addEventListener('dragover', (event) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+  });
+  document.addEventListener('dragleave', (event) => {
+    if (!hasFiles(event)) return;
+    depth = Math.max(0, depth - 1);
+    if (depth === 0) elements.viewerShell.classList.remove('is-drop-target');
+  });
+  document.addEventListener('drop', (event) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    depth = 0;
+    elements.viewerShell.classList.remove('is-drop-target');
+    const file = [...(event.dataTransfer.files ?? [])].find(isLikelyVideoFile) ?? event.dataTransfer.files?.[0];
+    if (file) openLocalFile(file);
+  });
+}
+installLocalFileOpener();
 
 lastViewportSize = viewportSize();
 installGestureController();

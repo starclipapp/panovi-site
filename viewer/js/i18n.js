@@ -39,6 +39,22 @@ const EN = {
   'YouTubeのURLまたは動画ファイル（mp4など）のURLを入力してください。':
     'Enter a YouTube URL or a video file URL (such as an mp4).',
   'フルスクリーン表示を開始できませんでした。': 'Could not enter fullscreen.',
+
+  // 手元の動画 (app.js、W281)
+  '手元の動画を開く':
+    'Open a video on this device',
+  '手元の動画は、どこにも送りません。この端末の中だけで再生します。':
+    'Videos on your device are never uploaded. They play only on this device.',
+  'パソコンでは、この画面へドラッグ＆ドロップでも開けます。':
+    'On a computer, you can also drag and drop a video onto this page.',
+  'この端末の中だけで再生しています。動画はどこにも送っていません。':
+    'Playing only on this device. The video has not been uploaded anywhere.',
+  '動画ファイルを選んでください。':
+    'Please choose a video file.',
+  'このブラウザでは、この動画の形式を再生できないようです。iPhone で撮った動画（HEVC）は、Safari か Chrome の新しい版で開いてみてください。パソコンなら、H.264 の mp4 に書き出した動画なら開けます。':
+    'This browser does not seem to play this video format. For videos shot on iPhone (HEVC), try Safari or an up-to-date Chrome. On a computer, a video exported as an H.264 mp4 will open.',
+  'この動画ファイルは再生できませんでした。ファイルが壊れていないか、ほかの動画で試してみてください。':
+    'This video file could not be played. Check that the file is not damaged, or try another video.',
 };
 
 const PT = {
@@ -78,6 +94,22 @@ const PT = {
   'YouTubeのURLまたは動画ファイル（mp4など）のURLを入力してください。':
     'Digite uma URL do YouTube ou de um arquivo de vídeo (como um mp4).',
   'フルスクリーン表示を開始できませんでした。': 'Não foi possível entrar em tela cheia.',
+
+  // 手元の動画 (app.js、W281)
+  '手元の動画を開く':
+    'Abrir um vídeo do aparelho',
+  '手元の動画は、どこにも送りません。この端末の中だけで再生します。':
+    'Os vídeos do seu aparelho nunca são enviados. Eles são reproduzidos só neste aparelho.',
+  'パソコンでは、この画面へドラッグ＆ドロップでも開けます。':
+    'No computador, você também pode arrastar e soltar um vídeo nesta página.',
+  'この端末の中だけで再生しています。動画はどこにも送っていません。':
+    'Reproduzindo só neste aparelho. O vídeo não foi enviado para lugar nenhum.',
+  '動画ファイルを選んでください。':
+    'Escolha um arquivo de vídeo.',
+  'このブラウザでは、この動画の形式を再生できないようです。iPhone で撮った動画（HEVC）は、Safari か Chrome の新しい版で開いてみてください。パソコンなら、H.264 の mp4 に書き出した動画なら開けます。':
+    'Este navegador parece não reproduzir este formato de vídeo. Para vídeos gravados no iPhone (HEVC), tente o Safari ou o Chrome atualizado. No computador, um vídeo exportado como mp4 H.264 abre normalmente.',
+  'この動画ファイルは再生できませんでした。ファイルが壊れていないか、ほかの動画で試してみてください。':
+    'Não foi possível reproduzir este arquivo de vídeo. Verifique se o arquivo não está danificado ou tente outro vídeo.',
 };
 
 const ES = {
@@ -117,6 +149,22 @@ const ES = {
   'YouTubeのURLまたは動画ファイル（mp4など）のURLを入力してください。':
     'Ingresa una URL de YouTube o de un archivo de video (como un mp4).',
   'フルスクリーン表示を開始できませんでした。': 'No se pudo activar la pantalla completa.',
+
+  // 手元の動画 (app.js、W281)
+  '手元の動画を開く':
+    'Abrir un video del dispositivo',
+  '手元の動画は、どこにも送りません。この端末の中だけで再生します。':
+    'Tus videos no se suben a ningún lugar: se reproducen solo en este dispositivo.',
+  'パソコンでは、この画面へドラッグ＆ドロップでも開けます。':
+    'En una computadora, también puedes arrastrar y soltar un video en esta página.',
+  'この端末の中だけで再生しています。動画はどこにも送っていません。':
+    'Reproduciendo solo en este dispositivo. El video no se subió a ningún lugar.',
+  '動画ファイルを選んでください。':
+    'Elige un archivo de video.',
+  'このブラウザでは、この動画の形式を再生できないようです。iPhone で撮った動画（HEVC）は、Safari か Chrome の新しい版で開いてみてください。パソコンなら、H.264 の mp4 に書き出した動画なら開けます。':
+    'Parece que este navegador no puede reproducir este formato de video. Para videos grabados con iPhone (HEVC), prueba Safari o Chrome actualizado. En una computadora, un video exportado como mp4 H.264 sí se abre.',
+  'この動画ファイルは再生できませんでした。ファイルが壊れていないか、ほかの動画で試してみてください。':
+    'No se pudo reproducir este archivo de video. Revisa que no esté dañado o prueba con otro video.',
 };
 
 // <html lang> の先頭2文字で表を選ぶ（pt-BR → pt、es-419 → es）。ja やその他は素通し。
