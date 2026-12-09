@@ -26,7 +26,7 @@ Em dúvida sobre o que usar? Veja “[Qual câmera usar para filmar jogo de fute
 
 - Monte o tripé **no prolongamento da linha do meio-campo** para pegar as duas traves de forma equilibrada
 - Filmar **do lugar mais alto possível** diminui a sobreposição entre os jogadores da frente e os do fundo, e fica mais fácil acompanhar o jogo todo. Se houver arquibancada ou um barranco, aproveite
-- A emenda fica no meio da tela, perto do círculo central. Escolha um lugar onde ninguém fique passando bem na frente da câmera, e a emenda sai bonita
+- A emenda fica no meio da tela, perto do círculo central
 
 Depois de posicionar, use **“Verificar alinhamento”** para ver a sobreposição e **“Ver 3 segundos de movimento”** para conferir se as duas traves aparecem. Faça isso antes do pontapé inicial.
 

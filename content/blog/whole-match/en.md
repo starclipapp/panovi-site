@@ -26,7 +26,7 @@ Not sure what to film with? See “[What should you use to film a youth soccer m
 
 - Set the tripod up **in line with the halfway line** and both goals fit into the frame evenly
 - Filming from **as high a spot as you can** means players in front overlap less with players behind them, so the whole flow of play is easier to follow. If there are stands or a bank, use them
-- The seam sits in the middle of the frame, around the center circle. Pick a spot where people are unlikely to walk right in front of the camera, and the seam stays clean
+- The seam sits in the middle of the frame, around the center circle
 
 Once set up, use **"Check the setup"** to check the overlap, and **"Preview 3 seconds of motion"** to make sure both goals are in frame. Get this done before kickoff.
 

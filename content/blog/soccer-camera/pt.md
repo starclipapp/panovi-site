@@ -80,7 +80,6 @@ Se você filma de um lugar fixo, o lugar é o que mais importa, seja qual for a 
 
 - No **prolongamento da linha do meio-campo**, as duas traves cabem de forma equilibrada
 - Filmando **do lugar mais alto possível**, os jogadores da frente e do fundo se sobrepõem menos e fica mais fácil acompanhar o jogo todo. Se houver arquibancada ou barranco, use
-- Escolha um lugar onde as pessoas não passem bem na frente da câmera
 
 Para filmar com o panovi — como conferir o posicionamento, usar um terceiro iPhone como controle remoto, preparar a bateria e o espaço livre e unir o primeiro e o segundo tempo — veja “[Filme o jogo de futebol inteiro](post:whole-match)”. Para alinhar bem os dois iPhones, veja “[Como posicionar para uma emenda perfeita](post:tripod-setup)”, com fotos.
 

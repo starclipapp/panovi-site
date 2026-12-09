@@ -26,7 +26,7 @@ Esta guía muestra cómo grabar un partido de principio a fin con el trípode fi
 
 - Si pones el trípode **en la prolongación de la línea de medio campo**, las dos porterías quedan dentro de forma equilibrada
 - Si grabas **desde lo más alto posible**, los jugadores de adelante tapan menos a los de atrás y se ve mejor el movimiento de todo el equipo. Si hay gradas o un terraplén, aprovéchalos
-- La unión queda en el centro de la imagen, cerca del círculo central. Elige un lugar donde sea difícil que alguien pase justo enfrente, y la unión se verá limpia
+- La unión queda en el centro de la imagen, cerca del círculo central
 
 Cuando esté colocado, revisa la superposición con **“Verificar alineación”** y comprueba con **“Ver 3 segundos de movimiento”** que entren las dos porterías. Hazlo antes del saque inicial.
 

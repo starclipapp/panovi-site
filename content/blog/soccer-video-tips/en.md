@@ -98,7 +98,7 @@ The full routine for filming a match with panovi is in “[Film a whole soccer m
 **At the field, before kickoff**
 
 - Check the filming rules (whether tripods are allowed, where you can film from)
-- Pick your spot and set up the tripod. Check that people won't keep walking in front of it
+- Pick your spot and set up the tripod
 - Film a short test to check that both goal directions fit and the brightness is OK
 - Turn on a Focus (such as Do Not Disturb) so calls and notifications don't pop up while you record
 

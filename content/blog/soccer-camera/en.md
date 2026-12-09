@@ -80,7 +80,6 @@ If you film from a fixed spot, where you set up matters most, whatever you use.
 
 - Set up **in line with the halfway line**, and both goals fit in evenly
 - Film from **as high up as you can**, and players in front and behind overlap less, so the whole play is easier to follow. Use a stand or a bank if there is one
-- Pick a spot where people are unlikely to walk right in front of the camera
 
 For where to stand, how high to film, settings and what to bring when you film with one phone, see “[How to film a youth soccer match with a phone](post:soccer-video-tips).”
 

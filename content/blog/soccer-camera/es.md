@@ -80,7 +80,6 @@ Si grabas desde un lugar fijo, el lugar es lo más importante, uses lo que uses.
 
 - En la **prolongación de la línea de medio campo**, las dos porterías entran de forma equilibrada
 - Grabando **desde lo más alto posible**, los jugadores de adelante y de atrás se tapan menos y se sigue mejor todo el juego. Si hay tribuna o un talud, úsalos
-- Elige un lugar donde la gente no pase justo delante de la cámara
 
 Para grabar con panovi — cómo revisar la ubicación, usar un tercer iPhone como control remoto, preparar la batería y el espacio libre, y unir el primer y el segundo tiempo — mira “[Graba el partido de fútbol completo](post:whole-match)”. Para alinear bien los dos iPhone, mira “[Cómo colocarlos para una unión limpia](post:tripod-setup)”, con fotos.
 
