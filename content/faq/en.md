@@ -187,7 +187,7 @@ Tap “Reset the connection” and scan the QR code again. Also check that both 
 
 ### What if the seam looks misaligned?
 
-Bring the two lenses close together at the center and angle them slightly inward so they overlap. It also helps to keep things that pass very close to the camera away from the seam. You can check before you shoot with “Preview 3 seconds of motion”.
+Bring the two lenses close together at the center and angle them slightly inward so they overlap. If someone passes very close to the camera, the middle can look out of line while they pass. You can check before you shoot with “Preview 3 seconds of motion”.
 
 ### What if I see a band of different brightness in areas like the sky?
 

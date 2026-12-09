@@ -187,7 +187,7 @@ Toca “Restablecer la conexión” y vuelve a escanear el código QR. Revisa ta
 
 ### ¿Qué hago si la unión se ve desalineada?
 
-Junta los lentes de los dos iPhone en el centro y gíralos un poco hacia adentro para que las imágenes se superpongan. Otro truco es evitar que, cerca de la unión, pasen cosas muy cerca de la cámara. Antes de grabar, puedes revisarlo con “Ver 3 segundos de movimiento”.
+Junta los lentes de los dos iPhone en el centro y gíralos un poco hacia adentro para que las imágenes se superpongan. Si alguien pasa muy cerca de la cámara, el centro puede verse desalineado mientras pasa. Antes de grabar, puedes revisarlo con “Ver 3 segundos de movimiento”.
 
 ### ¿Qué hago si se ve una franja de distinto brillo en el cielo o en zonas parecidas?
 

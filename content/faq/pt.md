@@ -187,7 +187,7 @@ Toque em “Refazer a conexão” e leia o código QR de novo. Confira também s
 
 ### A emenda aparece desalinhada. Como corrigir?
 
-Deixe as lentes dos dois iPhones bem próximas, no centro, e vire os dois um pouco para dentro, para criar uma sobreposição. Outro segredo é evitar que coisas passem bem perto da câmera na altura da emenda. Antes de gravar, confira em “Ver 3 segundos de movimento”.
+Deixe as lentes dos dois iPhones bem próximas, no centro, e vire os dois um pouco para dentro, para criar uma sobreposição. Se alguém passar muito perto da câmera, o meio pode parecer desalinhado enquanto a pessoa passa. Antes de gravar, confira em “Ver 3 segundos de movimento”.
 
 ### Aparece uma faixa de brilho diferente no céu. Como corrigir?
 
