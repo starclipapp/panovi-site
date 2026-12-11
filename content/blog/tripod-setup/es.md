@@ -36,7 +36,7 @@ Con los dos en ultra gran angular (0,5x), puedes grabar hasta cerca de 190°. C�
 
 ## ¿Puedo revisar antes de grabar si se unirá bien?
 
-Sí. Cuando estén colocados, toca **“Ver 3 segundos de movimiento”** de panovi. La app une al momento un video de prueba de solo 3 segundos y te lo muestra, así que antes de grabar puedes revisar que la unión se vea limpia y que la imagen no esté inclinada. Esta prueba es gratis y puedes usarla las veces que quieras.
+Sí. Cuando estén colocados, toca **“Ver 3 segundos de movimiento”** de panovi. La app une al momento un video de prueba de solo 3 segundos y te lo muestra, así que antes de grabar puedes revisar que la unión se vea limpia y que la imagen no esté inclinada.
 
 ## ¿Por qué el centro se ve desfasado?
 

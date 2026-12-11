@@ -36,7 +36,7 @@ With both iPhones on Ultra Wide (0.5x), you can film up to about 190°. How to p
 
 ## Can I check that it stitches well before recording?
 
-Yes. Once they are placed, tap panovi's **"Preview 3 seconds of motion"**. It stitches a 3-second test clip on the spot and shows it to you, so you can check before recording that the seam is clean and nothing is tilted. This check is free, and you can use it as often as you like.
+Yes. Once they are placed, tap panovi's **"Preview 3 seconds of motion"**. It stitches a 3-second test clip on the spot and shows it to you, so you can check before recording that the seam is clean and nothing is tilted.
 
 ## Why does the middle look out of line?
 

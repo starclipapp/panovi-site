@@ -1400,11 +1400,15 @@ def article_qa(lg, posts):
         return t.replace("**", "").replace("\n", " ").strip()
     out = []
     for p in posts:
-        if lg not in p.langs:
+        # 比べるページ（ほかの会社の名前が出る）は入れない。名前を出してよいのは、そのページの中だけ
+        if lg not in p.langs or p.slug.endswith("-alternative"):
             continue
         md = p.text[lg][1]
         pairs = [(q.strip(), clean(a)) for q, a in re.findall(r"^#{2,3} ([^\n]+？)\n\n([^\n]+(?:\n[^\n#\-!{|>][^\n]*)*)", md, re.M)
                  if not a.lstrip().startswith(("-", "!", "{", "|", ">"))]
+        # 表や手順がないと意味が通らない答え（「次のとおりです」など）と、料金の問い（くわしい料金は FAQ の料金の節だけ）は入れない
+        pairs = [(q, a) for q, a in pairs
+                 if "次の" not in a and not re.search(r"料金|有料|無料|お金|値段", q)]
         if pairs:
             out += [f"### {p.title(lg)}（{SITE}{blog_path(lg, p.slug)}）", ""] + [f"- {q} — {a}" for q, a in pairs] + [""]
     return (["## 記事の中の問いと答え（日本語）", ""] + out) if out else []
@@ -1527,10 +1531,10 @@ def splice(text, start, end, new, where):
     return text[:i + len(start)] + "\n" + new + ("\n" if new else "") + text[j:]
 
 
-def file_date(root, rel):
-    """手で書いたページの、最後に変わった日（日本時間）。まだコミットしていない変更があれば今日、なければ最後のコミットの日。"""
+def file_date(root, rel, today):
+    """手で書いたページの、最後に変わった日（日本時間）。まだコミットしていない変更があればビルドの日（today）、
+    なければ最後のコミットの日。git が使えない・履歴が無いときは None（前の lastmod をそのまま使う）。"""
     import subprocess
-    today = dt.datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
     git = ["git", "-C", str(SITE_ROOT)]
     try:
         dirty = subprocess.run(git + ["status", "--porcelain", "--", rel], capture_output=True, text=True, check=True).stdout.strip()
@@ -1538,12 +1542,13 @@ def file_date(root, rel):
             return today
         d = subprocess.run(git + ["log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", rel],
                            capture_output=True, text=True, check=True, env={"TZ": "Asia/Tokyo", "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin"}).stdout.strip()
-        return d or today
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return today
+        return d or None
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        print(f"note: {rel} の日付を git から読めなかった（前の lastmod のまま）: {e}")
+        return None
 
 
-def static_lastmod(root, text):
+def static_lastmod(root, text, today):
     """サイトマップの、手で書いたページ（トップ・プライバシー・viewer など。blog:start より前）に lastmod を付ける・直す。"""
     head, sep, tail = text.partition("<!-- blog:start -->")
 
@@ -1553,7 +1558,10 @@ def static_lastmod(root, text):
         rel = loc + "index.html" if loc == "" or loc.endswith("/") else loc
         if not (SITE_ROOT / rel).is_file():
             fail(f"sitemap.xml: ページのファイルが無い: {loc}")
-        d = file_date(root, rel)
+        old = re.search(r"<lastmod>([^<]*)</lastmod>", block)
+        d = file_date(root, rel, today) or (old.group(1) if old else None)
+        if not d:
+            return block
         block = re.sub(r"\n    <lastmod>[^<]*</lastmod>", "", block)
         return block.replace("</loc>", f"</loc>\n    <lastmod>{d}</lastmod>", 1)
     return re.sub(r"<url>.*?</url>", one, head, flags=re.S) + sep + tail
@@ -1565,11 +1573,11 @@ def sitemap_block(posts, has_faq=False, faq_date=None, cats=None):
         paths = {lg: cat_path(lg, c) for lg in LANGS if c in (cats or {}).get(lg, {})}
         if not paths:
             continue
-        last = max(p.date for lg in paths for p in cats[lg][c])
         alts = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{LANGS[lg][0]}" href="{SITE}{pp}"/>' for lg, pp in paths.items())
         if "en" in paths:
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}"/>'
-        for lg in paths:
+        for lg in paths:  # その言語の一覧に載る記事の日付から（日本語だけの記事でほかの言語の一覧は変わらない）
+            last = max(p.date for p in cats[lg][c])
             out.append(f"  <url>\n    <loc>{SITE}{paths[lg]}</loc>\n    <lastmod>{last}</lastmod>\n{alts}\n  </url>")
     if has_faq:
         paths = {lg: faq_path(lg) for lg in LANGS}
@@ -1592,6 +1600,8 @@ def sitemap_block(posts, has_faq=False, faq_date=None, cats=None):
         if "en" in paths:
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}"/>'
         for lg in langs:
+            if slug_or_none is None:  # 記事の一覧も、その言語に載る記事の日付から
+                last = max((p.date for p in posts if lg in p.langs), default=None)
             lm = f"\n    <lastmod>{last}</lastmod>" if last else ""
             out.append(f"  <url>\n    <loc>{SITE}{paths[lg]}</loc>{lm}\n{alts}\n  </url>")
     return "\n".join(out)
@@ -1757,7 +1767,7 @@ def main():
     seo_pass(root, written)
     sm = root / "sitemap.xml"
     write(root, "sitemap.xml", static_lastmod(root, splice(sm.read_text(encoding="utf-8"), "<!-- blog:start -->", "<!-- blog:end -->",
-                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats), "sitemap.xml")), written)
+                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats), "sitemap.xml"), today.isoformat()), written)
     remove_stale(root, written)
     check_links(root, written)
 

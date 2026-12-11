@@ -8,7 +8,7 @@ on:
     - cron: "5 21 * * *"   # 毎日 06:05 JST（21:05 UTC）
   push:
     branches: [main]
-    paths: ["content/**", "tools/**", "index.html", "en/index.html"]
+    paths: ["content/**", "tools/**", "index.html", "en/index.html", "sitemap.xml"]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # この回の前の版（毎朝・手で動かすときは、この回で公開した分だけを知らせるため）
+      - name: start
+        id: start
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: build
         run: sh tools/build_site.sh
       - name: commit
@@ -41,11 +45,16 @@ jobs:
       # Bing などへ、新しいページ・lastmod が変わったページを知らせる（push のときは push 前から、毎朝のときは今回の公開分）
       # 返事が 200・202 でなければ、この段だけ赤になる（公開は止めない）
       - name: indexnow
+        id: indexnow
         continue-on-error: true
         run: |
-          BASE="${{ github.event.before }}"
-          if [ "${{ github.event_name }}" != "push" ] || [ -z "$BASE" ]; then BASE="$(git rev-parse HEAD~1)"; fi
-          if [ "${{ github.event_name }}" != "push" ] && [ "$(git log -1 --format=%an)" != "panovi-blog-bot" ]; then
-            echo "今回は公開なし"; exit 0
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "${{ github.event.before }}" ]; then
+            BASE="${{ github.event.before }}"
+          else
+            BASE="${{ steps.start.outputs.sha }}"
           fi
-          python3 tools/blog/indexnow.py "$BASE" HEAD
+          if [ "$BASE" = "$(git rev-parse HEAD)" ]; then echo "今回は公開なし"; exit 0; fi
+          python3 tools/blog/indexnow.py "$BASE" HEAD --wait-live
+      - name: indexnow の結果
+        if: steps.indexnow.outcome == 'failure'
+        run: echo "::warning title=IndexNow::Bing などへの知らせが失敗した（上の indexnow の段の記録を見る）。公開はすんでいる"

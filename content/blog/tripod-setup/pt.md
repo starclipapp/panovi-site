@@ -36,7 +36,7 @@ Com os dois na ultra-angular (0,5x), dá para gravar até cerca de 190°. Como p
 
 ## Dá para conferir se vai unir bem antes de gravar?
 
-Dá. Com tudo no lugar, toque em **“Ver 3 segundos de movimento”** do panovi. O app une na hora um vídeo de teste de só 3 segundos e mostra o resultado. Assim você confere, antes de gravar, se a emenda está boa e se a imagem não está torta. Essa prévia é grátis e você pode usar quantas vezes quiser.
+Dá. Com tudo no lugar, toque em **“Ver 3 segundos de movimento”** do panovi. O app une na hora um vídeo de teste de só 3 segundos e mostra o resultado. Assim você confere, antes de gravar, se a emenda está boa e se a imagem não está torta.
 
 ## Por que o meio parece desalinhado?
 
