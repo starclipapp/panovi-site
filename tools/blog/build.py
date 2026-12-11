@@ -1393,6 +1393,23 @@ def faq_pairs(md):
     return out
 
 
+def article_qa(lg, posts):
+    """記事の中の「問いの見出し（## …？）とすぐ下の答え」と、記事の「よくある質問」を、記事ごとに（llms.txt 用）。"""
+    def clean(t):
+        t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+        return t.replace("**", "").replace("\n", " ").strip()
+    out = []
+    for p in posts:
+        if lg not in p.langs:
+            continue
+        md = p.text[lg][1]
+        pairs = [(q.strip(), clean(a)) for q, a in re.findall(r"^#{2,3} ([^\n]+？)\n\n([^\n]+(?:\n[^\n#\-!{|>][^\n]*)*)", md, re.M)
+                 if not a.lstrip().startswith(("-", "!", "{", "|", ">"))]
+        if pairs:
+            out += [f"### {p.title(lg)}（{SITE}{blog_path(lg, p.slug)}）", ""] + [f"- {q} — {a}" for q, a in pairs] + [""]
+    return (["## 記事の中の問いと答え（日本語）", ""] + out) if out else []
+
+
 def llms_txt(posts, faq=None):
     """AI 向けの案内（https://llmstxt.org の形）。日本語を先に（要点・比べる表・よくある質問・記事）、そのあと英・葡・西。
     料金は「基本無料」だけ。くわしいしくみは、料金をじかに聞く問い（よくある質問）の答えにだけ出る。
@@ -1459,6 +1476,7 @@ def llms_txt(posts, faq=None):
                 + [f"- [{p.title(lg)}]({SITE}{blog_path(lg, p.slug)}): {p.desc(lg)}" for p in posts if lg in p.langs] + [""])
 
     out += guides("ja")
+    out += article_qa("ja", posts)
     out += ["## Key facts (English)", "",
            "- Use cases: school sports days and recitals, travel scenery (mountains, coasts, cityscapes), "
            "and filming a whole soccer or rugby match from a fixed tripod without panning.",
@@ -1507,6 +1525,38 @@ def splice(text, start, end, new, where):
     if i < 0 or j < i:
         fail(f"{where}: {start} 〜 {end} の印が無い")
     return text[:i + len(start)] + "\n" + new + ("\n" if new else "") + text[j:]
+
+
+def file_date(root, rel):
+    """手で書いたページの、最後に変わった日（日本時間）。まだコミットしていない変更があれば今日、なければ最後のコミットの日。"""
+    import subprocess
+    today = dt.datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
+    git = ["git", "-C", str(SITE_ROOT)]
+    try:
+        dirty = subprocess.run(git + ["status", "--porcelain", "--", rel], capture_output=True, text=True, check=True).stdout.strip()
+        if dirty or (root / rel).read_bytes() != (SITE_ROOT / rel).read_bytes():
+            return today
+        d = subprocess.run(git + ["log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", rel],
+                           capture_output=True, text=True, check=True, env={"TZ": "Asia/Tokyo", "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin"}).stdout.strip()
+        return d or today
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return today
+
+
+def static_lastmod(root, text):
+    """サイトマップの、手で書いたページ（トップ・プライバシー・viewer など。blog:start より前）に lastmod を付ける・直す。"""
+    head, sep, tail = text.partition("<!-- blog:start -->")
+
+    def one(m):
+        block = m.group(0)
+        loc = re.search(r"<loc>https://panovi\.app/([^<]*)</loc>", block).group(1)
+        rel = loc + "index.html" if loc == "" or loc.endswith("/") else loc
+        if not (SITE_ROOT / rel).is_file():
+            fail(f"sitemap.xml: ページのファイルが無い: {loc}")
+        d = file_date(root, rel)
+        block = re.sub(r"\n    <lastmod>[^<]*</lastmod>", "", block)
+        return block.replace("</loc>", f"</loc>\n    <lastmod>{d}</lastmod>", 1)
+    return re.sub(r"<url>.*?</url>", one, head, flags=re.S) + sep + tail
 
 
 def sitemap_block(posts, has_faq=False, faq_date=None, cats=None):
@@ -1706,8 +1756,8 @@ def main():
     write(root, "llms.txt", llms_txt(posts, faq), written)
     seo_pass(root, written)
     sm = root / "sitemap.xml"
-    write(root, "sitemap.xml", splice(sm.read_text(encoding="utf-8"), "<!-- blog:start -->", "<!-- blog:end -->",
-                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats), "sitemap.xml"), written)
+    write(root, "sitemap.xml", static_lastmod(root, splice(sm.read_text(encoding="utf-8"), "<!-- blog:start -->", "<!-- blog:end -->",
+                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats), "sitemap.xml")), written)
     remove_stale(root, written)
     check_links(root, written)
 

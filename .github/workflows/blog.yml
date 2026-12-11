@@ -38,8 +38,10 @@ jobs:
           git add -A
           git commit -m "ブログ: 予約した記事を公開する（$(TZ=Asia/Tokyo date +%F)）"
           git push
-      # Bing などへ、変わったページを知らせる（push のときは push 前から、毎朝のときは今回の公開分）
+      # Bing などへ、新しいページ・lastmod が変わったページを知らせる（push のときは push 前から、毎朝のときは今回の公開分）
+      # 返事が 200・202 でなければ、この段だけ赤になる（公開は止めない）
       - name: indexnow
+        continue-on-error: true
         run: |
           BASE="${{ github.event.before }}"
           if [ "${{ github.event_name }}" != "push" ] || [ -z "$BASE" ]; then BASE="$(git rev-parse HEAD~1)"; fi

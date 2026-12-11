@@ -113,6 +113,7 @@ panovi（パノビ）は基本無料で使えます。撮影は何分でも無�
 ## 次に読む
 
 - [はじめての panovi — 最初の1本を撮るまで](post:first-video)
+- [三脚に置いたまま、ピッチ全体を録画できるアプリは？](post:pitch-recording-app)
 - [きれいにつながる置き方 — 三脚と「ハの字」のコツ](post:tripod-setup)
 - [少年サッカーの試合、スマホでどう撮る？ — 立つ位置・高さ・設定と、当日の持ち物](post:soccer-video-tips)
 - [撮影当番も試合を見られる、チームでの記録のしかた](post:team-match-record)

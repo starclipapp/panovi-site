@@ -68,6 +68,7 @@ panovi は基本無料です。くわしくは「[よくある質問](/faq/)」�
 ## 次に読む
 
 - [少年サッカーの試合を三脚でまるごと撮る](post:whole-match)
+- [三脚に置いたまま、ピッチ全体を録画できるアプリは？](post:pitch-recording-app)
 - [少年サッカーの試合撮影、何で撮る？](post:soccer-camera)
 - [わが子を追いかけて撮るの、もう大変じゃないですか](post:watch-and-cheer)
 

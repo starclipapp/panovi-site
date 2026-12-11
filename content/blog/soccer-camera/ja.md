@@ -133,6 +133,7 @@ panovi で撮るときの段取り（置き場所の確かめ方、3台目のiPh
 ## 次に読む
 
 - [少年サッカーの試合を三脚でまるごと撮る — 置き場所・リモコン・電池の段取り](post:whole-match)
+- [三脚に置いたまま、ピッチ全体を録画できるアプリは？](post:pitch-recording-app)
 - [きれいにつながる置き方 — 三脚と「ハの字」のコツ](post:tripod-setup)
 - [はじめての panovi — 最初の1本を撮るまで](post:first-video)
 - [子どもを追いかけて撮るのに、つかれたら](post:watch-and-cheer)
