@@ -1,7 +1,7 @@
 ---
 title: Preguntas frecuentes
 description: Lo que más nos preguntan sobre panovi, la app de video panorámico para iPhone. Qué necesitas, cómo grabar, precios y qué hacer cuando algo no sale bien.
-updated: 2026-12-01
+updated: 2026-12-11
 keywords: app de video panorámico, video panorámico iPhone, grabar video panorámico con iPhone, grabar partido de fútbol completo, cámara fija fútbol, grabar festival deportivo escolar, alternativa a cámara 360, diferencia con cámara 360
 ---
 

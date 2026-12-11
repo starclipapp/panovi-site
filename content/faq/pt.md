@@ -1,7 +1,7 @@
 ---
 title: Perguntas frequentes
 description: As perguntas mais comuns sobre o panovi: o que você precisa, como gravar, preços e o que fazer quando algo não dá certo.
-updated: 2026-12-01
+updated: 2026-12-11
 keywords: app de vídeo panorâmico, vídeo panorâmico iPhone, como gravar vídeo panorâmico no iPhone, filmar jogo de futebol inteiro, câmera fixa futebol, filmar apresentação da escola, alternativa câmera 360
 ---
 

@@ -11,7 +11,7 @@ Para filmar um jogo de futebol infantil, existem cinco caminhos principais: **um
 
 ## Com o que filmar um jogo de futebol infantil?
 
-Se você quer guardar o campo inteiro sem perder nada, escolha algo que fique parado e filme bem aberto. Se quer ver seu filho de perto, escolha algo em que dê para dar zoom depois.
+Se você quer guardar o campo inteiro, escolha algo que fique parado e filme bem aberto. Se quer ver seu filho de perto, escolha algo em que dê para dar zoom depois. Se quiser as duas coisas, o panovi, que une em um só vídeo as imagens em 4K da esquerda e da direita de iPhones no tripé, é uma opção.
 
 Nos vídeos de jogo, dois problemas aparecem o tempo todo.
 
@@ -55,15 +55,15 @@ Mas, como uma câmera só cobre uma área ampla, as crianças distantes aparecem
 
 ## E filmar com iPhones no tripé? (panovi)
 
-É só deixar no tripé: o campo inteiro, de uma trave à outra, fica gravado em alta qualidade, e depois você dá zoom no seu filho. São dois iPhones (um pode ser um iPhone emprestado).
+Com o panovi, é só deixar no tripé: o campo inteiro, de uma trave à outra, fica gravado em alta qualidade, e depois você dá zoom no seu filho. São dois iPhones (um pode ser um iPhone emprestado).
 
 O panovi é um app que **coloca dois iPhones lado a lado num tripé e transforma as imagens da esquerda e da direita em um só vídeo panorâmico**.
 
 - **Deixa parado**: ninguém precisa mover a câmera. Quem filma pode assistir ao jogo e torcer com os próprios olhos
 - **As duas traves aparecem**: no prolongamento da linha do meio-campo, as duas traves cabem em um só vídeo
 - **Zoom depois**: cada lado é gravado em 4K e os dois são unidos, então guarda mais detalhes do que uma câmera só cobrindo a mesma largura. No vídeo unido, toque duas vezes para dar zoom e arraste para os lados até chegar no seu filho
-- **Zoom em qualquer tela**: No celular, dê zoom com os dedos na tela cheia do YouTube; no computador, dê zoom e mova o vídeo horizontal no [panovi viewer](viewer:); na TV, envie ao YouTube em “8K + VR” e mude o ponto de vista
-- **O que acontece longe da bola também fica**: a câmera não muda de direção, então tudo continua na imagem
+- **Zoom em qualquer tela**: No celular, dê zoom com os dedos na tela cheia do YouTube; no computador, dê zoom e mova o vídeo horizontal no [panovi viewer](viewer:); na TV, envie ao YouTube em “8K + VR” e mude o ponto de vista em um app do YouTube para TV compatível com vídeo 360°
+- **O que acontece longe da bola também aparece**: a câmera não muda de direção, então, com as duas traves na imagem, o que acontece longe da bola continua na imagem
 
 ![Exemplo do panovi: um campo de grama sintética com os dois gols em uma só imagem](/img/blur/soccer-turf-pano.webp "Exemplo: um vídeo gravado e unido com o panovi. O campo inteiro, de um gol ao outro (as pessoas estão escondidas com um mosaico grande)")
 
@@ -82,13 +82,13 @@ O panovi é grátis para começar.
 | Câmera que segue a bola | Sim | Só o que ela acompanha | Depende do produto | Equipamento próprio | Muda de produto para produto. Confira os custos além do aparelho |
 | Câmera 360° | Sim | Sim | Dá, mas os pixels se dividem em todas as direções | Uma câmera 360° | Equipamento próprio |
 | Uma câmera de ação | Sim | Costuma caber, mas os distantes ficam pequenos | Dá, com o detalhe de uma câmera só | Câmera e algo para prender | Equipamento próprio |
-| Dois iPhones (panovi) | Sim | Sim | Sim (4K de cada lado) | Dois iPhones, tripé e suporte | Não precisa de câmera própria. Grátis para começar |
+| Dois iPhones (panovi) | Sim | Sim | Sim (4K de cada lado) | Dois iPhones (um pode ser emprestado), tripé e suporte | Não precisa de câmera própria. Grátis para começar |
 
 ## Onde colocar o tripé, e em que altura?
 
 No prolongamento da linha do meio-campo, o mais alto possível. Se você filma de um lugar fixo, o lugar é o que mais importa, seja qual for a câmera.
 
-- No **prolongamento da linha do meio-campo**, as duas traves cabem de forma equilibrada
+- No **prolongamento da linha do meio-campo**, as duas traves tendem a caber de forma equilibrada
 - Filmando **do lugar mais alto possível**, os jogadores da frente e do fundo se sobrepõem menos e fica mais fácil acompanhar o jogo todo. Se houver arquibancada ou barranco, use
 
 Para filmar com o panovi — como conferir o posicionamento, usar um terceiro iPhone como controle remoto, preparar a bateria e o espaço livre e unir o primeiro e o segundo tempo — veja “[Filme o jogo de futebol inteiro](post:whole-match)”. Para alinhar bem os dois iPhones, veja “[Como posicionar para uma emenda perfeita](post:tripod-setup)”, com fotos.
@@ -99,7 +99,7 @@ Para filmar um palco da plateia, de ponta a ponta, como numa apresentação da e
 
 ### Onde colocar a câmera para filmar um jogo de futebol?
 
-No prolongamento da linha do meio-campo, no lugar mais alto que der. As duas traves cabem de forma equilibrada, e os jogadores da frente e do fundo se sobrepõem menos. Se houver arquibancada ou barranco, use.
+No prolongamento da linha do meio-campo, no lugar mais alto que der. As duas traves tendem a caber de forma equilibrada, e os jogadores da frente e do fundo se sobrepõem menos. Se houver arquibancada ou barranco, use.
 
 ### O que é melhor: uma câmera que segue a bola ou uma câmera parada que filma bem aberto?
 

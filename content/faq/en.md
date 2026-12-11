@@ -1,7 +1,7 @@
 ---
 title: Frequently asked questions
 description: Common questions about panovi, the panoramic video app for iPhone — what you need, how to shoot, pricing, and what to do when something doesn't work.
-updated: 2026-12-01
+updated: 2026-12-11
 keywords: panoramic video app, panorama video iPhone, panoramic video with two iPhones, film whole soccer match fixed camera, record school sports day, record whole school play, ultra wide video iPhone, 360 camera alternative
 ---
 

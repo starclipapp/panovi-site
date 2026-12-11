@@ -80,7 +80,7 @@ keywords: XbotGo 代わり, XbotGo 代替, XbotGo 比較, サッカー 試合 �
 
 ### 基本無料で、サッカーの試合をまるごと撮れるアプリはありますか？
 
-あります。panovi は基本無料（アプリ内課金あり）です。XbotGo は、機器を買えば、自動で追う・録画は月額なしで使えます。くわしくは [App Store](https://apps.apple.com/jp/app/id6797261654) で。
+あります。panovi は基本無料です。XbotGo は、機器を買えば、自動で追う・録画は月額なしで使えます。くわしくは [App Store](https://apps.apple.com/jp/app/id6797261654) で。
 
 ### iPhone は2台とも同じ機種でないといけませんか？
 

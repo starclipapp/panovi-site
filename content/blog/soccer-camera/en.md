@@ -11,7 +11,7 @@ There are five main ways to film a youth soccer match: **one phone, an auto-trac
 
 ## What should you use to film a youth soccer match?
 
-If you want to keep the whole field without missing anything, choose something that stays fixed and shoots wide. If you want to see your child up close, choose something you can zoom into afterward.
+If you want to keep the whole field, choose something that stays fixed and shoots wide. If you want to see your child up close, choose something you can zoom into afterward. If you want both, panovi, which joins the left and right 4K views from iPhones on a tripod into one video, is an option.
 
 Two problems come up again and again with match videos.
 
@@ -55,15 +55,15 @@ But because one camera covers a wide area, distant kids look small, just like wi
 
 ## What about filming with iPhones on a tripod? (panovi)
 
-Just leave them on a tripod, and they record the whole pitch, goal to goal, in high quality, and you can zoom in on your child later. You use two iPhones (one can be a borrowed iPhone).
+With panovi, just leave them on a tripod, and they record the whole pitch, goal to goal, in high quality, and you can zoom in on your child later. You use two iPhones (one can be a borrowed iPhone).
 
 panovi is an app that **puts two iPhones side by side on a tripod and turns the left and right views into one panoramic video**.
 
 - **Set it and leave it**: nobody has to pan the camera. The person filming can watch the match and cheer with their own eyes
 - **Both goals in**: set it in line with the halfway line, and both goals fit in one video
 - **Zoom in later**: each side records in 4K and the two are joined, so it keeps more detail than one camera covering the same width. Double-tap the stitched video to zoom in and drag left and right to get close to your child
-- **Zoom in on any screen**: On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan the wide video in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around
-- **Play away from the ball is still there**: the camera never turns, so everything stays in the frame
+- **Zoom in on any screen**: On a phone, pinch to zoom in YouTube's full screen; on a computer, zoom and pan the wide video in [panovi viewer](viewer:); on a TV, upload it to YouTube as “8K + VR” and move the view around in a TV YouTube app that supports 360° video
+- **What's away from the ball is in the video too**: the camera never turns, so as long as both goals are in frame, play away from the ball stays in the frame
 
 ![A panovi sample: a green artificial-turf pitch with both goals in one frame](/img/blur/soccer-turf-pano.webp "Sample: one video filmed and stitched with panovi. The whole pitch, goal to goal (people are hidden with large mosaic blocks)")
 
@@ -82,13 +82,13 @@ panovi is free to start.
 | Auto-tracking camera | Yes | Only what it follows | Depends on the product | Dedicated equipment | Differs by product. Check costs beyond the camera itself |
 | 360 camera | Yes | Yes | Yes, but the pixels are spread in every direction | A 360 camera | Dedicated equipment |
 | One action camera | Yes | Usually, but distant players are small | Yes, with one camera's worth of detail | A camera and something to mount it | Dedicated equipment |
-| Two iPhones (panovi) | Yes | Yes | Yes (4K on each side) | Two iPhones, a tripod and a mount | No dedicated camera needed. Free to start |
+| Two iPhones (panovi) | Yes | Yes | Yes (4K on each side) | Two iPhones (one can be borrowed), a tripod and a mount | No dedicated camera needed. Free to start |
 
 ## Where should I put the tripod, and how high?
 
 Put it in line with the halfway line, as high as you can. If you film from a fixed spot, where you set up matters most, whatever you use.
 
-- Set up **in line with the halfway line**, and both goals fit in evenly
+- Set up **in line with the halfway line**, and both goals tend to fit in evenly
 - Film from **as high up as you can**, and players in front and behind overlap less, so the whole play is easier to follow. Use a stand or a bank if there is one
 
 For where to stand, how high to film, settings and what to bring when you film with one phone, see “[How to film a youth soccer match with a phone](post:soccer-video-tips).”
@@ -101,7 +101,7 @@ For filming a stage from the audience, from one end to the other, such as a reci
 
 ### Where should I put the camera to film a soccer match?
 
-In line with the halfway line, as high up as you can. Both goals fit in evenly, and players in front and behind overlap less. Use a stand or a bank if there is one.
+In line with the halfway line, as high up as you can. Both goals tend to fit in evenly, and players in front and behind overlap less. Use a stand or a bank if there is one.
 
 ### Which is better: an auto-tracking camera, or a fixed camera that shoots wide?
 

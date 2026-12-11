@@ -11,7 +11,7 @@ Para grabar un partido de fútbol infantil hay cinco opciones principales: **un 
 
 ## ¿Con qué grabar un partido de fútbol infantil?
 
-Si quieres guardar toda la cancha sin perderte nada, elige algo que se quede fijo y grabe bien abierto. Si quieres ver a tu hijo de cerca, elige algo en lo que puedas acercarte después.
+Si quieres guardar toda la cancha, elige algo que se quede fijo y grabe bien abierto. Si quieres ver a tu hijo de cerca, elige algo en lo que puedas acercarte después. Si quieres las dos cosas, panovi, que une en un solo video las imágenes en 4K izquierda y derecha de iPhone en un trípode, es una opción.
 
 En los videos de partidos hay dos problemas que se repiten.
 
@@ -55,15 +55,15 @@ Pero, como una sola cámara cubre un área amplia, los niños lejanos salen pequ
 
 ## ¿Y grabar con iPhone en un trípode? (panovi)
 
-Solo los dejas en el trípode y graban toda la cancha, de portería a portería, en alta calidad; después puedes acercarte a tu hijo. Se usan dos iPhone (uno puede ser un iPhone prestado).
+Con panovi, solo los dejas en el trípode y graban toda la cancha, de portería a portería, en alta calidad; después puedes acercarte a tu hijo. Se usan dos iPhone (uno puede ser un iPhone prestado).
 
 panovi es una app que **coloca dos iPhone uno al lado del otro en un trípode y convierte las imágenes izquierda y derecha en un solo video panorámico**.
 
 - **Se queda fijo**: nadie tiene que mover la cámara. Quien graba puede ver el partido y alentar con sus propios ojos
 - **Entran las dos porterías**: en la prolongación de la línea de medio campo, las dos porterías caben en un solo video
 - **Acércate después**: cada lado se graba en 4K y se unen, así que guarda más detalle que una sola cámara cubriendo el mismo ancho. En el video unido, toca dos veces para acercarte y arrastra a los lados hasta llegar a tu hijo
-- **Acércate en cualquier pantalla**: En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve el video horizontal en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista
-- **Lo que pasa lejos del balón también queda**: la cámara no cambia de dirección, así que todo sigue en la imagen
+- **Acércate en cualquier pantalla**: En el celular, haz zoom con los dedos en la pantalla completa de YouTube; en la computadora, acerca y mueve el video horizontal en [panovi viewer](viewer:); en la TV, súbelo a YouTube en “8K + VR” y cambia el punto de vista en una app de YouTube para TV compatible con video 360°
+- **Lo que pasa lejos del balón también sale**: la cámara no cambia de dirección, así que, con las dos porterías en la imagen, lo que pasa lejos del balón sigue en la imagen
 
 ![Ejemplo de panovi: una cancha de césped artificial con las dos porterías en una sola imagen](/img/blur/soccer-turf-pano.webp "Ejemplo: un video grabado y unido con panovi. Toda la cancha, de portería a portería (las personas están ocultas con un mosaico grande)")
 
@@ -82,13 +82,13 @@ panovi es gratis para empezar.
 | Cámara que sigue el balón | Sí | Solo lo que sigue | Depende del producto | Equipo propio | Cambia según el producto. Revisa los costos además del aparato |
 | Cámara 360° | Sí | Sí | Sí, pero los píxeles se reparten en todas las direcciones | Una cámara 360° | Equipo propio |
 | Una cámara de acción | Sí | Suelen entrar, pero los lejanos salen pequeños | Sí, con el detalle de una sola cámara | Cámara y algo para sujetarla | Equipo propio |
-| Dos iPhone (panovi) | Sí | Sí | Sí (4K de cada lado) | Dos iPhone, trípode y soporte | No necesitas una cámara propia. Gratis para empezar |
+| Dos iPhone (panovi) | Sí | Sí | Sí (4K de cada lado) | Dos iPhone (uno puede ser prestado), trípode y soporte | No necesitas una cámara propia. Gratis para empezar |
 
 ## ¿Dónde pongo el trípode y a qué altura?
 
 En la prolongación de la línea de medio campo, lo más alto posible. Si grabas desde un lugar fijo, el lugar es lo más importante, uses lo que uses.
 
-- En la **prolongación de la línea de medio campo**, las dos porterías entran de forma equilibrada
+- En la **prolongación de la línea de medio campo**, las dos porterías suelen entrar de forma equilibrada
 - Grabando **desde lo más alto posible**, los jugadores de adelante y de atrás se tapan menos y se sigue mejor todo el juego. Si hay tribuna o un talud, úsalos
 
 Para grabar con panovi — cómo revisar la ubicación, usar un tercer iPhone como control remoto, preparar la batería y el espacio libre, y unir el primer y el segundo tiempo — mira “[Graba el partido de fútbol completo](post:whole-match)”. Para alinear bien los dos iPhone, mira “[Cómo colocarlos para una unión limpia](post:tripod-setup)”, con fotos.
@@ -99,7 +99,7 @@ Para grabar un escenario desde el público, de punta a punta, como en el festiva
 
 ### ¿Dónde pongo la cámara para grabar un partido de fútbol?
 
-En la prolongación de la línea de medio campo, lo más alto que puedas. Las dos porterías entran de forma equilibrada, y los jugadores de adelante y de atrás se tapan menos. Si hay tribuna o un talud, úsalos.
+En la prolongación de la línea de medio campo, lo más alto que puedas. Las dos porterías suelen entrar de forma equilibrada, y los jugadores de adelante y de atrás se tapan menos. Si hay tribuna o un talud, úsalos.
 
 ### ¿Qué es mejor: una cámara que sigue el balón o una cámara fija que graba bien abierto?
 

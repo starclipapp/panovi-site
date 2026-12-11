@@ -4,7 +4,7 @@ description: Como montar o suporte para colocar dois iPhones em um só tripé e 
 image_alt: Dois iPhones no tripé, em um V aberto, com as lentes bem próximas no centro
 ---
 
-O resultado do panovi depende quase todo de como você posiciona os iPhones antes de gravar. Mas não há muito o que fazer. Neste artigo, mostramos como preparar o tripé e os segredos para a emenda ficar bonita. Se quiser gravar sem tripé, o “[Gravar com um iPhone](post:one-iphone)” permite filmar com um iPhone só, na mão.
+O resultado do panovi depende quase todo de como você posiciona os iPhones antes de gravar. Mas não há muito o que fazer. Você precisa de dois iPhones (um pode ser um iPhone emprestado) e um tripé. Neste artigo, mostramos como preparar o tripé e os segredos para a emenda ficar bonita. Se quiser gravar sem tripé, o “[Gravar com um iPhone](post:one-iphone)” permite filmar com um iPhone só, na mão.
 
 ## O que colocar no tripé?
 
@@ -14,7 +14,7 @@ Use qualquer tripé que você tenha, coloque nele uma [placa dupla (Amazon)](htt
 
 ![Os iPhones se prendem com ímã neste anel](/img/tripod_rig.jpg "2. Pronto. Os iPhones se prendem com ímã nestes anéis")
 
-Os iPhones se prendem com ímã num clique, então colocar e tirar na hora leva um segundo. Se for usar capinha, escolha uma compatível com MagSafe.
+Os iPhones se prendem com ímã num clique, então colocar e tirar na hora leva um segundo. Se for usar capinha, escolha uma compatível com MagSafe. iPhones sem MagSafe (como o iPhone 16e) se prendem se você colocar uma capinha compatível com MagSafe.
 
 ## Em que posição colocar os iPhones?
 
@@ -26,7 +26,7 @@ Quanto mais longe as lentes estiverem uma da outra, maior a diferença entre o q
 
 ## Como acertar o que aparece à esquerda e à direita?
 
-Sobreponha um pouco no meio. Vire os dois iPhones um pouco para dentro; o **“Verificar alinhamento”** mostra quanto virar.
+Faça a mesma cena aparecer um pouco nas bordas internas das imagens da esquerda e da direita. O **“Verificar alinhamento”** do panovi mostra quanto virar para dentro.
 
 As imagens da esquerda e da direita precisam **se sobrepor um pouco nas bordas internas**. O app usa essa parte em comum como referência para alinhar as imagens.
 
@@ -36,16 +36,11 @@ Com os dois na ultra-angular (0,5x), dá para gravar até cerca de 190°. Como p
 
 ## Dá para conferir se vai unir bem antes de gravar?
 
-Dá. Com tudo no lugar, toque em **“Ver 3 segundos de movimento”**. O app une na hora um vídeo de teste de só 3 segundos e mostra o resultado. Assim você confere, antes de gravar, se a emenda está boa e se a imagem não está torta. Essa prévia é grátis e você pode usar quantas vezes quiser.
+Dá. Com tudo no lugar, toque em **“Ver 3 segundos de movimento”** do panovi. O app une na hora um vídeo de teste de só 3 segundos e mostra o resultado. Assim você confere, antes de gravar, se a emenda está boa e se a imagem não está torta. Essa prévia é grátis e você pode usar quantas vezes quiser.
 
 ## Por que o meio parece desalinhado?
 
-A emenda fica no meio da tela. Se uma pessoa ou um objeto passar bem perto da câmera nesse ponto, a diferença entre o que cada lado vê aumenta, e a emenda tende a parecer desalinhada.
-
-- Monte o tripé um pouco afastado do que você quer filmar
-- Se for filmar através de uma grade ou rede, dê alguns passos para trás em vez de ficar colado nela
-
-Só isso já deixa a emenda muito menos visível.
+A emenda fica no meio da tela. Se uma pessoa ou um objeto passar bem perto da câmera nesse ponto, a diferença entre o que cada lado vê aumenta, e o meio pode parecer desalinhado enquanto eles passam. Se isso incomodar você, confira o meio com “Ver 3 segundos de movimento” antes de começar.
 
 ## E se não unir direito?
 

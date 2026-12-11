@@ -99,9 +99,18 @@ VIDEOS = {
 def video_ld(videos):
     """本文に入れた YouTube の動画から、VideoObject（章は Clip）を作る。videos: [(動画のID, サムネイル, 題)]"""
     out = ""
-    for vid, thumb, title in dict.fromkeys(videos):
+    seen = {}
+    for vid, thumb, title in videos:   # 同じ動画は1つだけ（題・画像がちがえば止める）
+        if vid in seen:
+            if seen[vid] != (thumb, title):
+                fail(f"同じ動画 {vid} に、ちがう題・サムネイルを書いている")
+            continue
+        seen[vid] = (thumb, title)
         v = VIDEOS[vid]
         ch = v["chapters"]
+        starts = [t for t, _ in ch]
+        if starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= v["seconds"]:
+            fail(f"VIDEOS {vid}: 章の秒は 0 から始め、重ねず小さい順に、動画の長さより前に")
         clips = [{"@type": "Clip", "name": name, "startOffset": t,
                   "endOffset": ch[i + 1][0] if i + 1 < len(ch) else v["seconds"],
                   "url": f"https://www.youtube.com/watch?v={vid}&t={t}s"} for i, (t, name) in enumerate(ch)]
@@ -606,8 +615,8 @@ def render_body(md, ctx):
         elif m := re.fullmatch(r"\{\{youtube:([A-Za-z0-9_-]{11})\|([^|}]+)\|([^|}]+)\|([^|}]+)\}\}", b.strip()):
             # YouTube の横の動画（{{youtube:動画のID|サムネイル画像|題|説明}}）。押すまでは手元の画像だけ（YouTube を読みこまない・軽い）
             vid, thumb, title, cap = (x.strip() for x in m.groups())
-            if not (SITE_ROOT / thumb.lstrip("/")).is_file():
-                fail(f"{ctx.slug}/{ctx.lang}: サムネイル画像が無い: {thumb}")
+            if not thumb.startswith("/") or not (SITE_ROOT / thumb.lstrip("/")).is_file():
+                fail(f"{ctx.slug}/{ctx.lang}: サムネイル画像が無い（/img/… で書く）: {thumb}")
             if vid not in VIDEOS:
                 fail(f"{ctx.slug}/{ctx.lang}: VIDEOS に無い動画: {vid}（日付・長さ・章を書く）")
             ctx.videos.append((vid, thumb, title))
