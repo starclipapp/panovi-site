@@ -59,9 +59,9 @@ Que alcancen depende del modelo, la temperatura, la duración del partido y el e
 
 ## ¿Puedo unir el primer y el segundo tiempo de una vez?
 
-Sí. Toca **“Unir y guardar todos”** y se unen en orden las grabaciones, como el primer y el segundo tiempo. Las uniones largas, de 3 minutos o más, las puedes probar gratis 3 veces; después, necesitas el pase de evento o la compra única ([Precios](/es/faq/#precios)).
+Sí. Toca **“Unir y guardar todos”** y se unen en orden las grabaciones, como el primer y el segundo tiempo.
 
-Cuando detienes la grabación, cada grabación aparece en la biblioteca. Sin importar cuántas haya, basta con un botón. La unión toma tiempo, así que si la haces en el auto o en el tren de regreso, al llegar a casa ya puedes verlo en la pantalla grande.
+Cuando detienes la grabación, cada grabación aparece en la biblioteca. Sin importar cuántas haya, no tienes que unirlas una por una. La unión toma tiempo, así que si la haces en el auto o en el tren de regreso, al llegar a casa ya puedes verlo en la pantalla grande.
 
 {{appstore:mid}}
 

@@ -59,9 +59,9 @@ Se aguentam até o fim depende do modelo, da temperatura, da duração do jogo e
 
 ## Dá para unir o primeiro e o segundo tempo de uma vez?
 
-Dá. Toque em **“Unir e salvar todos”** e o app une em sequência os pares gravados, como o primeiro e o segundo tempo. As uniões longas, de 3 minutos ou mais, podem ser testadas 3 vezes de graça; depois, é preciso o passe de evento ou a compra única ([Preços](/pt/faq/#preços)).
+Dá. Toque em **“Unir e salvar todos”** e o app une em sequência os pares gravados, como o primeiro e o segundo tempo.
 
-Quando você para a gravação, cada par de vídeos aparece na biblioteca. Quantos houver, basta um botão. A união leva um tempo, então faça isso no carro ou no trem de volta. Ao chegar em casa, já dá para assistir na tela grande.
+Quando você para a gravação, cada par de vídeos aparece na biblioteca. Não importa quantos sejam, você não precisa unir um por um. A união leva um tempo, então faça isso no carro ou no trem de volta. Ao chegar em casa, já dá para assistir na tela grande.
 
 {{appstore:mid}}
 

@@ -59,9 +59,9 @@ Whether they last depends on the model, the temperature, the length of the match
 
 ## Can I stitch the first and second halves together in one go?
 
-Yes. Tap **"Stitch and save all"**, and your recorded sets, such as the first and second halves, are stitched together in order. Long stitches of 3 minutes or longer can be tried free 3 times; after that, you need an event pass or the one-time unlock ([Pricing](/en/faq/#pricing)).
+Yes. Tap **"Stitch and save all"**, and your recorded sets, such as the first and second halves, are stitched together in order.
 
-After you stop recording, each recorded set appears in your library. However many there are, one button does it. Stitching takes time, so if you get it done in the car or on the train home, you can watch on the big screen as soon as you walk in.
+After you stop recording, each recorded set appears in your library. However many there are, you don't have to stitch them one by one. Stitching takes time, so if you get it done in the car or on the train home, you can watch on the big screen as soon as you walk in.
 
 {{appstore:mid}}
 
