@@ -22,7 +22,9 @@ Esta guía muestra cómo grabar un partido de principio a fin con el trípode fi
 
 ¿No sabes con qué grabar? Mira “[¿Con qué grabar un partido de fútbol infantil? Comparación de cámaras](post:soccer-camera)”.
 
-## Ubicación: en la prolongación de la línea de medio campo, lo más alto posible
+## ¿Dónde pongo el trípode y a qué altura?
+
+En la prolongación de la línea de medio campo, lo más alto posible. Las dos porterías quedan dentro de forma equilibrada, y los jugadores de adelante tapan menos a los de atrás.
 
 - Si pones el trípode **en la prolongación de la línea de medio campo**, las dos porterías quedan dentro de forma equilibrada
 - Si grabas **desde lo más alto posible**, los jugadores de adelante tapan menos a los de atrás y se ve mejor el movimiento de todo el equipo. Si hay gradas o un terraplén, aprovéchalos
@@ -32,9 +34,11 @@ Cuando esté colocado, revisa la superposición con **“Verificar alineación�
 
 {{next:tripod-setup}}
 
-## Un tercer iPhone como control remoto en tu mano
+## ¿Puedo detener la grabación durante el partido sin acercarme al trípode?
 
-Si tienes un tercer iPhone, puede ser tu control remoto. Solo escanea el código QR del primer iPhone y elige **“Usar como control remoto”**. También puedes sumarlo después con **“Agregar control remoto”**.
+Sí. Si usas un tercer iPhone como control remoto en tu mano, puedes iniciar y detener la grabación desde la banca o desde las gradas. El control remoto es opcional.
+
+Para usarlo como control remoto, solo escanea el código QR del primer iPhone y elige **“Usar como control remoto”**. También puedes sumarlo después con **“Agregar control remoto”**.
 
 Desde el control remoto puedes hacer esto sin tocar las cámaras:
 
@@ -43,23 +47,27 @@ Desde el control remoto puedes hacer esto sin tocar las cámaras:
 - Ver la batería y el espacio libre de cada cámara
 - Traer los videos grabados
 
-Como no tienes que acercarte al trípode, puedes cortar la grabación en el medio tiempo desde la banca o desde las gradas. El control remoto es opcional.
+Como no tienes que acercarte al trípode, puedes cortar la grabación en el medio tiempo desde la banca o desde las gradas.
 
-## Batería y espacio libre: el día antes del partido
+## ¿La batería y el espacio libre alcanzan hasta el final del partido?
 
-No hay límite de duración. Lo que decide cuánto puedes grabar es la batería y el espacio libre.
+No hay límite de duración; lo que decide cuánto puedes grabar es la batería y el espacio libre. Si apagas la pantalla mientras grabas, conectas una batería externa y revisas el espacio libre el día anterior, vas tranquilo.
 
 - Mientras grabas, usa el **ahorro de energía** para apagar la pantalla y que la batería rinda más. El indicador de grabación y el tiempo transcurrido siguen viéndose en grande
 - Para un partido largo, conviene tener los dos iPhone conectados a una batería externa
 - Cada lado se graba en 4K, así que incluso un solo partido necesita bastante espacio libre. El día anterior, revisa el espacio en **“Videos en este iPhone”** y borra los videos que no necesites. Si no alcanza, la app te dice cuánto espacio hace falta más o menos
 
-## Une el primer y el segundo tiempo de una vez
+## ¿Puedo unir el primer y el segundo tiempo de una vez?
 
-Cuando detienes la grabación, cada grabación aparece en la biblioteca. Con **“Unir y guardar todos”** se unen en orden, de una vez, todas las que haya, como el primer y el segundo tiempo. La unión toma tiempo, así que si la haces en el auto o en el tren de regreso, al llegar a casa ya puedes verlo en la pantalla grande.
+Sí. Toca **“Unir y guardar todos”** y se unen en orden las grabaciones, como el primer y el segundo tiempo.
+
+Cuando detienes la grabación, cada grabación aparece en la biblioteca. Sin importar cuántas haya, basta con un botón. La unión toma tiempo, así que si la haces en el auto o en el tren de regreso, al llegar a casa ya puedes verlo en la pantalla grande.
 
 {{appstore:mid}}
 
-## Después de grabar
+## ¿Cómo veo el partido y cómo lo comparto con el equipo?
+
+En la app, toca dos veces para acercarte a lo que quieras ver. Para verlo en equipo, súbelo a YouTube como no listado y solo lo verán quienes tengan la URL.
 
 - **Acércate en la app**: toca dos veces para acercarte y arrastra para moverte a los lados. Todo lo que pasa lejos del balón también queda en la imagen
 - **Compártelo con el equipo**: con “Exportar para YouTube” en tamaño 8K, se ve el detalle incluso en una pantalla grande. Si lo publicas como no listado, solo lo ven quienes tienen la URL
@@ -73,9 +81,9 @@ Cuando detienes la grabación, cada grabación aparece en la biblioteca. Con **�
 
 Sí. Si pones dos iPhone uno al lado del otro en un trípode, grabas desde el saque inicial hasta el final del partido en un solo video con las dos porterías. Nadie tiene que mover la cámara, así que quien graba también puede concentrarse en ver el partido y alentar.
 
-### ¿Cuántos iPhone necesito?
+### ¿Puedo grabar con un iPhone prestado?
 
-Dos para grabar. Si tienes un tercer iPhone, puede ser tu control remoto: inicias y detienes la grabación o revisas la batería sin tocar las cámaras. Sin control remoto también puedes grabar.
+Sí. De los dos iPhone que usas para grabar, uno puede ser prestado por alguien de tu familia o un amigo. Si tienes un tercer iPhone, puede ser tu control remoto: inicias y detienes la grabación o revisas la batería sin tocar las cámaras. Sin control remoto también puedes grabar.
 
 ### ¿Cuesta dinero grabar un partido?
 

@@ -6,7 +6,7 @@ image_alt: Two iPhones on a tripod, set in a shallow V with their lenses meeting
 
 How your panovi video turns out is mostly decided by how you place the iPhones before you shoot. That said, there isn't much to do. This post covers setting up the tripod and a few tips for placing the iPhones so the seam looks clean. If you want to shoot without a tripod, “[Record with one phone](post:one-iphone)” lets you film handheld with a single iPhone.
 
-## How to build the tripod rig
+## What do I put on the tripod?
 
 Take any tripod you own, put one [dual bracket plate (Amazon)](https://www.amazon.co.jp/dp/B0HFZNJWCX?tag=petanote-22) on it, and screw on two [MagSafe tripod mounts (Amazon)](https://link.amazon/B0cYKJkFr). No tools needed.
 
@@ -16,7 +16,7 @@ Take any tripod you own, put one [dual bracket plate (Amazon)](https://www.amazo
 
 The iPhones snap on with magnets, so mounting and removing them on site takes a second. If you keep a case on, choose a MagSafe-compatible case.
 
-## Tip 1: Bring the lenses together near the center
+## Which way should the iPhones face?
 
 Set the two iPhones side by side, **turned so their lenses meet near the center**. Seen from above, the two form a shallow V.
 
@@ -24,7 +24,9 @@ Set the two iPhones side by side, **turned so their lenses meet near the center*
 
 The farther apart the lenses are, the more the left and right views differ, and the more easily the seam goes out of line. The closer they are, the cleaner the stitch.
 
-## Tip 2: Angle them slightly inward to create an overlap
+## How do I line up the left and right views?
+
+Overlap them a little in the middle. Angle the two iPhones slightly inward, and **"Check the setup"** tells you how far to turn them.
 
 The left and right footage need to **overlap a little at their inner edges**. The app uses that overlapping area to line the two up.
 
@@ -32,11 +34,11 @@ Angle both iPhones slightly inward, so the same scenery shows up at the inner ed
 
 With both iPhones on Ultra Wide (0.5x), you can film up to about 190°. How to place them and what to watch for are in “[About 190° with two iPhones](post:ultrawide-190).”
 
-## Tip 3: Use "Preview 3 seconds of motion" before the real thing
+## Can I check that it stitches well before recording?
 
-Once they are placed, tap **"Preview 3 seconds of motion"**. It stitches a 3-second test clip on the spot and shows it to you, so you can check before recording that the seam is clean and nothing is tilted. This check is free, and you can use it as often as you like.
+Yes. Once they are placed, tap **"Preview 3 seconds of motion"**. It stitches a 3-second test clip on the spot and shows it to you, so you can check before recording that the seam is clean and nothing is tilted. This check is free, and you can use it as often as you like.
 
-## Tip 4: Keep things that are too close away from the seam
+## Why does the middle look out of line?
 
 The seam sits in the middle of the frame. If a person or object passes right in front of the camera there, the left and right views differ more, and the seam is more likely to look out of line.
 
@@ -45,7 +47,9 @@ The seam sits in the middle of the frame. If a person or object passes right in 
 
 That alone makes the seam much less noticeable.
 
-## If it didn't work out
+## What if it doesn't stitch well?
+
+You can often fix it from the stitch screen, without filming again.
 
 - **The tripod moved partway through**: you can split the recording at that point and stitch again
 - **You see a band of brightness in smooth areas like the sky**: on the stitch screen, try switching "Matching colour at the seam"

@@ -9,7 +9,9 @@ Para filmar um jogo de futebol infantil, existem cinco caminhos principais: **um
 
 ![As imagens da esquerda e da direita de dois iPhones no tripé](/img/hero-join-soccer-poster.jpg "Dois iPhones filmam cada um uma metade do campo")
 
-## Resumindo: jogo inteiro, câmera parada e aberta; seu filho, zoom depois
+## Com o que filmar um jogo de futebol infantil?
+
+Se você quer guardar o campo inteiro sem perder nada, escolha algo que fique parado e filme bem aberto. Se quer ver seu filho de perto, escolha algo em que dê para dar zoom depois.
 
 Nos vídeos de jogo, dois problemas aparecem o tempo todo.
 
@@ -18,34 +20,42 @@ Nos vídeos de jogo, dois problemas aparecem o tempo todo.
 
 O jeito mais seguro de guardar o jogo inteiro é deixar a câmera parada e pegar o campo de ponta a ponta. Para ver seu filho de perto, ou você dá zoom na hora de filmar, ou guarda detalhes suficientes para dar zoom depois. A seguir, comparamos cada opção pensando se ela consegue as duas coisas ao mesmo tempo.
 
-## Um celular — o mais fácil, mas você escolhe entre o campo todo e seu filho
+## E filmar com um celular?
 
-Dá para começar só com o celular que você já tem, então é o caminho mais fácil.
+Dá para começar só com o celular que você já tem, então é o caminho mais fácil. Mas você precisa escolher entre pegar o campo todo e filmar seu filho grande.
 
 - **Na mão**: você acompanha seu filho ou a bola e eles aparecem grandes. Em troca, você passa o jogo olhando para a tela e sobra pouco tempo para assistir com os próprios olhos
 - **No tripé, aberto**: fica mais fácil pegar o campo todo, mas um celular só cobre toda essa largura, então cada jogador aparece pequeno
 
 Serve bem para um primeiro teste ou para filmar só um pedaço do jogo.
 
-## Uma câmera que segue a bola — ela acompanha o lance, e é a câmera que decide o que aparece
+## E uma câmera que segue a bola?
+
+A vantagem é que ninguém precisa mover a câmera. Mas é a câmera que decide o que mostrar, então o que está longe da bola pode ficar fora da imagem.
 
 É uma câmera que muda a direção ou o enquadramento sozinha para acompanhar a bola e os jogadores. A maior vantagem é que ninguém precisa mover a câmera.
 
 O ponto de atenção é que **é a câmera que decide o que mostrar**. Ela acompanha o que acontece perto da bola, mas seu filho longe da bola, ou a defesa, pode ficar fora da imagem. É preciso comprar um equipamento próprio, e a forma de cobrança muda de produto para produto, então confira o que você pagaria além do aparelho antes de comprar.
 
-## Uma câmera 360° — pega tudo em volta, mas os pixels se dividem em todas as direções
+## E uma câmera 360°?
+
+Ela filma tudo em volta, mas os pixels se dividem em todas as direções, então os jogadores distantes aparecem pequenos.
 
 Essa câmera filma tudo ao redor de uma vez: frente, trás e para cima. A vantagem é escolher para onde olhar depois.
 
 Por outro lado, a câmera 360° **divide os pixels em todas as direções**, então cada direção fica com menos detalhe e os jogadores distantes aparecem pequenos. Num jogo de futebol, quase sempre você só quer o campo, e não a arquibancada atrás de você ou o céu.
 
-## Uma câmera de ação (câmera grande-angular) — bem aberta, mas as crianças distantes ficam pequenas
+## E uma câmera de ação (câmera grande-angular)?
+
+Uma câmera só pega uma área ampla e pode ficar parada. Mas as crianças distantes aparecem pequenas.
 
 Uma câmera pequena e resistente, que pega uma área ampla sozinha. Presa num tripé ou numa grade, ela filma sem ninguém mexer.
 
 Mas, como uma câmera só cobre uma área ampla, as crianças distantes aparecem pequenas, igual ao celular aberto no tripé. Lentes grande-angulares também costumam entortar o que está perto das bordas da imagem.
 
-## Dois iPhones lado a lado no tripé (panovi) — deixa parado, pega as duas traves e dá zoom depois
+## E filmar com iPhones no tripé? (panovi)
+
+É só deixar no tripé: o campo inteiro, de uma trave à outra, fica gravado em alta qualidade, e depois você dá zoom no seu filho. São dois iPhones (um pode ser um iPhone emprestado).
 
 O panovi é um app que **coloca dois iPhones lado a lado num tripé e transforma as imagens da esquerda e da direita em um só vídeo panorâmico**.
 
@@ -61,7 +71,7 @@ O panovi é um app que **coloca dois iPhones lado a lado num tripé e transforma
 
 Você precisa de dois iPhones, um tripé e um suporte para deixar os dois lado a lado. Pode usar um iPhone emprestado da família ou de um amigo. Se os dois iPhones tiverem lente ultra-angular, dá para filmar até cerca de 190 graus (a largura muda conforme o posicionamento).
 
-O panovi é grátis para começar. Não há assinatura.
+O panovi é grátis para começar.
 
 ## Tabela comparativa
 
@@ -72,11 +82,11 @@ O panovi é grátis para começar. Não há assinatura.
 | Câmera que segue a bola | Sim | Só o que ela acompanha | Depende do produto | Equipamento próprio | Muda de produto para produto. Confira os custos além do aparelho |
 | Câmera 360° | Sim | Sim | Dá, mas os pixels se dividem em todas as direções | Uma câmera 360° | Equipamento próprio |
 | Uma câmera de ação | Sim | Costuma caber, mas os distantes ficam pequenos | Dá, com o detalhe de uma câmera só | Câmera e algo para prender | Equipamento próprio |
-| Dois iPhones (panovi) | Sim | Sim | Sim (4K de cada lado) | Dois iPhones, tripé e suporte | Sem câmera própria e sem assinatura. Grátis para começar |
+| Dois iPhones (panovi) | Sim | Sim | Sim (4K de cada lado) | Dois iPhones, tripé e suporte | Não precisa de câmera própria. Grátis para começar |
 
-## O tripé e onde colocar
+## Onde colocar o tripé, e em que altura?
 
-Se você filma de um lugar fixo, o lugar é o que mais importa, seja qual for a câmera.
+No prolongamento da linha do meio-campo, o mais alto possível. Se você filma de um lugar fixo, o lugar é o que mais importa, seja qual for a câmera.
 
 - No **prolongamento da linha do meio-campo**, as duas traves cabem de forma equilibrada
 - Filmando **do lugar mais alto possível**, os jogadores da frente e do fundo se sobrepõem menos e fica mais fácil acompanhar o jogo todo. Se houver arquibancada ou barranco, use

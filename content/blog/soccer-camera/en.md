@@ -9,7 +9,9 @@ There are five main ways to film a youth soccer match: **one phone, an auto-trac
 
 ![The left and right views from two iPhones on a tripod](/img/hero-join-soccer-poster.jpg "Two iPhones each film one half of the field")
 
-## The short answer: fixed and wide for the whole match, zoom in later for your child
+## What should you use to film a youth soccer match?
+
+If you want to keep the whole field without missing anything, choose something that stays fixed and shoots wide. If you want to see your child up close, choose something you can zoom into afterward.
 
 Two problems come up again and again with match videos.
 
@@ -18,34 +20,42 @@ Two problems come up again and again with match videos.
 
 The surest way to keep the whole match is to fix the camera and get the field in from edge to edge. To see your child up close, you either zoom in while filming, or keep enough detail to zoom in afterward. Below, we compare each option on whether it can do both at once.
 
-## One phone — the easiest, but you choose between the whole field and your child
+## What about filming with one phone?
 
-You can start with just the phone in your pocket, so it's the easiest option.
+You can start with just the phone in your pocket, so it's the easiest option. But you have to choose between getting the whole field in and filming your child up close.
 
 - **Handheld**: you can follow your child or the ball and keep them large. In exchange, you spend the match staring at the screen, with little chance to watch the game with your own eyes
 - **On a tripod, zoomed out**: it's easier to get the whole field in, but one camera covers all of that width, so each player looks small
 
 It suits a first try, or filming just part of a match.
 
-## An auto-tracking camera — it follows the ball, and the camera decides what you see
+## What about an auto-tracking camera?
+
+Its plus is that nobody has to pan the camera. But the camera decides what to show, so whatever is away from the ball can end up out of frame.
 
 This is a camera that changes its direction or framing automatically to follow the ball and the players. Its biggest plus is that nobody has to pan the camera.
 
 The thing to keep in mind is that **the camera decides what to show**. It follows the action around the ball, but your child away from the ball, or the defense, can end up out of frame. You need dedicated equipment, and how the costs work differs from product to product, so check what you'd pay beyond the camera itself before you buy.
 
-## A 360 camera — everything around it, but the pixels are spread in every direction
+## What about a 360 camera?
+
+It films everything around it, but the pixels are spread in every direction, so distant players look small.
 
 This camera films everything around it at once — front, back and above. Its plus is that you choose which way to look afterward.
 
 On the other hand, a 360 camera **spreads its pixels across every direction**, so each direction gets less detail and distant players look small. At a soccer match you almost always only want the field — not the stands behind you or the sky.
 
-## One action camera (a wide-angle camera) — wide, but distant kids are small
+## What about one action camera (a wide-angle camera)?
+
+One camera covers a wide area and can be left in place. But distant kids look small.
 
 A small, tough camera that covers a wide area on its own. Mount it on a tripod or a fence and it can film without anyone touching it.
 
 But because one camera covers a wide area, distant kids look small, just like with one phone zoomed out. Wide-angle lenses also tend to bend things near the edges of the frame.
 
-## Two iPhones side by side on a tripod (panovi) — set it and leave it, both goals in, zoom in later
+## What about filming with iPhones on a tripod? (panovi)
+
+Just leave them on a tripod, and they record the whole pitch, goal to goal, in high quality, and you can zoom in on your child later. You use two iPhones (one can be a borrowed iPhone).
 
 panovi is an app that **puts two iPhones side by side on a tripod and turns the left and right views into one panoramic video**.
 
@@ -61,7 +71,7 @@ panovi is an app that **puts two iPhones side by side on a tripod and turns the 
 
 You need two iPhones, one tripod and a mount to hold the two side by side. Borrowing an iPhone from family or a friend is fine. If both iPhones have an ultra wide lens, you can film as wide as about 190 degrees (the width depends on how you set them up).
 
-panovi is free to start. There is no subscription.
+panovi is free to start.
 
 ## Side-by-side comparison
 
@@ -72,11 +82,11 @@ panovi is free to start. There is no subscription.
 | Auto-tracking camera | Yes | Only what it follows | Depends on the product | Dedicated equipment | Differs by product. Check costs beyond the camera itself |
 | 360 camera | Yes | Yes | Yes, but the pixels are spread in every direction | A 360 camera | Dedicated equipment |
 | One action camera | Yes | Usually, but distant players are small | Yes, with one camera's worth of detail | A camera and something to mount it | Dedicated equipment |
-| Two iPhones (panovi) | Yes | Yes | Yes (4K on each side) | Two iPhones, a tripod and a mount | No dedicated camera and no subscription. Free to start |
+| Two iPhones (panovi) | Yes | Yes | Yes (4K on each side) | Two iPhones, a tripod and a mount | No dedicated camera needed. Free to start |
 
-## The tripod and where to set up
+## Where should I put the tripod, and how high?
 
-If you film from a fixed spot, where you set up matters most, whatever you use.
+Put it in line with the halfway line, as high as you can. If you film from a fixed spot, where you set up matters most, whatever you use.
 
 - Set up **in line with the halfway line**, and both goals fit in evenly
 - Film from **as high up as you can**, and players in front and behind overlap less, so the whole play is easier to follow. Use a stand or a bank if there is one

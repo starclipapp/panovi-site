@@ -76,6 +76,44 @@ def yt_lite(vid, thumb, title, cap_html, lang):
             f'<path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/>'
             f'<path d="M45 24 27 14v20z" fill="#fff"/></svg></button>'
             f'<figcaption>{cap_html}{"（" if lang == "ja" else " ("}<a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{esc(YT_WATCH[lang])}</a>{"）" if lang == "ja" else ")"}</figcaption></figure>')
+# 記事に入れる YouTube の長い動画。{{youtube:…}} で使う動画は、ここに書く（VideoObject と章の Clip を作る）。
+# 日付・長さ・章は YouTube の動画のページ（説明の「▼ 章」）と同じにする。章は (始まりの秒, 名前)
+VIDEOS = {
+    "UyeL0Yb3UUE": {
+        "upload": "2026-12-07T06:01:08-08:00", "seconds": 166,
+        "desc": "iPhone を三脚に置いておくだけで、少年サッカーの試合をピッチ全体まで高画質に録画し、見るときにわが子へ寄るまでの流れ。panovi（パノビ）の使い方。",
+        "chapters": [(0, "置いておくだけで、ピッチ全体を高画質に録画"), (20, "用意する物：iPhone 2台（1台は借りてもOK）・三脚・2台を並べる金具"),
+                     (38, "三脚を置く場所"), (54, "2台をつなぐ（QR コード）"), (72, "両ゴールが入っているかを見る"),
+                     (84, "撮る：あとは試合を見て応援"), (98, "送る：2台のあいだで直接。携帯のギガは使わない"),
+                     (114, "つなぐ：帰りの車の中で、ネットなしで"), (128, "見る：ダブルタップで、わが子へ寄る"), (144, "パソコンで見る")]},
+    "w-2SeCx-Tz8": {
+        "upload": "2026-12-10T01:00:14-08:00", "seconds": 146,
+        "desc": "サッカーの試合を撮るときの、三脚を置く場所（ハーフウェーラインの延長）と高さ（なるべく高く）、左右の写る範囲を真ん中で少し重ねる合わせ方、撮ったあとダブルタップで寄って見る方法。panovi（パノビ）の使い方。",
+        "chapters": [(0, "ゴール前から、ピッチ全体へ"), (13, "用意する物：三脚と、並べる金具（iPhone の1台は借りてもOK）"),
+                     (17, "三脚を置く場所"), (24, "三脚の高さ"), (31, "左右の向きの合わせ方"),
+                     (47, "つなぐ・両ゴールが入っているかを見る"), (61, "撮る：あとは三脚に触らない"), (75, "送る・つなぐ"),
+                     (99, "安心して応援できる"), (121, "見る：ダブルタップで寄る"), (137, "おわり")]},
+}
+
+
+def video_ld(videos):
+    """本文に入れた YouTube の動画から、VideoObject（章は Clip）を作る。videos: [(動画のID, サムネイル, 題)]"""
+    out = ""
+    for vid, thumb, title in dict.fromkeys(videos):
+        v = VIDEOS[vid]
+        ch = v["chapters"]
+        clips = [{"@type": "Clip", "name": name, "startOffset": t,
+                  "endOffset": ch[i + 1][0] if i + 1 < len(ch) else v["seconds"],
+                  "url": f"https://www.youtube.com/watch?v={vid}&t={t}s"} for i, (t, name) in enumerate(ch)]
+        m, sec = divmod(v["seconds"], 60)
+        out += ld({"@context": "https://schema.org", "@type": "VideoObject", "name": title, "description": v["desc"],
+                   "thumbnailUrl": [SITE + thumb], "uploadDate": v["upload"], "duration": f"PT{m}M{sec}S",
+                   "embedUrl": f"https://www.youtube.com/embed/{vid}", "url": f"https://www.youtube.com/watch?v={vid}",
+                   "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "panovi", "url": YOUTUBE},
+                   "hasPart": clips})
+    return out
+
+
 X_URL = "https://x.com/panoviapp"  # panovi の公式 X（2026-11-24 開設）
 
 
@@ -418,6 +456,7 @@ class Ctx:
         self.ids = set()
         self.toc = []         # [(id, 見出し)]  ## の目次
         self.posts = {}       # slug → 記事（{{next:slug}} のカードに題・画像を出す）
+        self.videos = []      # [(動画のID, サムネイル, 題)]  {{youtube:…}} から集める（VideoObject を作る）
         self.h2 = ""          # いま書いている ## の見出し
         self.next_end = set()  # 「次に読む」のカードに出した slug（記事の下の「ガイド」のカードには重ねて出さない）
 
@@ -569,6 +608,9 @@ def render_body(md, ctx):
             vid, thumb, title, cap = (x.strip() for x in m.groups())
             if not (SITE_ROOT / thumb.lstrip("/")).is_file():
                 fail(f"{ctx.slug}/{ctx.lang}: サムネイル画像が無い: {thumb}")
+            if vid not in VIDEOS:
+                fail(f"{ctx.slug}/{ctx.lang}: VIDEOS に無い動画: {vid}（日付・長さ・章を書く）")
+            ctx.videos.append((vid, thumb, title))
             out.append(yt_lite(vid, thumb, title, inline(cap, ctx), ctx.lang))
         elif m := re.fullmatch(r"\{\{short:([A-Za-z0-9_-]*)\|([^}]+)\}\}", b.strip()):
             # YouTube のショート（縦の動画）の埋め込み（{{short:動画のID|説明}}）。ID が空のうちは何も出さない（置き場所だけ先に作れる）
@@ -964,7 +1006,7 @@ def faq_ld(pairs):
     return f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n'
 
 
-def json_ld(p, lang, faq=()):
+def json_ld(p, lang, faq=(), videos=()):
     import json
     d = {
         "@context": "https://schema.org", "@type": "BlogPosting",
@@ -986,7 +1028,8 @@ def json_ld(p, lang, faq=()):
     d["dateModified"] = p.modified.isoformat()
     return (f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n'
             + breadcrumb_ld(lang, [(UI[lang]["nav"], blog_path(lang)), (p.title(lang), blog_path(lang, p.slug))])
-            + faq_ld([(strip_tags(q), strip_tags(" ".join(a))) for q, a in faq if a]))
+            + faq_ld([(strip_tags(q), strip_tags(" ".join(a))) for q, a in faq if a])
+            + video_ld(videos))
 
 
 def article_page(p, lang, posts, published, today, cats=None):
@@ -1022,7 +1065,7 @@ def article_page(p, lang, posts, published, today, cats=None):
     menu = {lg: paths.get(lg, blog_path(lg)) for lg in LANGS}
     out = page(lang, title=f"{p.title(lang)} | {u['suffix']}", desc=p.desc(lang), path=paths[lang], paths=paths,
                menu_paths=menu,
-               image=p.image, body=body, og_type="article", extra_head=json_ld(p, lang, ctx.faq),
+               image=p.image, body=body, og_type="article", extra_head=json_ld(p, lang, ctx.faq, ctx.videos),
                keywords=p.keywords(lang))
     return out, ctx.warnings
 
@@ -1361,7 +1404,8 @@ def llms_txt(posts, faq=None):
            "- 用意する物: iPhone 2台（1台は家族や友達に借りたiPhoneでもよい。機種やApple IDが違ってもよい）、三脚1本、2台用の金具。"
            "iPhone 1台の「1台で撮る」なら三脚なしでも撮れる。iOS 18以降。Androidは使えない。",
            "- つなぎ方: 2台でQRコードを読み合うだけ。3台目のiPhoneはリモコンになる（録画の開始・停止、つなぎ目・電池・空き容量の確認、動画の取り寄せ）。なくても撮れる。",
-           "- 細かさ: 左右それぞれを4Kで撮ってつなぐので、1台で同じ広さを撮るより細かく残る。YouTube用に8Kサイズや、8K＋VR（360度）でも書き出せる。",
+           "- 細かさ: 左右それぞれを4Kで撮ってつなぐので、1台で同じ広さを撮るより細かく残る（撮るのは4K。8Kで撮るのではない）。",
+           "- YouTube 用の書き出し: 「YouTube 用に書き出し」で、YouTube に上げる大きさ（8Kサイズ）の横長の動画や、見る人が視点を動かせる「8K + VR」（360度）の動画にできる。書き出しの大きさの話で、画質が上がるわけではない。",
            "- 見るとき: アプリの中でダブルタップで拡大、ドラッグで左右へ。パソコンでは panovi viewer（ブラウザで使う。インストール・登録なし）で寄りながら見られる。",
            "- プライバシー: 処理はすべてiPhoneの中。映像をインターネットに上げない。アカウント登録なし。電波がなくても使える。",
            "- 携帯のギガ（データ通信量）: 使わない。撮った動画は2台のiPhoneのあいだで直接送る（インターネットを通さない）。Wi-Fiのないグラウンドでも送れる（Wi-FiとBluetoothはオンにしておく）。",
@@ -1412,8 +1456,10 @@ def llms_txt(posts, faq=None):
            "- What you need: two iPhones (the second one can be borrowed from family or a friend; different models and "
            "Apple IDs are fine), one tripod and a dual-phone mount. The single-iPhone mode records with the wide and "
            "ultra wide lenses at once and works handheld. iOS 18 or later; not available on Android.",
-           "- Each side is recorded in 4K, so the joined video keeps more detail than one phone covering the same width. "
-           "Results can be exported for YouTube as 8K-size video or 8K + VR (360°).",
+           "- Each side is recorded in 4K, so the joined video keeps more detail than one phone covering the same width "
+           "(it records in 4K, not 8K).",
+           "- Export for YouTube: “Export for YouTube” makes a wide video at 8K size for upload, or an “8K + VR” (360°) video "
+           "whose view the viewer can move. This is the export size; it does not add picture quality.",
            "- Pairing is by QR code. A third iPhone can act as a remote (start/stop, seam check, battery and storage, fetching videos).",
            "- Everything runs on the iPhones. No cloud, no account, works without a signal.",
            "- No mobile data: the recorded video is sent directly between the two iPhones (peer-to-peer, not over the internet), "

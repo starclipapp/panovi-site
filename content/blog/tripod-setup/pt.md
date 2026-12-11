@@ -6,7 +6,7 @@ image_alt: Dois iPhones no tripé, em um V aberto, com as lentes bem próximas n
 
 O resultado do panovi depende quase todo de como você posiciona os iPhones antes de gravar. Mas não há muito o que fazer. Neste artigo, mostramos como preparar o tripé e os segredos para a emenda ficar bonita. Se quiser gravar sem tripé, o “[Gravar com um iPhone](post:one-iphone)” permite filmar com um iPhone só, na mão.
 
-## Como montar o tripé
+## O que colocar no tripé?
 
 Use qualquer tripé que você tenha, coloque nele uma [placa dupla (Amazon)](https://www.amazon.co.jp/dp/B0HFZNJWCX?tag=petanote-22) e parafuse dois [suportes MagSafe para tripé (Amazon)](https://link.amazon/B0cYKJkFr). Só isso. Não precisa de ferramentas.
 
@@ -16,7 +16,7 @@ Use qualquer tripé que você tenha, coloque nele uma [placa dupla (Amazon)](htt
 
 Os iPhones se prendem com ímã num clique, então colocar e tirar na hora leva um segundo. Se for usar capinha, escolha uma compatível com MagSafe.
 
-## Segredo 1: deixe as lentes bem próximas, no centro
+## Em que posição colocar os iPhones?
 
 Coloque os dois iPhones **com as lentes bem próximas, no centro**. Vistos de cima, os dois formam um “V” bem aberto.
 
@@ -24,7 +24,9 @@ Coloque os dois iPhones **com as lentes bem próximas, no centro**. Vistos de ci
 
 Quanto mais longe as lentes estiverem uma da outra, maior a diferença entre o que cada lado vê, e mais fácil a emenda sair desalinhada. Quanto mais próximas, melhor a união.
 
-## Segredo 2: vire um pouco para dentro e crie uma sobreposição
+## Como acertar o que aparece à esquerda e à direita?
+
+Sobreponha um pouco no meio. Vire os dois iPhones um pouco para dentro; o **“Verificar alinhamento”** mostra quanto virar.
 
 As imagens da esquerda e da direita precisam **se sobrepor um pouco nas bordas internas**. O app usa essa parte em comum como referência para alinhar as imagens.
 
@@ -32,11 +34,11 @@ Vire os dois um pouco para dentro, para que a mesma cena apareça nas bordas int
 
 Com os dois na ultra-angular (0,5x), dá para gravar até cerca de 190°. Como posicionar e o que observar estão em “[Cerca de 190° com dois iPhones](post:ultrawide-190)”.
 
-## Segredo 3: antes de gravar, use “Ver 3 segundos de movimento”
+## Dá para conferir se vai unir bem antes de gravar?
 
-Com tudo no lugar, toque em **“Ver 3 segundos de movimento”**. O app une na hora um vídeo de teste de só 3 segundos e mostra o resultado. Assim você confere, antes de gravar, se a emenda está boa e se a imagem não está torta. Essa prévia é grátis e você pode usar quantas vezes quiser.
+Dá. Com tudo no lugar, toque em **“Ver 3 segundos de movimento”**. O app une na hora um vídeo de teste de só 3 segundos e mostra o resultado. Assim você confere, antes de gravar, se a emenda está boa e se a imagem não está torta. Essa prévia é grátis e você pode usar quantas vezes quiser.
 
-## Segredo 4: nada muito perto da câmera na altura da emenda
+## Por que o meio parece desalinhado?
 
 A emenda fica no meio da tela. Se uma pessoa ou um objeto passar bem perto da câmera nesse ponto, a diferença entre o que cada lado vê aumenta, e a emenda tende a parecer desalinhada.
 
@@ -45,7 +47,9 @@ A emenda fica no meio da tela. Se uma pessoa ou um objeto passar bem perto da c�
 
 Só isso já deixa a emenda muito menos visível.
 
-## Se algo não der certo
+## E se não unir direito?
+
+Muitas vezes dá para corrigir na tela de união, sem gravar de novo.
 
 - **O tripé se mexeu no meio da gravação**: dá para dividir a gravação no momento em que ele se mexeu e unir de novo
 - **Aparece uma faixa de brilho em áreas lisas, como o céu**: na tela de união, mude a opção “Ajuste de cor na emenda” e veja como fica

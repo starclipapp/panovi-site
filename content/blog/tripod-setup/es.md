@@ -6,7 +6,7 @@ image_alt: Dos iPhone en un trípode, en forma de V, con las cámaras juntas cer
 
 El resultado de panovi depende casi por completo de cómo colocas los iPhone antes de grabar. Pero no hay mucho que hacer. En este artículo te mostramos cómo preparar el trípode y algunos trucos para que la unión se vea limpia. Si quieres grabar sin trípode, “[Grabar con un iPhone](post:one-iphone)” te deja grabar con un solo iPhone en la mano.
 
-## Cómo armar el trípode
+## ¿Qué le pongo al trípode?
 
 Toma cualquier trípode que tengas, ponle una [placa doble (Amazon)](https://www.amazon.co.jp/dp/B0HFZNJWCX?tag=petanote-22) y atorníllale dos [soportes MagSafe para trípode (Amazon)](https://link.amazon/B0cYKJkFr). Eso es todo. No necesitas herramientas.
 
@@ -16,7 +16,7 @@ Toma cualquier trípode que tengas, ponle una [placa doble (Amazon)](https://www
 
 Los iPhone se pegan con imán, así que ponerlos y quitarlos en el lugar toma un segundo. Si los usas con funda, elige una compatible con MagSafe.
 
-## Truco 1: junta las cámaras cerca del centro
+## ¿Cómo coloco los dos iPhone?
 
 Pon los dos iPhone **con las cámaras juntas cerca del centro**. Vistos desde arriba, forman una V abierta.
 
@@ -24,7 +24,9 @@ Pon los dos iPhone **con las cámaras juntas cerca del centro**. Vistos desde ar
 
 Cuanto más separadas están las cámaras, más diferente se ve la escena desde cada lado, y más fácil es que la unión se desfase. Cuanto más juntas, más limpia queda.
 
-## Truco 2: gíralos un poco hacia adentro para que se superpongan
+## ¿Cómo hago coincidir lo que se ve a la izquierda y a la derecha?
+
+Superponlo un poco en el centro. Gira los dos iPhone un poco hacia adentro; **“Verificar alineación”** te dice cuánto girarlos.
 
 Las imágenes de la izquierda y de la derecha **tienen que superponerse un poco en sus bordes interiores**. La app usa esa zona en común para alinearlas.
 
@@ -32,11 +34,11 @@ Gira los dos iPhone un poco hacia adentro, para que el mismo paisaje aparezca en
 
 Con los dos en ultra gran angular (0,5x), puedes grabar hasta cerca de 190°. Cómo colocarlos y qué cuidar está en “[Cerca de 190° con dos iPhone](post:ultrawide-190)”.
 
-## Truco 3: antes de grabar, “Ver 3 segundos de movimiento”
+## ¿Puedo revisar antes de grabar si se unirá bien?
 
-Cuando estén colocados, toca **“Ver 3 segundos de movimiento”**. La app une al momento un video de prueba de solo 3 segundos y te lo muestra, así que antes de grabar puedes revisar que la unión se vea limpia y que la imagen no esté inclinada. Esta prueba es gratis y puedes usarla las veces que quieras.
+Sí. Cuando estén colocados, toca **“Ver 3 segundos de movimiento”**. La app une al momento un video de prueba de solo 3 segundos y te lo muestra, así que antes de grabar puedes revisar que la unión se vea limpia y que la imagen no esté inclinada. Esta prueba es gratis y puedes usarla las veces que quieras.
 
-## Truco 4: no dejes nada demasiado cerca de la zona de unión
+## ¿Por qué el centro se ve desfasado?
 
 La unión queda en el centro de la imagen. Si ahí pasan personas u objetos muy cerca de la cámara, la escena se ve muy diferente desde cada lado y es más fácil que se note el desfase.
 
@@ -45,7 +47,9 @@ La unión queda en el centro de la imagen. Si ahí pasan personas u objetos muy 
 
 Solo con eso, la unión se nota mucho menos.
 
-## Si algo no salió bien
+## ¿Y si no se unió bien?
+
+Muchas veces puedes arreglarlo desde la pantalla de unión, sin volver a grabar.
 
 - **El trípode se movió a mitad de la grabación**: puedes dividir la unión en ese punto y volver a unir
 - **Se ve una franja de brillo en zonas lisas, como el cielo**: en la pantalla de unión, prueba otra opción de “Ajuste de color en la unión”

@@ -9,7 +9,9 @@ Para grabar un partido de fútbol infantil hay cinco opciones principales: **un 
 
 ![Las imágenes izquierda y derecha de dos iPhone en un trípode](/img/hero-join-soccer-poster.jpg "Cada iPhone graba una mitad de la cancha")
 
-## En resumen: para el partido completo, fijo y abierto; para tu hijo, acercarte después
+## ¿Con qué grabar un partido de fútbol infantil?
+
+Si quieres guardar toda la cancha sin perderte nada, elige algo que se quede fijo y grabe bien abierto. Si quieres ver a tu hijo de cerca, elige algo en lo que puedas acercarte después.
 
 En los videos de partidos hay dos problemas que se repiten.
 
@@ -18,34 +20,42 @@ En los videos de partidos hay dos problemas que se repiten.
 
 La forma más segura de guardar el partido completo es dejar la cámara fija y que entre la cancha de punta a punta. Para ver a tu hijo de cerca, o te acercas al grabar, o guardas suficiente detalle para acercarte después. A continuación comparamos cada opción según si puede lograr las dos cosas a la vez.
 
-## Un celular — lo más fácil, pero eliges entre la cancha completa y tu hijo
+## ¿Y grabar con un celular?
 
-Puedes empezar solo con el celular que ya tienes, así que es la opción más fácil.
+Puedes empezar solo con el celular que ya tienes, así que es la opción más fácil. Pero tienes que elegir entre que entre toda la cancha o que tu hijo salga grande.
 
 - **En la mano**: puedes seguir a tu hijo o al balón y que salgan grandes. A cambio, te pasas el partido mirando la pantalla y casi no lo ves con tus propios ojos
 - **En un trípode, abierto**: es más fácil que entre toda la cancha, pero un solo celular cubre todo ese ancho, así que cada jugador sale pequeño
 
 Sirve para una primera prueba o para grabar solo una parte del partido.
 
-## Una cámara que sigue el balón — acompaña la jugada, y la cámara decide qué se ve
+## ¿Y una cámara que sigue el balón?
+
+Su ventaja es que nadie tiene que mover la cámara. Pero la cámara decide qué mostrar, así que lo que pasa lejos del balón puede quedar fuera de la imagen.
 
 Es una cámara que cambia de dirección o de encuadre sola para seguir el balón y a los jugadores. Su mayor ventaja es que nadie tiene que mover la cámara.
 
 Lo que hay que tener en cuenta es que **la cámara decide qué mostrar**. Sigue lo que pasa cerca del balón, pero tu hijo lejos del balón, o la defensa, pueden quedar fuera de la imagen. Necesitas un equipo propio, y la forma de cobro cambia según el producto, así que antes de comprar revisa qué pagarías además del aparato.
 
-## Una cámara 360° — todo alrededor, pero los píxeles se reparten en todas las direcciones
+## ¿Y una cámara 360°?
+
+Graba todo a su alrededor, pero los píxeles se reparten en todas las direcciones, así que los jugadores lejanos salen pequeños.
 
 Esta cámara graba todo a su alrededor a la vez: adelante, atrás y arriba. Su ventaja es que eliges hacia dónde mirar después.
 
 En cambio, la cámara 360° **reparte sus píxeles en todas las direcciones**, así que cada dirección tiene menos detalle y los jugadores lejanos salen pequeños. En un partido de fútbol casi siempre solo quieres la cancha, no la tribuna detrás de ti ni el cielo.
 
-## Una cámara de acción (cámara gran angular) — muy abierta, pero los niños lejanos salen pequeños
+## ¿Y una cámara de acción (cámara gran angular)?
+
+Una sola cámara abarca un área amplia y puede quedarse fija. Pero los niños lejanos salen pequeños.
 
 Una cámara pequeña y resistente que abarca un área amplia ella sola. Sujeta a un trípode o a una reja, graba sin que nadie la toque.
 
 Pero, como una sola cámara cubre un área amplia, los niños lejanos salen pequeños, igual que con un celular abierto en el trípode. Los lentes gran angular también suelen curvar lo que está cerca de los bordes de la imagen.
 
-## Dos iPhone uno al lado del otro en un trípode (panovi) — fijo, con las dos porterías y acercándote después
+## ¿Y grabar con iPhone en un trípode? (panovi)
+
+Solo los dejas en el trípode y graban toda la cancha, de portería a portería, en alta calidad; después puedes acercarte a tu hijo. Se usan dos iPhone (uno puede ser un iPhone prestado).
 
 panovi es una app que **coloca dos iPhone uno al lado del otro en un trípode y convierte las imágenes izquierda y derecha en un solo video panorámico**.
 
@@ -61,7 +71,7 @@ panovi es una app que **coloca dos iPhone uno al lado del otro en un trípode y 
 
 Necesitas dos iPhone, un trípode y un soporte para ponerlos uno al lado del otro. Puedes usar un iPhone prestado de tu familia o de un amigo. Si los dos iPhone tienen lente ultra gran angular, puedes grabar hasta unos 190 grados (el ancho cambia según cómo los coloques).
 
-panovi es gratis para empezar. No hay suscripción.
+panovi es gratis para empezar.
 
 ## Tabla comparativa
 
@@ -72,11 +82,11 @@ panovi es gratis para empezar. No hay suscripción.
 | Cámara que sigue el balón | Sí | Solo lo que sigue | Depende del producto | Equipo propio | Cambia según el producto. Revisa los costos además del aparato |
 | Cámara 360° | Sí | Sí | Sí, pero los píxeles se reparten en todas las direcciones | Una cámara 360° | Equipo propio |
 | Una cámara de acción | Sí | Suelen entrar, pero los lejanos salen pequeños | Sí, con el detalle de una sola cámara | Cámara y algo para sujetarla | Equipo propio |
-| Dos iPhone (panovi) | Sí | Sí | Sí (4K de cada lado) | Dos iPhone, trípode y soporte | Sin cámara propia y sin suscripción. Gratis para empezar |
+| Dos iPhone (panovi) | Sí | Sí | Sí (4K de cada lado) | Dos iPhone, trípode y soporte | No necesitas una cámara propia. Gratis para empezar |
 
-## El trípode y dónde colocarlo
+## ¿Dónde pongo el trípode y a qué altura?
 
-Si grabas desde un lugar fijo, el lugar es lo más importante, uses lo que uses.
+En la prolongación de la línea de medio campo, lo más alto posible. Si grabas desde un lugar fijo, el lugar es lo más importante, uses lo que uses.
 
 - En la **prolongación de la línea de medio campo**, las dos porterías entran de forma equilibrada
 - Grabando **desde lo más alto posible**, los jugadores de adelante y de atrás se tapan menos y se sigue mejor todo el juego. Si hay tribuna o un talud, úsalos

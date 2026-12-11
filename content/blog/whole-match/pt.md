@@ -22,7 +22,9 @@ Este guia mostra como filmar um jogo do começo ao fim com o tripé parado. Vale
 
 Em dúvida sobre o que usar? Veja “[Qual câmera usar para filmar jogo de futebol infantil? Comparação](post:soccer-camera)”.
 
-## Onde colocar: no prolongamento da linha do meio-campo, o mais alto possível
+## Onde colocar o tripé, e em que altura?
+
+No prolongamento da linha do meio-campo, o mais alto possível. Assim as duas traves aparecem de forma equilibrada, e os jogadores da frente e do fundo se sobrepõem menos.
 
 - Monte o tripé **no prolongamento da linha do meio-campo** para pegar as duas traves de forma equilibrada
 - Filmar **do lugar mais alto possível** diminui a sobreposição entre os jogadores da frente e os do fundo, e fica mais fácil acompanhar o jogo todo. Se houver arquibancada ou um barranco, aproveite
@@ -32,9 +34,11 @@ Depois de posicionar, use **“Verificar alinhamento”** para ver a sobreposiç
 
 {{next:tripod-setup}}
 
-## Um terceiro iPhone como controle remoto na sua mão
+## Dá para parar a gravação durante o jogo sem chegar perto do tripé?
 
-Se você tiver um terceiro iPhone, ele vira um controle remoto na sua mão. Basta ler o código QR do primeiro iPhone e escolher **“Usar como controle”**. Também dá para incluir depois, em **“Adicionar controle”**.
+Dá. Com um terceiro iPhone como controle remoto na sua mão, você inicia e para a gravação do banco ou da arquibancada. Dá para filmar sem o controle também.
+
+Para usar como controle, basta ler o código QR do primeiro iPhone e escolher **“Usar como controle”**. Também dá para incluir depois, em **“Adicionar controle”**.
 
 Pelo controle, sem tocar nas câmeras, você pode:
 
@@ -43,23 +47,27 @@ Pelo controle, sem tocar nas câmeras, você pode:
 - Ver a bateria e o espaço livre de cada câmera
 - Trazer os vídeos gravados para ele
 
-Como não precisa chegar perto do tripé, dá para dividir a gravação no intervalo direto do banco ou da arquibancada. Dá para filmar sem o controle também.
+Como não precisa chegar perto do tripé, dá para dividir a gravação no intervalo direto do banco ou da arquibancada.
 
-## Bateria e espaço livre: na véspera do jogo
+## A bateria e o espaço livre aguentam até o fim do jogo?
 
-Não há limite de duração. O que decide se a gravação vai até o fim é a bateria e o espaço livre.
+Não há limite de duração; o que decide se a gravação vai até o fim é a bateria e o espaço livre. Apague a tela durante a gravação, ligue uma bateria externa e confira o espaço livre na véspera, e você fica tranquilo.
 
 - Durante a gravação, use a **economia de energia** para apagar a tela e a bateria render mais. O indicador de gravação e o tempo decorrido continuam grandes na tela
 - Em jogos longos, é bom deixar uma bateria externa ligada em cada iPhone
 - Cada lado grava em 4K, então até um jogo só ocupa bastante espaço. Na véspera, confira o espaço livre em **“Vídeos neste iPhone”** e apague os vídeos de que não precisa. Se faltar espaço, o app mostra quanto é preciso, mais ou menos
 
-## Una o primeiro e o segundo tempo de uma vez
+## Dá para unir o primeiro e o segundo tempo de uma vez?
 
-Quando você para a gravação, cada par de vídeos aparece na biblioteca. Com **“Unir e salvar todos”**, o app une em sequência quantos houver, como o primeiro e o segundo tempo. A união leva um tempo, então faça isso no carro ou no trem de volta. Ao chegar em casa, já dá para assistir na tela grande.
+Dá. Toque em **“Unir e salvar todos”** e o app une em sequência os pares gravados, como o primeiro e o segundo tempo.
+
+Quando você para a gravação, cada par de vídeos aparece na biblioteca. Quantos houver, basta um botão. A união leva um tempo, então faça isso no carro ou no trem de volta. Ao chegar em casa, já dá para assistir na tela grande.
 
 {{appstore:mid}}
 
-## Depois de filmar
+## Como assistir ao jogo e compartilhar com o time?
+
+No app, toque duas vezes para dar zoom onde quiser olhar. Para assistir com o time, publique no YouTube como não listado, e só quem tiver o link consegue assistir.
 
 - **Dê zoom no app**: toque duas vezes para dar zoom e arraste para os lados. Tudo o que acontece longe da bola também fica guardado na imagem
 - **Compartilhe com o time**: em “Exportar para uso no YouTube”, exporte em tamanho 8K para os detalhes continuarem nítidos até em uma tela grande. Se publicar como não listado, só quem tiver o link consegue assistir
@@ -73,9 +81,9 @@ Quando você para a gravação, cada par de vídeos aparece na biblioteca. Com *
 
 Dá. Coloque dois iPhones lado a lado em um tripé e você grava do pontapé inicial ao apito final em um só vídeo, com as duas traves na imagem. Ninguém precisa mover a câmera, então quem está gravando também pode assistir ao jogo e torcer.
 
-### De quantos iPhones eu preciso?
+### Dá para filmar com um iPhone emprestado?
 
-Dois para filmar. Um terceiro vira um controle remoto na sua mão: sem tocar nas câmeras, você inicia e para a gravação ou confere a bateria. Dá para filmar sem o controle também.
+Dá. Dos dois iPhones usados para filmar, um pode ser emprestado de alguém da família ou de um amigo. Um terceiro vira um controle remoto na sua mão: sem tocar nas câmeras, você inicia e para a gravação ou confere a bateria. Dá para filmar sem o controle também.
 
 ### Filmar um jogo inteiro custa alguma coisa?
 
