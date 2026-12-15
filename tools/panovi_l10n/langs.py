@@ -100,6 +100,8 @@ def others(kind, cur, sep=" · "):
 # トップ・ブログ（生成器）・viewer・使い方の全ページで同じ形。pt・es は build.py が en の形をこれで置きかえる
 BLOG_PATH = {"ja": "/blog/", "en": "/en/blog/", "pt-BR": "/pt/blog/", "es": "/es/blog/"}
 FAQ_PATH = {"ja": "/faq/", "en": "/en/faq/", "pt-BR": "/pt/faq/", "es": "/es/faq/"}
+SEARCH_PATH = {"ja": "/search/", "en": "/en/search/", "pt-BR": "/pt/search/", "es": "/es/search/"}
+SEARCH_WORD = {"ja": "サイト内を検索", "en": "Search", "pt-BR": "Buscar", "es": "Buscar"}  # メニューと、上の帯の虫めがねの名前
 MENU_WORDS = {  # メニュー, panovi について, 使い方, 料金, ガイド, FAQ
     "ja": ("メニュー", "panovi について", "使い方", "料金", "ガイド", "FAQ"),
     "en": ("Menu", "About panovi", "How it works", "Pricing", "Guides", "FAQ"),
@@ -155,7 +157,8 @@ def site_menu(cur, hrefs, here=""):
     w = MENU_WORDS[cur]
     home = PAGES["main"][cur]
     items = [(home, w[1]), (home + "#how", w[2]), (home + "#price", w[3]),
-             (BLOG_PATH[cur], w[4]), (FAQ_PATH[cur], w[5]), (PAGES["viewer"][cur], "panovi viewer")]
+             (BLOG_PATH[cur], w[4]), (FAQ_PATH[cur], w[5]), (SEARCH_PATH[cur], SEARCH_WORD[cur]),
+             (PAGES["viewer"][cur], "panovi viewer")]
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == here else ""}>{t}</a>' for h, t in items)
     langs = "".join(f'<a href="{hrefs[c]}" lang="{c}" hreflang="{c}"{" aria-current=\"page\"" if c == cur else ""}>{name}</a>'
                     for c, name, _ in LANGS)

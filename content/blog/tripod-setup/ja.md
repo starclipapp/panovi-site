@@ -17,7 +17,7 @@ panovi（パノビ）の仕上がりは、撮る前の置き方でほぼ決ま�
 
 ## 三脚には、何をつければいい？
 
-お手持ちの三脚1本に、[2台用のブラケットプレート（Amazon）](https://www.amazon.co.jp/dp/B0HFZNJWCX?tag=petanote-22)を1枚のせ、[MagSafe対応の三脚マウント（Amazon）](https://link.amazon/B0cYKJkFr)を2個ねじ止めするだけです。工具はいりません。
+お手持ちの三脚1本に、[2台用のブラケットプレート（Amazon）](https://www.amazon.co.jp/dp/B0HFZNJWCX?tag=petanote-22)を1枚のせ、[MagSafe対応の三脚マウント（Amazon）](https://link.amazon/B0cYKJkFr)を2個ねじ止めするだけです。工具はいりません。組む順番は「[iPhone を三脚につける金具の作り方](post:tripod-mount)」にまとめました。
 
 ![プレートにマウントを2個ねじ止め](/img/tripod_parts.jpg "1. プレートにマウントを2個ねじ止めする")
 

@@ -22,9 +22,9 @@ In ultra-wide footage, even a slight tilt makes the horizon stand out. Once the 
 
 The seam sits in the middle of the frame. Pick a spot where **things right next to the camera, like an observation deck railing, a handrail or tree branches, don't end up in the middle**, and the stitch comes out clean. See "[How to place them for a clean stitch](post:tripod-setup)" for details.
 
-## 4. No signal? No problem
+## 4. No internet connection needed
 
-panovi doesn't use the cloud. Pairing the two iPhones and stitching both happen entirely on the iPhones. **Even on mountaintops or by the sea with no signal, you can shoot and stitch right there.** No account sign-up or login needed.
+panovi doesn't use the cloud. Pairing the two iPhones and stitching both happen entirely on the iPhones. **You don’t need to connect to the internet, so you can shoot and stitch right there.** No account sign-up or login needed.
 
 ## 5. Plan for battery and free space
 

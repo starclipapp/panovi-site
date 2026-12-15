@@ -118,6 +118,14 @@ def main():
                 # 元のページの「./js/app.js」などの相対の道が、確認ページの場所でも元のフォルダを指すように
                 base = "/" + f.rsplit("/", 1)[0] + "/" if "/" in f else "/"
                 html = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + f'<base href="{base}">', html, count=1)
+                # その枝で変えたスタイルシート（viewer/styles.css など）は、ページの中に入れる（main の古い版を読まないように）
+                def inline_css(m, base=base):
+                    h = m.group(1)
+                    rel = (h if h.startswith("/") else base + h.removeprefix("./")).lstrip("/").split("?")[0]
+                    if rel not in changed or not (wt / rel).is_file():
+                        return m.group(0)
+                    return "<style>" + (wt / rel).read_text(encoding="utf-8").replace("</style", "<\\/style") + "</style>"
+                html = re.sub(r'<link rel="stylesheet" href="((?:\./)?[^":]+\.css)(?:\?[^"]*)?">', inline_css, html)
                 html, sk = prepare(html, wt, new_assets, branch)
                 skipped |= sk
                 m = re.search(r'<html[^>]*\blang="([a-z]{2})', html)
@@ -203,6 +211,15 @@ def prepare(html, wt, new_assets, branch):
         return "<script>" + f.read_text(encoding="utf-8").replace("</script", "<\\/script") + "</script>"
 
     html = re.sub(r'<script[^>]*\ssrc="(/[^"?]+\.js)(?:\?[^"]*)?"[^>]*></script>', inline_js, html)
+
+    # サイト内検索のページ：検索のもと（/search/index.json など）は確認ページからは読めないので、設定（PANOVI_SEARCH）の中に入れる
+    def inline_index(m):
+        f = wt / m.group(1).lstrip("/")
+        if not f.is_file():
+            return m.group(0)
+        return '"data": ' + f.read_text(encoding="utf-8").replace("</", "<\\/")
+
+    html = re.sub(r'"index": "(/(?:[a-z]{2}/)?search/index\.json)"', inline_index, html)
     html = re.sub(r'((?:src|poster|href|content)=")(/[^"]+)(")', inline, html)
     return html, skipped
 

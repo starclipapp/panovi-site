@@ -24,6 +24,7 @@
 import argparse
 import datetime as dt
 import html
+import json
 import re
 import shutil
 import sys
@@ -468,9 +469,11 @@ class Ctx:
         self.videos = []      # [(動画のID, サムネイル, 題)]  {{youtube:…}} から集める（VideoObject を作る）
         self.h2 = ""          # いま書いている ## の見出し
         self.next_end = set()  # 「次に読む」のカードに出した slug（記事の下の「ガイド」のカードには重ねて出さない）
+        self.today = None     # 作る日（{{pricetable:…}} の「古い値段です」に使う）
 
 
 def strip_tags(h):
+    h = re.sub(r"</li>\s*(?=<li[ >])", "</li> ", h)  # 箇条書きの項目どうしがくっつかないように
     return html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
 
 
@@ -566,6 +569,50 @@ def faq_more_line(lang):
     return f'<p class="faq-more"><a href="{faq_path(lang)}">{esc(FAQ_MORE[lang])}</a></p>'
 
 
+PRICE_DIR = SITE_ROOT / "content/data"
+
+
+def price_table(name, ctx):
+    """content/data/<name>.json から、値段の表を作る。
+    JSON: {"checked": "YYYY-MM-DD" か null, "source_note": "出どころの説明（記録用。ページにはお店の名前を出す）", "stale_days": 45,
+           "ultrawide": {機種: true/false}, "rows": [{"model", "price", "source", "url"}]}
+    表の上に調べた日と出どころ、値段の横にお店（リンク）と日付、表のすぐ下に「値段・在庫は毎日変わります」。
+    price が null の行は「調べ中」。checked が null なら「いま調べています」。
+    checked から stale_days 日より古いと、表の上に「古い値段です」（毎朝の build で出る）。数字は作らない"""
+    f = PRICE_DIR / f"{name}.json"
+    if not f.is_file():
+        fail(f"{ctx.slug}/{ctx.lang}: 値段の表のデータが無い: content/data/{name}.json")
+    d = json.loads(f.read_text(encoding="utf-8"))
+    today = ctx.today or dt.date.today()
+    uw = d.get("ultrawide", {})
+    shops = "・".join(dict.fromkeys(r["source"] for r in d["rows"] if r.get("source")))
+    src_note = f"出どころ：{esc(shops)}の中古の販売ページ。" if shops else ""
+    if d.get("checked"):
+        c = dt.date.fromisoformat(d["checked"])
+        day, short = f"{c.year}年{c.month}月{c.day}日", f"{c.month}/{c.day}"
+        note = f"{day}の調べ。{src_note}"
+        if (today - c).days > int(d.get("stale_days", 45)):
+            note = f"<b>古い値段です</b>（{day}の調べ）。いまの値段は、お店のページで確かめてください。{src_note}"
+            ctx.warnings.append(f"{ctx.slug}/{ctx.lang}: 値段の表 {name} が古い（{d['checked']}）")
+    else:
+        short, note = "", "中古の値段は、いま調べています。わかりしだい、この表に入れます。"
+    rows = ""
+    for r in d["rows"]:
+        if r["model"] not in uw:
+            fail(f"content/data/{name}.json: ultrawide に無い機種: {r['model']}")
+        if r.get("price") and not (r.get("source") and r.get("url")):
+            fail(f"content/data/{name}.json: 値段にはお店の名前と URL を付ける: {r['model']}")
+        price = esc(r["price"]) if r.get("price") else "調べ中"
+        shop = (f'<a href="{esc(r["url"])}" rel="nofollow noopener" target="_blank">{esc(r["source"])}</a>'
+                f'{f"（{short}）" if short else ""}' if r.get("url") else "—")
+        rows += (f'<tr><td>{esc(r["model"])}</td><td>{"あり" if uw[r["model"]] else "なし（広く撮れない）"}</td>'
+                 f'<td>{price}</td><td>{shop}</td></tr>')
+    head = "".join(f"<th>{h}</th>" for h in ("機種", "超広角レンズ", "中古の目安（SIMフリー）", "お店（調べた日）"))
+    return (f'<p class="price-note" style="font-size:13px">{note}</p>'
+            f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="price-note" style="font-size:13px">値段・在庫は毎日変わります。買う前に、お店のページで確かめてください。</p>')
+
+
 def render_body(md, ctx):
     joiner = "" if ctx.lang == "ja" else " "
     out = []
@@ -628,6 +675,9 @@ def render_body(md, ctx):
                 out.append(f'<figure class="short" style="margin:1.4em auto 0;max-width:340px"><iframe style="display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:12px;background:#000" src="https://www.youtube-nocookie.com/embed/{esc(vid)}" title="{esc(cap)}" '
                            f'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
                            f'allowfullscreen></iframe><figcaption>{inline(cap, ctx)}</figcaption></figure>')
+        elif m := re.fullmatch(r"\{\{pricetable:([a-z0-9-]+)\}\}", b.strip()):
+            # 値段の表（{{pricetable:名前}}）。中身は content/data/<名前>.json の1つだけ。値段の入れかえはその JSON を直すだけ
+            out.append(price_table(m.group(1), ctx))
         elif m := re.fullmatch(r"\{\{box:([^}]+)\}\}", first.strip()):
             # 小さな箱（{{box:見出し}} のあとに箇条書き）
             if not all(ln.startswith("- ") for ln in lines[1:]) or len(lines) < 2:
@@ -862,6 +912,71 @@ a.chip:hover{background:rgba(0,249,148,.12)}
 .co th{width:34%;color:var(--dim);font-weight:500;padding-right:16px}
 """
 
+SEARCH_CSS = """
+.nav-search{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:999px;
+  border:1px solid var(--rule);color:var(--paper)}
+.nav-search:hover{border-color:rgba(244,243,238,.34);background:rgba(244,243,238,.08)}
+@media(max-width:900px){.nav-search{display:none}}
+.sbox{display:flex;gap:8px;margin:18px 0 6px;max-width:560px}
+.sbox input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border-radius:999px;border:1px solid var(--rule);
+  background:rgba(244,243,238,.05);color:var(--paper)}
+.sbox input:focus{outline:none;border-color:var(--green)}
+.sbox button{font:inherit;font-size:15px;padding:0 20px;border-radius:999px;border:0;background:var(--green);color:var(--ink);cursor:pointer}
+.s-status{color:var(--dim);margin:14px 0 4px}
+.s-results{list-style:none;padding:0;margin:0}
+.s-results li{border-top:1px solid var(--rule);padding:16px 0}
+.s-results li:last-child{border-bottom:1px solid var(--rule)}
+.s-results a{color:var(--paper);text-decoration:none;font-size:17px;font-weight:600}
+.s-results a:hover{color:var(--green)}
+.s-results .k{display:inline-block;font-size:12px;color:var(--green);letter-spacing:.04em;margin-bottom:4px}
+.s-results p{margin:6px 0 0;color:var(--dim);font-size:14.5px;line-height:1.7}
+.s-results mark{background:none;color:var(--green);font-weight:600}
+"""
+SEARCH_ICON = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+               'stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>')
+SEARCH_JS = '<script src="/search.js?v=20261215" defer></script>'
+# サイト内検索の言葉（検索のページ・ブログの一覧・FAQ の箱）
+SEARCH_UI = {
+    "ja": {"title": "サイト内検索", "desc": "panovi のサイトの中（ガイド・よくある質問）を検索します。", "ph": "例：三脚 置く場所",
+           "btn": "検索", "label": "サイト内を検索", "count": "「{q}」に合うページ：{n}件",
+           "none": "「{q}」に合うページは見つかりませんでした。ほかの言葉で探すか、ガイドかよくある質問を見てください。",
+           "empty": "調べたい言葉を入れてください。", "loading": "読み込み中…",
+           "error": "検索の準備ができませんでした。ページを読み込み直してください。",
+           "nojs": "検索を使うには、JavaScript を有効にしてください。", "kinds": {"guide": "ガイド", "faq": "よくある質問", "page": "ページ"}},
+    "en": {"title": "Search", "desc": "Search the panovi site (guides and FAQ).", "ph": "e.g. tripod placement",
+           "btn": "Search", "label": "Search this site", "count": "{n} results for “{q}”",
+           "none": "No pages matched “{q}”. Try other words, or browse the guides and the FAQ.",
+           "empty": "Type what you want to find.", "loading": "Loading…",
+           "error": "Search couldn’t load. Please reload the page.",
+           "nojs": "Please turn on JavaScript to use search.", "kinds": {"guide": "Guide", "faq": "FAQ", "page": "Page"}},
+    "pt": {"title": "Buscar", "desc": "Busque no site do panovi (guias e perguntas frequentes).", "ph": "ex.: posição do tripé",
+           "btn": "Buscar", "label": "Buscar no site", "count": "{n} resultados para “{q}”",
+           "none": "Nenhuma página encontrada para “{q}”. Tente outras palavras ou veja os guias e as perguntas frequentes.",
+           "empty": "Digite o que você quer encontrar.", "loading": "Carregando…",
+           "error": "Não foi possível carregar a busca. Recarregue a página.",
+           "nojs": "Ative o JavaScript para usar a busca.", "kinds": {"guide": "Guia", "faq": "FAQ", "page": "Página"}},
+    "es": {"title": "Buscar", "desc": "Busca en el sitio de panovi (guías y preguntas frecuentes).", "ph": "ej.: dónde poner el trípode",
+           "btn": "Buscar", "label": "Buscar en el sitio", "count": "{n} resultados para “{q}”",
+           "none": "No encontramos páginas para “{q}”. Prueba con otras palabras o mira las guías y las preguntas frecuentes.",
+           "empty": "Escribe lo que quieres encontrar.", "loading": "Cargando…",
+           "error": "No se pudo cargar la búsqueda. Vuelve a cargar la página.",
+           "nojs": "Activa JavaScript para usar la búsqueda.", "kinds": {"guide": "Guía", "faq": "FAQ", "page": "Página"}},
+}
+
+
+def search_path(lang):
+    return LANGS[lang][1] + "search/"
+
+
+def search_box(lang):
+    """検索の箱。送ると /search/#q=… へ（search.js）。言葉は URL の ? に入れない（GA のページの URL に残さないため）。
+    input に name が無いので、JavaScript が切れていても言葉は送られない"""
+    s = SEARCH_UI[lang]
+    return (f'<form class="sbox" role="search" action="{search_path(lang)}" data-search>'
+            f'<input type="search" aria-label="{esc(s["label"])}" placeholder="{esc(s["ph"])}" autocomplete="off" enterkeyhint="search">'
+            f'<button type="submit">{esc(s["btn"])}</button></form>')
+
+
 GTAG = '<script src="/consent.js?v=20261202"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
 
 FILTER_JS = """<script>
@@ -925,7 +1040,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
-{extra_head}<style>{CSS}</style>
+{extra_head}<style>{CSS}{SEARCH_CSS}</style>
 {GTAG}
 </head>
 <body>
@@ -937,6 +1052,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
       <a class="wide" href="{home}#price">{esc(u['price'])}</a>
       <div class="nav-read"><a href="{blog_path(lang)}"{' aria-current="page"' if path == blog_path(lang) else ''}>{esc(u['nav'])}</a><a href="{faq_path(lang)}"{' aria-current="page"' if path == faq_path(lang) else ''}>{esc(u['faq'])}</a>{L.viewer_link(LANGS[lang][0])}</div>
       {L.lang_menu(LANGS[lang][0], {LANGS[lg][0]: pp for lg, pp in (menu_paths or paths).items()})}
+      <a class="nav-search" href="{search_path(lang)}" aria-label="{esc(SEARCH_UI[lang]['label'])}" title="{esc(SEARCH_UI[lang]['label'])}">{SEARCH_ICON}</a>
       <a class="btn btn-fill btn-sm" href="{appstore(lang)}" data-appstore="nav">App Store</a>
       {L.site_menu(LANGS[lang][0], {LANGS[lg][0]: pp for lg, pp in (menu_paths or paths).items()}, path)}
     </nav>
@@ -1044,6 +1160,7 @@ def json_ld(p, lang, faq=(), videos=()):
 def article_page(p, lang, posts, published, today, cats=None):
     ctx = Ctx(lang, published, p.slug)
     ctx.posts = {q.slug: q for q in posts}
+    ctx.today = today
     body_html = render_body(p.text[lang][1], ctx)
     u = UI[lang]
     # 本文の中に同じ画像があるとき・本文が動画で始まるときは、上に重ねて出さない（顔の写真は一覧と SNS 用）
@@ -1099,6 +1216,7 @@ def index_page(lang, posts, today, catp=None):
     body = f"""<section class="col head">
   <h1>{esc(u['blog_title'])}</h1>
   <p>{esc(u['blog_lead'])}</p>
+  {search_box(lang)}
 </section>
 <div class="col">
   <div class="filters" role="group">{filters}</div>
@@ -1112,7 +1230,7 @@ def index_page(lang, posts, today, catp=None):
                    {"@type": "ListItem", "position": i + 1, "url": SITE + blog_path(lang, p.slug), "name": p.title(lang)}
                    for i, p in enumerate(posts)]}}) + breadcrumb_ld(lang, [(u["nav"], paths[lang])])
     return page(lang, title=f"{u['blog_title']} | {u['suffix']}", desc=u["blog_desc"], path=paths[lang], paths=paths,
-                image=first.image if first else "", body=body, scripts=FILTER_JS, extra_head=head)
+                image=first.image if first else "", body=body, scripts=FILTER_JS + SEARCH_JS, extra_head=head)
 
 
 def category_page(lang, cat, posts, cats, today):
@@ -1233,6 +1351,7 @@ def faq_page(lang, faq, published):
   <p class="crumb"><a href="{LANGS[lang][1]}">← panovi</a></p>
   <h1>{esc(front['title'])}</h1>
   <p class="lead">{esc(front['description'])}</p>
+  {search_box(lang)}
   <nav class="toc" aria-label="{esc(u['toc'])}"><b>{esc(u['toc'])}</b><ol>{toc}</ol></nav>
   <div class="prose">
 {body_html}
@@ -1245,12 +1364,61 @@ def faq_page(lang, faq, published):
             + breadcrumb_ld(lang, [(front["title"], paths[lang])]))
     kw = [k.strip() for k in front.get("keywords", "").split(",") if k.strip()] + KEYWORDS[lang]
     out = page(lang, title=f"{front['title']} | {u['suffix']}", desc=u["faq_desc"], path=paths[lang], paths=paths,
-               image="/img/hero.jpg", body=body, extra_head=head, keywords=list(dict.fromkeys(kw)))
+               image="/img/hero.jpg", body=body, extra_head=head, keywords=list(dict.fromkeys(kw)), scripts=SEARCH_JS)
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", front.get("updated", "")):
         fail(f"content/faq/{lang}.md: updated: 2026-11-13 の形で、最後に直した日を書く（サイトマップの lastmod）")
     if len(ctx.faq) < 5:
         fail(f"content/faq/{lang}.md: 問い（###）が少なすぎる: {len(ctx.faq)}")
     return out, ctx.warnings, len(ctx.faq)
+
+
+def search_page(lang):
+    """サイト内検索のページ（/search/ など）。検索の結果のページなので noindex。サイトマップには入れない"""
+    s = SEARCH_UI[lang]
+    words = {k: s[k] for k in ("count", "none", "empty", "loading", "error", "kinds")}
+    conf = json.dumps({"lang": lang, "index": search_path(lang) + "index.json", "w": words}, ensure_ascii=False)
+    body = f"""<article class="col-n post">
+  <p class="crumb"><a href="{LANGS[lang][1]}">← panovi</a></p>
+  <h1>{esc(s['title'])}</h1>
+  {search_box(lang)}
+  <noscript><p>{esc(s['nojs'])}</p></noscript>
+  <p class="s-status" aria-live="polite"></p>
+  <ol class="s-results" data-place="search"></ol>
+</article>
+<script>window.PANOVI_SEARCH={conf.replace("</", "<\\/")};</script>"""
+    paths = {lg: search_path(lg) for lg in LANGS}
+    out = page(lang, title=f"{s['title']} | {UI[lang]['suffix']}", desc=s["desc"], path=paths[lang], paths=paths,
+               image="", body=body, extra_head='<meta name="robots" content="noindex">\n', scripts=SEARCH_JS)
+    # 検索のページには共有ボタンを出さない
+    return out.replace("\n  " + SHARE_TOP, "", 1).replace('<div class="col share" data-share></div>\n', "", 1)
+
+
+def search_text(h):
+    """ページの HTML から、検索に使う文だけ（script・style・共有ボタンを外し、空白をまとめる）"""
+    h = re.sub(r"<(script|style)\b.*?</\1>", " ", h, flags=re.S)
+    h = re.sub(r"<(?:br|/p|/li|/h[1-6]|/tr|/td|/th|/div)\b[^>]*>", " ", h)
+    return re.sub(r"\s+", " ", strip_tags(h)).strip()
+
+
+def search_index(lang, articles, faq_html, root):
+    """検索のもと（/search/index.json など）。記事は1本1つ、よくある質問は問い1つずつ、トップと viewer も入れる。
+    k: guide / faq / page、t: 題、u: URL、d: 説明（結果に出す文）、b: 本文（さがすだけ。長いものは切る）"""
+    items = []
+    for p, out in articles:
+        m = re.search(r'<div class="prose">(.*?)</article>', out, flags=re.S)
+        items.append({"k": "guide", "t": p.title(lang), "u": blog_path(lang, p.slug), "d": p.desc(lang),
+                      "b": search_text(m.group(1) if m else "")[:5000]})
+    for qid, q, a in re.findall(r'<details class="qa" id="([^"]*)"><summary><h3>(.*?)</h3></summary>\s*<div class="a">(.*?)</div></details>',
+                                faq_html, flags=re.S):
+        a = search_text(a)
+        items.append({"k": "faq", "t": strip_tags(q), "u": f"{faq_path(lang)}#{qid}", "d": a[:200], "b": a})
+    for rel, url in ((HOME_FILE[lang], LANGS[lang][1]), (static_file(VIEWER[lang]), VIEWER[lang])):
+        h = (root / rel).read_text(encoding="utf-8")
+        tt = re.search(r"<title>(.*?)</title>", h, flags=re.S)
+        dd = re.search(r'<meta name="description" content="([^"]*)"', h)
+        items.append({"k": "page", "t": html.unescape(tt.group(1)).strip() if tt else url, "u": url,
+                      "d": html.unescape(dd.group(1)) if dd else "", "b": ""})
+    return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
 
 
 def feed(lang, posts):
@@ -1431,14 +1599,14 @@ def llms_txt(posts, faq=None):
            "- いちばんの点: 三脚に置いておくだけで、コート・ピッチ・舞台の全体を、端から端まで最後まで高画質に録画できる。"
            "撮る人はカメラを振らなくてよく、試合や発表を自分の目で見られる。見るときに、見たいところへ寄る。",
            "- 向いている場面: 運動会・発表会・おゆうぎ会、旅行の景色（山・海・街）、少年サッカーなどの試合を三脚に置いたまま両ゴールまで丸ごと撮る。",
-           "- 用意する物: iPhone 2台（1台は家族や友達に借りたiPhoneでもよい。機種やApple IDが違ってもよい）、三脚1本、2台用の金具。"
+           "- 用意する物: iPhone 2台（1台は家族や友達に借りたiPhoneでもよい。2台ともSIMや電話の契約はいらない。前のiPhoneや中古でもよい。機種やApple IDが違ってもよい）、三脚1本、2台用の金具。"
            "iPhone 1台の「1台で撮る」なら三脚なしでも撮れる。iOS 18以降。Androidは使えない。",
            "- つなぎ方: 2台でQRコードを読み合うだけ。3台目のiPhoneはリモコンになる（録画の開始・停止、つなぎ目・電池・空き容量の確認、動画の取り寄せ）。なくても撮れる。",
            "- 細かさ: 左右それぞれを4Kで撮ってつなぐので、1台で同じ広さを撮るより細かく残る（撮るのは4K。8Kで撮るのではない）。",
            "- YouTube 用の書き出し: 「YouTube 用に書き出し」で、YouTube に上げる大きさ（8Kサイズ）の横長の動画や、見る人が視点を動かせる「8K + VR」（360度）の動画にできる。書き出しの大きさの話で、画質が上がるわけではない。",
            "- 見るとき: アプリの中でダブルタップで拡大、ドラッグで左右へ。パソコンでは panovi viewer（ブラウザで使う。インストール・登録なし）で寄りながら見られる。",
-           "- プライバシー: 処理はすべてiPhoneの中。映像をインターネットに上げない。アカウント登録なし。電波がなくても使える。",
-           "- 携帯のギガ（データ通信量）: 使わない。撮った動画は2台のiPhoneのあいだで直接送る（インターネットを通さない）。Wi-Fiのないグラウンドでも送れる（Wi-FiとBluetoothはオンにしておく）。",
+           "- プライバシー: 処理はすべてiPhoneの中。映像をインターネットに上げない。アカウント登録なし。2台のiPhoneどうしが直接つながるので、会場のWi-Fiにつなぐ必要はない。",
+           "- 携帯のギガ（データ通信量）: 使わない。撮った動画は2台のiPhoneのあいだで直接送る（インターネットを通さない）。会場のWi-Fiにつなぐ必要はない（Wi-FiとBluetoothはオンにしておく）。",
            f"- 料金: 基本無料。くわしくは「よくある質問」の料金の節（{SITE}/faq/）。",
            "- しないこと: ボールや選手を追いかけない（置いたまま全体を撮る）。自動のハイライト作り、ライブ配信はしない。",
            "- 写る広さ: 2台とも超広角のiPhoneなら、180度より広い約190度を1本に録画できる（右の真横から左の真横の少し後ろまで）。"
@@ -1484,17 +1652,17 @@ def llms_txt(posts, faq=None):
     out += ["## Key facts (English)", "",
            "- Use cases: school sports days and recitals, travel scenery (mountains, coasts, cityscapes), "
            "and filming a whole soccer or rugby match from a fixed tripod without panning.",
-           "- What you need: two iPhones (the second one can be borrowed from family or a friend; different models and "
-           "Apple IDs are fine), one tripod and a dual-phone mount. The single-iPhone mode records with the wide and "
+           "- What you need: two iPhones (the second one can be borrowed from family or a friend; neither needs a SIM or a phone plan, "
+           "so an old or used iPhone works too; different models and Apple IDs are fine), one tripod and a dual-phone mount. The single-iPhone mode records with the wide and "
            "ultra wide lenses at once and works handheld. iOS 18 or later; not available on Android.",
            "- Each side is recorded in 4K, so the joined video keeps more detail than one phone covering the same width "
            "(it records in 4K, not 8K).",
            "- Export for YouTube: “Export for YouTube” makes a wide video at 8K size for upload, or an “8K + VR” (360°) video "
            "whose view the viewer can move. This is the export size; it does not add picture quality.",
            "- Pairing is by QR code. A third iPhone can act as a remote (start/stop, seam check, battery and storage, fetching videos).",
-           "- Everything runs on the iPhones. No cloud, no account, works without a signal.",
+           "- Everything runs on the iPhones. No cloud, no account. The two iPhones connect directly, so there is no venue Wi-Fi to join.",
            "- No mobile data: the recorded video is sent directly between the two iPhones (peer-to-peer, not over the internet), "
-           "so it does not use your cellular data. It works on a field with no Wi-Fi network (keep Wi-Fi and Bluetooth turned on).",
+           "so it does not use your cellular data. There is no venue Wi-Fi to join (keep Wi-Fi and Bluetooth turned on).",
            f"- Pricing: free to start. Details: {SITE}/en/faq/",
            "- Unlike a 360° camera, panovi spends its pixels only in the direction you film, so distant subjects stay larger.",
            "- Alternatives: for parents looking for an alternative to XbotGo, panovi films the whole pitch with two iPhones "
@@ -1740,6 +1908,7 @@ def main():
         if p.slug in CATEGORIES:
             fail(f"{p.slug}: 分類のページと同じ名前の slug は使えない")
     written, warnings = set(), []
+    articles, faq_out = {lg: [] for lg in LANGS}, {lg: "" for lg in LANGS}
     for lg in LANGS:
         posts_lg = by_lang[lg]
         for c, ps in cats[lg].items():
@@ -1748,6 +1917,7 @@ def main():
             out, w = article_page(p, lg, posts_lg, pub_lang[lg], today, cats)
             warnings += w
             write(root, f"{blog_path(lg, p.slug).lstrip('/')}index.html", out, written)
+            articles[lg].append((p, out))
         write(root, f"{blog_path(lg).lstrip('/')}index.html", index_page(lg, posts_lg, today, cats), written)
         write(root, f"{blog_path(lg).lstrip('/')}feed.xml", feed(lg, posts_lg), written)
         home = (root / HOME_FILE[lg]).read_text(encoding="utf-8")
@@ -1761,10 +1931,14 @@ def main():
             out, w, n = faq_page(lg, faq, pub_lang[lg])
             warnings += w
             write(root, f"{faq_path(lg).lstrip('/')}index.html", out, written)
+            faq_out[lg] = out
     for lg in LANGS:
         write(root, f"{company_path(lg).lstrip('/')}index.html", company_page(lg), written)
     write(root, "llms.txt", llms_txt(posts, faq), written)
     seo_pass(root, written)
+    for lg in LANGS:  # トップ・viewer の題と説明も入れるので、seo_pass のあと
+        write(root, f"{search_path(lg).lstrip('/')}index.html", search_page(lg), written)
+        write(root, f"{search_path(lg).lstrip('/')}index.json", search_index(lg, articles[lg], faq_out[lg], root), written)
     sm = root / "sitemap.xml"
     write(root, "sitemap.xml", static_lastmod(root, splice(sm.read_text(encoding="utf-8"), "<!-- blog:start -->", "<!-- blog:end -->",
                                       sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats), "sitemap.xml"), today.isoformat()), written)

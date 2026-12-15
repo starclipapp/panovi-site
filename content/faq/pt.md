@@ -1,7 +1,7 @@
 ---
 title: Perguntas frequentes
 description: As perguntas mais comuns sobre o panovi: o que você precisa, como gravar, preços e o que fazer quando algo não dá certo.
-updated: 2026-12-11
+updated: 2026-12-14
 keywords: app de vídeo panorâmico, vídeo panorâmico iPhone, como gravar vídeo panorâmico no iPhone, filmar jogo de futebol inteiro, câmera fixa futebol, filmar apresentação da escola, alternativa câmera 360
 ---
 
@@ -41,6 +41,19 @@ Não. Modelos diferentes funcionam. O app escolhe automaticamente uma lente que 
 
 Não. Quaisquer dois iPhones se conectam lendo um código QR. Pode ser o iPhone de alguém da família ou de um amigo. Gravar e transferir é grátis, então a pessoa só precisa instalar o app gratuito.
 
+### Os iPhones precisam de chip (SIM) ou plano de celular?
+
+Não, nenhum dos dois precisa. O panovi não usa a rede do celular para gravar, para conectar os dois iPhones, para enviar os vídeos nem para uni-los em um só. Os dois iPhones se conectam diretamente.
+
+Então, além de um iPhone emprestado por alguém da família ou um amigo, serve também um iPhone antigo que ficou em casa ou um iPhone usado sem chip. Você não paga nada pelo segundo iPhone.
+
+O que preparar:
+
+1. iPhones com iOS 18 ou mais recente (para a imagem mais ampla, os dois devem ser iPhone 11 ou mais recente)
+2. Instale o panovi (precisa entrar com a Conta Apple e estar conectado à internet; o Wi-Fi de casa serve). Deixe os dois na mesma versão
+3. No dia, deixe o Wi-Fi e o Bluetooth ligados nos dois. Na primeira vez, conecte os dois uma vez lendo o código QR
+4. Carregue a bateria. Conte com cerca de 210 MB de espaço livre por minuto em 4K
+
 ### Ao emprestar meu iPhone, dá para proteger minhas fotos e notificações?
 
 Dá. Com o Acesso Guiado, que já vem em todo iPhone, o iPhone emprestado fica preso ao panovi: sem tela de Início, sem Fotos ou Mensagens e sem notificações. Ative em Ajustes > Acessibilidade > Acesso Guiado, abra o panovi, clique três vezes no botão lateral e toque em Iniciar. Para terminar, clique três vezes de novo e digite o código. O próprio panovi só pede acesso a Fotos para “apenas adicionar”, para salvar os vídeos. Passo a passo: “[Como emprestar o iPhone com segurança?](post:borrow-iphone)”.
@@ -51,7 +64,7 @@ Sim, para gravar com dois iPhones. Recomendamos usar o tripé que você já tem 
 
 ### O panovi precisa de internet?
 
-Não. Gravar, conectar os dois iPhones e unir os vídeos funciona sem internet. Dá para usar do mesmo jeito no campo ou no alto da montanha, sem sinal.
+Não. Gravar, conectar os dois iPhones e unir os vídeos não precisa de conexão com a internet. Os dois iPhones se conectam diretamente, então não é preciso entrar no Wi-Fi do local (deixe o Wi-Fi e o Bluetooth ligados nos dois).
 
 ## Gravar
 

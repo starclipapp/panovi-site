@@ -22,9 +22,9 @@ En un video ultrapanorámico, hasta una inclinación pequeña hace que se note e
 
 La unión queda en el centro de la imagen. Elige tu lugar para que **lo que esté muy cerca de la cámara no quede en el centro**, como la baranda de un mirador, un pasamanos o una rama. Así la unión queda limpia. Te lo explicamos en detalle en “[Cómo colocarlos para una unión limpia](post:tripod-setup)”.
 
-## 4. Funciona sin señal
+## 4. No necesitas internet
 
-panovi no usa la nube. La conexión entre los dos iPhone y la unión pasan por completo dentro de los iPhone. **Puedes grabar y unir ahí mismo, incluso en una montaña o en la playa, donde no hay señal.** No necesitas crear una cuenta ni iniciar sesión.
+panovi no usa la nube. La conexión entre los dos iPhone y la unión pasan por completo dentro de los iPhone. **No tienes que conectarte a internet, así que puedes grabar y unir ahí mismo.** No necesitas crear una cuenta ni iniciar sesión.
 
 ## 5. Prepara la batería y el espacio libre
 

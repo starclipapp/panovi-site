@@ -22,7 +22,7 @@ panovi is an app that turns the left and right footage from two iPhones, set sid
 2. Open panovi on the second iPhone and use **"Scan QR code"** to scan the first iPhone's QR code
 3. On the second iPhone, choose **"Use as camera"**
 
-Now the two are paired. No internet is used, so they pair just the same on a field or a mountaintop with no signal.
+Now the two are paired. No internet is used, so you don’t need to join the venue’s Wi-Fi.
 
 ## 2. Set them side by side on the tripod
 

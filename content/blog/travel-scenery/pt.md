@@ -22,9 +22,9 @@ Em uma imagem ultra-ampla, até uma leve inclinação deixa o horizonte torto de
 
 A emenda fica no meio da tela. Escolha um lugar em que **nada muito perto da câmera fique no centro**, como a grade do mirante, um corrimão ou galhos de árvore. Assim a emenda fica bonita. Explicamos melhor em “[Como posicionar para uma emenda perfeita](post:tripod-setup)”.
 
-## 4. Sem sinal, sem problema
+## 4. Não precisa de internet
 
-O panovi não usa a nuvem. A conexão entre os dois iPhones e a união acontecem dentro dos próprios iPhones. **No alto da montanha ou na praia, mesmo sem sinal, você grava e une ali mesmo.** Não precisa criar conta nem fazer login.
+O panovi não usa a nuvem. A conexão entre os dois iPhones e a união acontecem dentro dos próprios iPhones. **Não é preciso se conectar à internet, então você grava e une ali mesmo.** Não precisa criar conta nem fazer login.
 
 ## 5. Prepare a bateria e o espaço livre
 

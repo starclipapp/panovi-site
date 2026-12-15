@@ -22,7 +22,7 @@ O panovi é um app que transforma as imagens da esquerda e da direita em um só 
 2. No segundo iPhone, abra o panovi e toque em **“Ler código QR”** para ler o código do primeiro
 3. No segundo iPhone, escolha **“Usar como câmera”**
 
-Pronto, os dois estão conectados. Como não usa internet, a conexão funciona mesmo no campo ou no alto da montanha, sem sinal.
+Pronto, os dois estão conectados. Como não usa internet, não é preciso entrar no Wi-Fi do local.
 
 ## 2. Coloque os dois lado a lado no tripé
 

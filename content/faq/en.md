@@ -1,7 +1,7 @@
 ---
 title: Frequently asked questions
 description: Common questions about panovi, the panoramic video app for iPhone — what you need, how to shoot, pricing, and what to do when something doesn't work.
-updated: 2026-12-11
+updated: 2026-12-14
 keywords: panoramic video app, panorama video iPhone, panoramic video with two iPhones, film whole soccer match fixed camera, record school sports day, record whole school play, ultra wide video iPhone, 360 camera alternative
 ---
 
@@ -41,6 +41,19 @@ No. Different models work together. The app automatically picks a lens both can 
 
 No. Any two iPhones pair just by scanning a QR code. An iPhone borrowed from family or a friend is fine. Recording and transfer are free, so the person you borrow from only needs to install the free app.
 
+### Do the iPhones need a SIM card or a phone plan?
+
+No, neither iPhone does. panovi doesn’t use the cellular network to record, to pair the two iPhones, to send videos or to stitch them into one. The two iPhones connect directly to each other.
+
+So besides an iPhone borrowed from family or a friend, an old iPhone left at home or a used iPhone without a SIM works too. You never pay anything for the second iPhone.
+
+What to prepare:
+
+1. iPhones with iOS 18 or later (for the widest view, both should be iPhone 11 or later)
+2. Install panovi (this needs an Apple ID sign-in and an internet connection; your home Wi-Fi is fine). Keep both on the same version
+3. On the day, turn on Wi-Fi and Bluetooth on both. The first time, pair them once by scanning a QR code
+4. Charge them. Plan on about 210 MB of free space per minute of 4K
+
 ### When I lend my iPhone, can I keep my photos and notifications private?
 
 Yes. With Guided Access, built into every iPhone, the lent iPhone stays locked to panovi: no Home Screen, no Photos or Messages, and no notifications. Turn it on in Settings > Accessibility > Guided Access, open panovi, triple-click the side button and tap Start. To finish, triple-click again and enter the passcode. panovi itself only asks for “add only” access to Photos, to save videos. Step by step: “[How to lend your iPhone safely](post:borrow-iphone)”.
@@ -51,7 +64,7 @@ Yes, when you shoot with two iPhones. We recommend your existing tripod plus a b
 
 ### Do I need an internet connection?
 
-No. Recording, pairing the two iPhones and stitching all work without the internet. It works just the same on a field or a mountaintop with no signal.
+No. Recording, pairing the two iPhones and stitching don’t need an internet connection. The two iPhones connect directly, so you don’t need to join the venue’s Wi-Fi (keep Wi-Fi and Bluetooth turned on on both).
 
 ## Shooting
 
