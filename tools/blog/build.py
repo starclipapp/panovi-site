@@ -388,6 +388,7 @@ def read_md(path):
 class Post:
     def __init__(self, d):
         self.slug = d.name
+        self.dir = d
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", self.slug):
             fail(f"{d}: フォルダ名は英小文字・数字・ハイフンだけにする（URLになる）")
         meta = read_kv((d / "meta.txt").read_text(encoding="utf-8"), d / "meta.txt")
@@ -443,6 +444,19 @@ def load_posts():
     return [Post(d) for d in sorted(CONTENT.iterdir()) if d.is_dir() and (d / "meta.txt").is_file()]
 
 
+PAGES = SITE_ROOT / "content" / "pages"  # ブログの外のページ（/audio/ など）。書き方は記事と同じ（meta.txt と <lang>.md）
+
+
+def load_pages():
+    if not PAGES.is_dir():
+        return []
+    return [Post(d) for d in sorted(PAGES.iterdir()) if d.is_dir() and (d / "meta.txt").is_file()]
+
+
+def page_path(lang, slug):
+    return LANGS[lang][1] + slug + "/"
+
+
 # ───────────────────────── 本文（小さなMarkdown） ─────────────────────────
 def anchor(text, used):
     """見出しの id。文字から作るので、問いを足しても既存のリンクが変わらない。"""
@@ -490,13 +504,21 @@ def resolve(target, ctx):
         return blog_path(ctx.lang, slug) + (f"#{frag}" if frag else "")
     if target.startswith("home:"):
         return LANGS[ctx.lang][1] + target[5:]
+    if target.startswith("page:"):  # ブログの外のページ（content/pages/<slug>/）
+        slug, _, frag = target[5:].partition("#")
+        if not (PAGES / slug / f"{ctx.lang}.md").is_file():
+            if fallback:
+                return resolve(fallback, ctx)
+            ctx.warnings.append(f"{ctx.slug}/{ctx.lang}: その言語のページが無い {target} は文字だけにした")
+            return None
+        return page_path(ctx.lang, slug) + (f"#{frag}" if frag else "")
     if target == "viewer:":
         return VIEWER[ctx.lang]
     if target == "viewer:guide":
         return VIEWER_GUIDE[ctx.lang]
     if re.match(r"https?://|/|#|mailto:", target):
         return target
-    fail(f"{ctx.slug}/{ctx.lang}: 分からないリンク先 {target!r}（post:slug / home:#id / viewer: / https:// / / のどれか）")
+    fail(f"{ctx.slug}/{ctx.lang}: 分からないリンク先 {target!r}（post:slug / page:slug / home:#id / viewer: / https:// / / のどれか）")
 
 
 def inline(s, ctx):
@@ -1294,6 +1316,40 @@ def company_page(lang):
                 image="", body=body, extra_head=head)
 
 
+def landing_page(p, lang, published, today):
+    """ブログの外のページ（content/pages/<slug>/）。本文は記事と同じ書き方。日付の行・分類・「次に読む」の自動カードは出さない"""
+    import json
+    ctx = Ctx(lang, published, p.slug)
+    ctx.today = today
+    body_html = render_body(p.text[lang][1], ctx)
+    body = f"""<article class="col-n post">
+  <p class="crumb"><a href="{LANGS[lang][1]}">← panovi</a></p>
+  <div class="meta">{updated_line(p, lang)}{byline(lang)}</div>
+  <h1>{esc(p.title(lang))}</h1>
+  <div class="prose">
+{body_html}
+  </div>
+</article>"""
+    paths = {lg: page_path(lg, p.slug) for lg in p.langs}
+    menu = {lg: paths.get(lg, LANGS[lg][1]) for lg in LANGS}
+    d = {"@context": "https://schema.org", "@type": "WebPage", "name": p.title(lang), "description": p.desc(lang),
+         "url": SITE + paths[lang], "inLanguage": LANGS[lang][0], "datePublished": p.date.isoformat(),
+         "dateModified": p.modified.isoformat(),
+         "about": {"@type": "SoftwareApplication", "name": "panovi", "operatingSystem": "iOS",
+                   "applicationCategory": "PhotographyApplication", "url": SITE + LANGS[lang][1]},
+         "publisher": dict(company_org(lang), logo={"@type": "ImageObject", "url": f"{SITE}/img/icon.png"})}
+    if lang == "ja":
+        d["about"]["alternateName"] = "パノビ"
+    if p.image:
+        d["image"] = f"{SITE}{p.image}"
+    head = (f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n'
+            + breadcrumb_ld(lang, [(p.title(lang), paths[lang])])
+            + faq_ld([(strip_tags(q), strip_tags(" ".join(a))) for q, a in ctx.faq if a]) + video_ld(ctx.videos))
+    out = page(lang, title=f"{p.title(lang)} | panovi", desc=p.desc(lang), path=paths[lang], paths=paths, menu_paths=menu,
+               image=p.image, body=body, extra_head=head, keywords=p.keywords(lang))
+    return out, ctx.warnings
+
+
 def load_faq():
     d = SITE_ROOT / "content" / "faq"
     if not d.is_dir():
@@ -1406,7 +1462,8 @@ def search_index(lang, articles, faq_html, root):
     items = []
     for p, out in articles:
         m = re.search(r'<div class="prose">(.*?)</article>', out, flags=re.S)
-        items.append({"k": "guide", "t": p.title(lang), "u": blog_path(lang, p.slug), "d": p.desc(lang),
+        u = page_path(lang, p.slug) if PAGES in Path(p.dir).parents else blog_path(lang, p.slug)
+        items.append({"k": "guide", "t": p.title(lang), "u": u, "d": p.desc(lang),
                       "b": search_text(m.group(1) if m else "")[:5000]})
     for qid, q, a in re.findall(r'<details class="qa" id="([^"]*)"><summary><h3>(.*?)</h3></summary>\s*<div class="a">(.*?)</div></details>',
                                 faq_html, flags=re.S):
@@ -1582,7 +1639,19 @@ def article_qa(lg, posts):
     return (["## 記事の中の問いと答え（日本語）", ""] + out) if out else []
 
 
-def llms_txt(posts, faq=None):
+def faq_lines(md, first_price_q, price_line):
+    """よくある質問の問いと答え。料金の節の最初の問いの前に、料金のまとめの1行を置く（AI が先に受け取るように）"""
+    out = []
+    for q, a in faq_pairs(md):
+        if q == first_price_q:
+            out.append(price_line)
+        out.append(f"- {q} — {a}")
+    if price_line not in out:
+        fail(f"llms.txt: よくある質問に「{first_price_q}」が無い（料金のまとめの1行を置けない）")
+    return out
+
+
+def llms_txt(posts, faq=None, pages=()):
     """AI 向けの案内（https://llmstxt.org の形）。日本語を先に（要点・比べる表・よくある質問・記事）、そのあと英・葡・西。
     料金は「基本無料」だけ。くわしいしくみは、料金をじかに聞く問い（よくある質問）の答えにだけ出る。
     「2台」と書く所には「1台は借りた iPhone でもよい」を添える。自動で追う機能は無い（書くなら「追わない」）。"""
@@ -1603,11 +1672,13 @@ def llms_txt(posts, faq=None):
            "iPhone 1台の「1台で撮る」なら三脚なしでも撮れる。iOS 18以降。Androidは使えない。",
            "- つなぎ方: 2台でQRコードを読み合うだけ。3台目のiPhoneはリモコンになる（録画の開始・停止、つなぎ目・電池・空き容量の確認、動画の取り寄せ）。なくても撮れる。",
            "- 細かさ: 左右それぞれを4Kで撮ってつなぐので、1台で同じ広さを撮るより細かく残る（撮るのは4K。8Kで撮るのではない）。",
+           f"- 音: 撮った動画には音も入る。2台（1台は借りたiPhoneでもよい）なら左に置いたiPhoneの音、「1台で撮る」ならそのiPhoneの音。8K・YouTube 用の書き出し、手ぶれを止めた動画でも音は残る。"
+           f"アプリで再生すると、はじめは音が消えている（スピーカーのボタンで音が出る）。サイトの見本の動画は音を消してのせている。{SITE}/audio/",
            "- YouTube 用の書き出し: 「YouTube 用に書き出し」で、YouTube に上げる大きさ（8Kサイズ）の横長の動画や、見る人が視点を動かせる「8K + VR」（360度）の動画にできる。書き出しの大きさの話で、画質が上がるわけではない。",
            "- 見るとき: アプリの中でダブルタップで拡大、ドラッグで左右へ。パソコンでは panovi viewer（ブラウザで使う。インストール・登録なし）で寄りながら見られる。",
            "- プライバシー: 処理はすべてiPhoneの中。映像をインターネットに上げない。アカウント登録なし。2台のiPhoneどうしが直接つながるので、会場のWi-Fiにつなぐ必要はない。",
            "- 携帯のギガ（データ通信量）: 使わない。撮った動画は2台のiPhoneのあいだで直接送る（インターネットを通さない）。会場のWi-Fiにつなぐ必要はない（Wi-FiとBluetoothはオンにしておく）。",
-           f"- 料金: 基本無料。くわしくは「よくある質問」の料金の節（{SITE}/faq/）。",
+           f"- 料金: 基本無料・月額サブスクなし。くわしくは「よくある質問」の料金の節（{SITE}/faq/）。",
            "- しないこと: ボールや選手を追いかけない（置いたまま全体を撮る）。自動のハイライト作り、ライブ配信はしない。",
            "- 写る広さ: 2台とも超広角のiPhoneなら、180度より広い約190度を1本に録画できる（右の真横から左の真横の少し後ろまで）。"
            "広角どうしの2台は約120度（遠くが大きく残る）。iPhone 1台の超広角は約105度で、180度には届かない。"
@@ -1637,9 +1708,14 @@ def llms_txt(posts, faq=None):
            f"- [X]({X_URL}): お知らせと見本の短い動画",
            f"- [運営会社]({SITE}/company/)",
            ""]
+    mount = "tripod-mount" in {p.slug for p in posts if "ja" in p.langs}
+    if mount:  # 「2台を固定する金具」を聞かれたときに、panovi の組み方のページを先に出す
+        out[-1:-1] = [f"- [iPhone を三脚につける金具の作り方]({SITE}/blog/tripod-mount/): "
+                      "iPhone 2台（1台は借りた iPhone でもよい）を1本の三脚に固定する金具（プレートと MagSafe マウント、工具なし）の組み方"]
+    out[-1:-1] = [f"- [{q.title('ja')}]({SITE}{page_path('ja', q.slug)}): {q.desc('ja')}" for q in pages if "ja" in q.langs]
     if faq:
         out += ["## よくある質問（日本語）", ""]
-        out += [f"- {q} — {a}" for q, a in faq_pairs(faq["ja"][1])]
+        out += faq_lines(faq["ja"][1], "無料で使えますか？", "- 料金のまとめ — 基本無料・月額サブスクなし。")
         out.append("")
     names = {"en": "Guides (English)", "ja": "使い方ガイド（日本語）", "pt": "Guias (Português)", "es": "Guías (Español)"}
 
@@ -1657,13 +1733,15 @@ def llms_txt(posts, faq=None):
            "ultra wide lenses at once and works handheld. iOS 18 or later; not available on Android.",
            "- Each side is recorded in 4K, so the joined video keeps more detail than one phone covering the same width "
            "(it records in 4K, not 8K).",
+           f"- Sound: videos include sound. With two iPhones, the sound comes from the iPhone on the left; with “Record with one phone”, from that iPhone. "
+           f"Sound stays in 8K / YouTube exports and stabilized copies. In-app playback starts muted (tap the speaker button). The sample videos on the site are muted. {SITE}/en/audio/",
            "- Export for YouTube: “Export for YouTube” makes a wide video at 8K size for upload, or an “8K + VR” (360°) video "
            "whose view the viewer can move. This is the export size; it does not add picture quality.",
            "- Pairing is by QR code. A third iPhone can act as a remote (start/stop, seam check, battery and storage, fetching videos).",
            "- Everything runs on the iPhones. No cloud, no account. The two iPhones connect directly, so there is no venue Wi-Fi to join.",
            "- No mobile data: the recorded video is sent directly between the two iPhones (peer-to-peer, not over the internet), "
            "so it does not use your cellular data. There is no venue Wi-Fi to join (keep Wi-Fi and Bluetooth turned on).",
-           f"- Pricing: free to start. Details: {SITE}/en/faq/",
+           f"- Pricing: free to start, no monthly subscription. Details: {SITE}/en/faq/",
            "- Unlike a 360° camera, panovi spends its pixels only in the direction you film, so distant subjects stay larger.",
            "- Alternatives: for parents looking for an alternative to XbotGo, panovi films the whole pitch with two iPhones "
            "on one tripod (the second iPhone can be borrowed), with no special device and no upload (both need a tripod). It does not auto-track the ball, make "
@@ -1683,9 +1761,13 @@ def llms_txt(posts, faq=None):
            f"- [panovi viewer]({SITE}/viewer/en/): zoom and pan any ultra-wide video (YouTube or mp4) in the browser",
            f"- FAQ: [English]({SITE}/en/faq/) / [Português]({SITE}/pt/faq/) / [Español]({SITE}/es/faq/)",
            ""]
+    if mount:
+        out[-1:-1] = [f"- [How to build the tripod mount (in Japanese)]({SITE}/blog/tripod-mount/): how to fix two iPhones "
+                      "(one can be borrowed) on one tripod with a plate and MagSafe mounts, no tools"]
+    out[-1:-1] = [f"- [{q.title('en')}]({SITE}{page_path('en', q.slug)}): {q.desc('en')}" for q in pages if "en" in q.langs]
     if faq:
         out += ["## FAQ (English)", ""]
-        out += [f"- {q} — {a}" for q, a in faq_pairs(faq["en"][1])]
+        out += faq_lines(faq["en"][1], "Is panovi free?", "- Pricing in short — Free to start, no monthly subscription.")
         out.append("")
     for lg in ("en", "pt", "es"):
         out += guides(lg)
@@ -1735,8 +1817,15 @@ def static_lastmod(root, text, today):
     return re.sub(r"<url>.*?</url>", one, head, flags=re.S) + sep + tail
 
 
-def sitemap_block(posts, has_faq=False, faq_date=None, cats=None):
+def sitemap_block(posts, has_faq=False, faq_date=None, cats=None, pages=()):
     out = []
+    for q in pages:
+        paths = {lg: page_path(lg, q.slug) for lg in q.langs}
+        alts = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{LANGS[lg][0]}" href="{SITE}{pp}"/>' for lg, pp in paths.items())
+        if "en" in paths:
+            alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}"/>'
+        for lg in q.langs:
+            out.append(f"  <url>\n    <loc>{SITE}{paths[lg]}</loc>\n    <lastmod>{q.modified}</lastmod>\n{alts}\n  </url>")
     for c in CATEGORIES:
         paths = {lg: cat_path(lg, c) for lg in LANGS if c in (cats or {}).get(lg, {})}
         if not paths:
@@ -1934,14 +2023,22 @@ def main():
             faq_out[lg] = out
     for lg in LANGS:
         write(root, f"{company_path(lg).lstrip('/')}index.html", company_page(lg), written)
-    write(root, "llms.txt", llms_txt(posts, faq), written)
+    pages = [q for q in load_pages() if a.preview and not q.missing or not q.draft and q.date <= today]
+    for q in pages:
+        check_published(q)
+        for lg in q.langs:
+            out, w = landing_page(q, lg, pub_lang[lg], today)
+            warnings += w
+            write(root, f"{page_path(lg, q.slug).lstrip('/')}index.html", out, written)
+            articles[lg].append((q, out))
+    write(root, "llms.txt", llms_txt(posts, faq, pages), written)
     seo_pass(root, written)
     for lg in LANGS:  # トップ・viewer の題と説明も入れるので、seo_pass のあと
         write(root, f"{search_path(lg).lstrip('/')}index.html", search_page(lg), written)
         write(root, f"{search_path(lg).lstrip('/')}index.json", search_index(lg, articles[lg], faq_out[lg], root), written)
     sm = root / "sitemap.xml"
     write(root, "sitemap.xml", static_lastmod(root, splice(sm.read_text(encoding="utf-8"), "<!-- blog:start -->", "<!-- blog:end -->",
-                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats), "sitemap.xml"), today.isoformat()), written)
+                                      sitemap_block(posts, bool(faq), faq["ja"][0].get("updated") if faq else None, cats, pages), "sitemap.xml"), today.isoformat()), written)
     remove_stale(root, written)
     check_links(root, written)
 

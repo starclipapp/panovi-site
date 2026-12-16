@@ -1,7 +1,7 @@
 ---
 title: Perguntas frequentes
 description: As perguntas mais comuns sobre o panovi: o que você precisa, como gravar, preços e o que fazer quando algo não dá certo.
-updated: 2026-12-14
+updated: 2026-12-16
 keywords: app de vídeo panorâmico, vídeo panorâmico iPhone, como gravar vídeo panorâmico no iPhone, filmar jogo de futebol inteiro, câmera fixa futebol, filmar apresentação da escola, alternativa câmera 360
 ---
 
@@ -22,6 +22,16 @@ Uma câmera 360° espalha os pixels em todas as direções, então cada direçã
 ### Qual a diferença para uma câmera que segue a bola automaticamente?
 
 O panovi não segue a bola nem os jogadores. Os dois iPhones ficam lado a lado no tripé e gravam o campo de ponta a ponta em um só vídeo. Como a câmera não muda de direção, o que acontece longe da bola também fica na imagem. Para ver seu filho de perto, toque duas vezes no vídeo unido para dar zoom e arraste para os lados.
+
+### O panovi tem rastreamento automático?
+
+Hoje, não: o panovi não segue a bola nem os jogadores automaticamente. Em vez disso, dois iPhones lado a lado no tripé (um pode ser emprestado) gravam o campo de ponta a ponta, do começo ao fim. Ninguém precisa acompanhar o lance, e o jogo inteiro fica em um só vídeo.
+
+Uma câmera que segue a bola não mostra o que está fora da direção dela. Como o panovi guarda o campo inteiro, depois você pode dar zoom em qualquer criança ou em qualquer parte do campo, quantas vezes quiser, inclusive no que acontece longe da bola.
+
+Dar zoom é fácil. No app, toque duas vezes no vídeo unido para aproximar e arraste com o dedo para se mover. No computador ou no tablet, cole um link do YouTube ou de um mp4 no [panovi viewer](viewer:), ou abra um arquivo de vídeo que você já tem, e dê zoom com os dedos ou com a roda do mouse, arrastando até onde quer olhar.
+
+Se houver pedidos, vamos considerar adicionar o rastreamento automático.
 
 ### O panovi funciona no Android?
 
@@ -119,6 +129,10 @@ Não. Gravar, unir, salvar e exportar para o YouTube, tudo dá para fazer só co
 ### Onde o vídeo pronto fica salvo?
 
 Em “Salvar em Fotos”, você guarda o vídeo no app Fotos. Depois que um vídeo unido é salvo em Fotos, a cópia dentro do app é removida automaticamente quando você fecha a tela da união. O vídeo em Fotos não é apagado.
+
+### Os vídeos têm som?
+
+Sim. Com dois iPhones (um pode ser emprestado), o som do iPhone da esquerda vai para o vídeo unido; com "Gravar com um iPhone", vai o som desse iPhone. O som continua quando você exporta em 8K ou para o YouTube, e também ao usar "Criar cópia estabilizada". No app, o vídeo começa sem som: toque no botão do alto-falante, ao lado do botão de reproduzir.
 
 ### Dá para dar zoom depois, na hora de assistir?
 

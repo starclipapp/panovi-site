@@ -4,7 +4,7 @@ description: Com o app de iPhone panovi, você filma um jogo do começo ao fim e
 image_alt: Cena ultra-ampla de um campo de futebol, de ponta a ponta
 ---
 
-{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|As imagens de dois iPhones viram um só vídeo ultra-amplo (sem som)}}
+{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|As imagens de dois iPhones viram um só vídeo ultra-amplo (aqui com o som desligado)}}
 
 {{appstore:top}}
 

@@ -4,7 +4,7 @@ description: Con la app para iPhone panovi, grabas un partido entero en video pa
 image_alt: Una escena ultrapanorámica con la cancha de fútbol completa, de extremo a extremo
 ---
 
-{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|Las imágenes de dos iPhone se convierten en un solo video ultrapanorámico (sin sonido)}}
+{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|Las imágenes de dos iPhone se convierten en un solo video ultrapanorámico (aquí con el sonido apagado)}}
 
 {{appstore:top}}
 

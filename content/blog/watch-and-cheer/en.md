@@ -5,7 +5,7 @@ image_alt: A youth soccer match filmed left and right with two iPhones
 keywords: filming kids soccer tiring, can't watch my kid's game while filming, shaky soccer video, missing goals filming soccer, film youth soccer from tripod
 ---
 
-{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|Two iPhones' footage becomes one ultra-wide video (no sound)}}
+{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|Two iPhones' footage becomes one ultra-wide video (muted here)}}
 
 {{appstore:top}}
 

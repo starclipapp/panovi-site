@@ -1,7 +1,7 @@
 ---
 title: Preguntas frecuentes
 description: Lo que más nos preguntan sobre panovi, la app de video panorámico para iPhone. Qué necesitas, cómo grabar, precios y qué hacer cuando algo no sale bien.
-updated: 2026-12-14
+updated: 2026-12-16
 keywords: app de video panorámico, video panorámico iPhone, grabar video panorámico con iPhone, grabar partido de fútbol completo, cámara fija fútbol, grabar festival deportivo escolar, alternativa a cámara 360, diferencia con cámara 360
 ---
 
@@ -22,6 +22,16 @@ panovi concentra los píxeles solo hacia donde quieres grabar. Una cámara 360°
 ### ¿En qué se diferencia de una cámara que sigue la pelota automáticamente?
 
 panovi no sigue la pelota ni a los jugadores. Los dos iPhone quedan uno al lado del otro en el trípode y graban la cancha de punta a punta en un solo video. Como la cámara no cambia de dirección, lo que pasa lejos de la pelota también queda en la imagen. Para ver a tu hijo de cerca, toca dos veces el video unido para acercarte y arrastra para moverte a los lados.
+
+### ¿panovi tiene seguimiento automático?
+
+Por ahora, no: panovi no sigue automáticamente la pelota ni a los jugadores. En cambio, dos iPhone uno al lado del otro en el trípode (uno puede ser prestado) graban la cancha de punta a punta, de principio a fin. Nadie tiene que seguir la jugada, y el partido completo queda en un solo video.
+
+Una cámara que sigue la pelota no muestra lo que queda fuera de su dirección. Como panovi guarda toda la cancha, después puedes acercarte a cualquier niño o a cualquier parte de la cancha, las veces que quieras, incluso a lo que pasa lejos de la pelota.
+
+Acercarte es fácil. En la app, toca dos veces el video unido para ampliar y arrastra con el dedo para moverte. En la computadora o la tableta, pega un enlace de YouTube o de un mp4 en [panovi viewer](viewer:), o abre un archivo de video que ya tengas, y amplía con los dedos o con la rueda del mouse, arrastrando hasta donde quieras mirar.
+
+Si hay pedidos, consideraremos agregar el seguimiento automático.
 
 ### ¿panovi funciona en Android?
 
@@ -119,6 +129,10 @@ No. Grabar, unir, guardar y exportar para YouTube se hace todo en el iPhone. Pue
 ### ¿Dónde se guarda el video terminado?
 
 Con “Guardar en Fotos” lo guardas en la app Fotos. Cuando guardas en Fotos un video unido, al cerrar la pantalla de unión la app borra automáticamente su copia interna. El video en Fotos no se borra.
+
+### ¿Los videos tienen sonido?
+
+Sí. Con dos iPhone (uno puede ser prestado), el sonido del iPhone de la izquierda va al video unido; con "Grabar con un iPhone", va el sonido de ese iPhone. El sonido se mantiene al exportar en 8K o para YouTube, y también al usar "Crear copia estabilizada". En la app, el video empieza en silencio: toca el botón del altavoz, junto al botón de reproducir.
 
 ### ¿Puedo acercarme a una parte del video después de grabar?
 

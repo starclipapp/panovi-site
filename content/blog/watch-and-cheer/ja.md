@@ -5,7 +5,7 @@ image_alt: 2台のiPhoneで左右を撮った、少年サッカーの試合
 keywords: サッカー 撮影 疲れる, 子ども 試合 撮影 応援できない, サッカー 撮影 手ブレ, 少年サッカー 撮影 撮り逃し
 ---
 
-{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|2台のiPhoneの映像が、1本の横長の動画になります（無音）}}
+{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|2台のiPhoneの映像が、1本の横長の動画になります（ここでは音を消しています）}}
 
 {{appstore:top}}
 

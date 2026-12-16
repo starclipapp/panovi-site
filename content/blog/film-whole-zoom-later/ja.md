@@ -5,7 +5,7 @@ image_alt: 2台のiPhoneでつないだ、少年サッカーのピッチ全体
 keywords: サッカー 自動撮影, サッカー 撮影 自動 追尾 スマホ, 自動追尾 カメラ サッカー, サッカー 追跡 カメラ
 ---
 
-{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|2台のiPhoneの映像が、1本の横長の動画になります（無音）}}
+{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|2台のiPhoneの映像が、1本の横長の動画になります（ここでは音を消しています）}}
 
 {{appstore:top}}
 

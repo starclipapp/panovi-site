@@ -4,7 +4,7 @@ description: With the iPhone app panovi, you can film a match from start to fini
 image_alt: A frame of ultra-wide footage showing a soccer field from end to end
 ---
 
-{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|Two iPhones' footage becomes one ultra-wide video (no sound)}}
+{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|Two iPhones' footage becomes one ultra-wide video (muted here)}}
 
 {{appstore:top}}
 

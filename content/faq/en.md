@@ -1,7 +1,7 @@
 ---
 title: Frequently asked questions
 description: Common questions about panovi, the panoramic video app for iPhone — what you need, how to shoot, pricing, and what to do when something doesn't work.
-updated: 2026-12-14
+updated: 2026-12-16
 keywords: panoramic video app, panorama video iPhone, panoramic video with two iPhones, film whole soccer match fixed camera, record school sports day, record whole school play, ultra wide video iPhone, 360 camera alternative
 ---
 
@@ -22,6 +22,16 @@ A 360 camera spreads its pixels in every direction, so each direction gets less 
 ### How is panovi different from an auto-tracking camera?
 
 panovi doesn't follow the ball or the players. Two iPhones stay side by side on a tripod and capture the field from edge to edge in one video. Because the camera never turns, what happens away from the ball stays in the picture too. To see your child up close, double-tap the stitched video to zoom in and drag to pan left and right.
+
+### Does panovi have auto-tracking?
+
+Not right now: panovi doesn't automatically follow the ball or the players. Instead, two iPhones side by side on a tripod (one can be borrowed) keep recording the pitch from edge to edge, start to finish. Nothing has to follow the play, and the whole match ends up in one video.
+
+A tracking camera can't show what it isn't pointed at. Because panovi keeps the whole field, you can zoom in later on any child or any part of the pitch, as many times as you like, including what happens away from the ball.
+
+Zooming in is easy. In the app, double-tap the stitched video to zoom in and drag with your finger to move around. On a computer or tablet, paste a YouTube or mp4 link into [panovi viewer](viewer:), or open a video file you already have, then zoom with a pinch or the scroll wheel and drag to where you want to look.
+
+If people ask for automatic tracking, we'll consider adding it.
 
 ### Does panovi work on Android?
 
@@ -119,6 +129,10 @@ No. Everything from recording to stitching, saving and exporting for YouTube hap
 ### Where is the finished video saved?
 
 Use “Save to Camera Roll” to save it to the Photos app. For a stitched video you saved to the Camera Roll, the copy inside the app is cleared automatically when you close the stitch screen. The video in your Camera Roll is not deleted.
+
+### Do the videos have sound?
+
+Yes. With two iPhones (one can be borrowed), the sound from the iPhone on the left goes into the joined video; with "Record with one phone", the sound from that iPhone does. The sound stays when you export in 8K or for YouTube, and when you use Make a Stabilized Copy. In the app, playback starts muted, so tap the speaker button next to the play button. More in "[panovi videos have sound](page:audio)".
 
 ### Can I zoom in on the video afterward?
 

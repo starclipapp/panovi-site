@@ -5,7 +5,7 @@ image_alt: サッカーのグラウンドを端から端まで入れた超ワイ
 keywords: サッカー 撮影, サッカー カメラ, サッカー 動画 撮影 おすすめ, 少年サッカー 撮影 カメラ おすすめ, サッカー 試合 撮影 三脚, 試合 丸ごと 撮影, ピッチ全体 撮影, 固定カメラ サッカー, 少年サッカー 撮影
 ---
 
-{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|2台のiPhoneの映像が、1本の横長の動画になります（無音）}}
+{{video:/img/hero-join-soccer.mp4|/img/hero-join-soccer-poster.jpg|2台のiPhoneの映像が、1本の横長の動画になります（ここでは音を消しています）}}
 
 {{appstore:top}}
 
