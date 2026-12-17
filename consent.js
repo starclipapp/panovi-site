@@ -116,6 +116,16 @@
       placement: where(a), lang: document.documentElement.lang, transport_type: "beacon" });
   });
 
+  // 記事やトップの中の YouTube の動画（figure.yt の再生ボタン）が押されたら yt_play を送る。
+  //   video_id: YouTube の動画の ID　page: ページのパス　lang: ページの言語
+  //   ボタンは押すと iframe に入れかわって消えるので、入れかわる前（capture）に拾う。
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest('figure.yt button[onclick*="youtube-nocookie.com/embed/"]');
+    if (!b || !loaded) return;
+    var m = /embed\/([\w-]+)/.exec(b.getAttribute("onclick"));
+    gtag("event", "yt_play", { video_id: m ? m[1] : "", page: location.pathname, lang: document.documentElement.lang });
+  }, true);
+
   // サイトの中のほかのページへのリンクが押されたら internal_click を送る（読んだ人が次にどこへ行ったか）。
   //   page: 今のページ　link_to: 行き先のパス
   //   placement: 上と同じ決め方（記事の終わりのカード more・本文のとちゅうのカード next-mid など）。記事の本文の文字のリンクは prose
