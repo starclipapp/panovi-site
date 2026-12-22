@@ -106,6 +106,9 @@
     var post = a.getAttribute("data-appstore");
     if (post && post !== "nav") p.post = post;
     gtag("event", "appstore_click", p);
+    // Google 広告のコンバージョン「AppStoreへ」（W348）。関数は各ページの <head> にある。
+    // url を渡さないので、リンクはいつもどおり開く（callback で window.location を変えない＝2回開かない・止まらない）。
+    if (typeof window.gtag_report_conversion === "function") window.gtag_report_conversion();
   });
 
   // YouTube・X の公式アカウントへのリンクが押されたら sns_click を送る（platform: youtube / x、placement は上と同じ決め方）。

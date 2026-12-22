@@ -1007,7 +1007,26 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MW7S9
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+</script>
+<!-- Event snippet for AppStoreへ conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18585924541/atUTCKff6tEdEL3nup5F',
+      'transaction_id': '',
+      'event_callback': callback
+      // 'new_customer': true /* calculate dynamically, populate with true/false */,
+  });
+  return false;
+}
 </script>"""
+# ↑ GTM のすぐ後ろに Google 広告のコンバージョン「AppStoreへ」（W348・12-22 利用者）。呼ぶのは consent.js の appstore_click の所
 
 FILTER_JS = """<script>
 (function(){
