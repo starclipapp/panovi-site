@@ -999,16 +999,11 @@ def search_box(lang):
             f'<button type="submit">{esc(s["btn"])}</button></form>')
 
 
-GTAG = '<script src="/consent.js?v=20261202"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
-# Google タグマネージャー（12-22 利用者「すべての panovi.app サイトの head の直後にいれて」）。<head> のすぐ後ろに置く。
+GTAG = '<script src="/consent.js?v=20261222"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
+# Google 広告のコンバージョン「AppStoreへ」の関数（W348・利用者のコードのまま）。<head> のすぐ後ろに置く。
+# 呼ぶのは consent.js の appstore_click の所。GTM（W347）は consent.js の load() で、同意のあとだけ読む（Q262）。
 # 手で書いたページ（トップ・プライバシー・viewer など）にも同じものを手で入れてある
-GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MW7S9MZB"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- Event snippet for AppStoreへ conversion page
+AW_CONV = """<!-- Event snippet for AppStoreへ conversion page
 In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
 <script>
 function gtag_report_conversion(url) {
@@ -1026,7 +1021,6 @@ function gtag_report_conversion(url) {
   return false;
 }
 </script>"""
-# ↑ GTM のすぐ後ろに Google 広告のコンバージョン「AppStoreへ」（W348・12-22 利用者）。呼ぶのは consent.js の appstore_click の所
 
 FILTER_JS = """<script>
 (function(){
@@ -1071,7 +1065,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
     return f"""<!DOCTYPE html>
 <html lang="{LANGS[lang][0]}">
 <head>
-{GTM}
+{AW_CONV}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="{GENERATOR}">
