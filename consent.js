@@ -33,6 +33,7 @@
     if (loaded) return;
     loaded = true;
     add("https://www.googletagmanager.com/gtag/js?id=" + ID);
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });  // GTM のふつうの形と同じ（All Pages のトリガーが動くように）
     add("https://www.googletagmanager.com/gtm.js?id=" + GTM);
   }
   function clearCookies() {
