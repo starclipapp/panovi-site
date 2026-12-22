@@ -1000,6 +1000,14 @@ def search_box(lang):
 
 
 GTAG = '<script src="/consent.js?v=20261202"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
+# Google タグマネージャー（12-22 利用者「すべての panovi.app サイトの head の直後にいれて」）。<head> のすぐ後ろに置く。
+# 手で書いたページ（トップ・プライバシー・viewer など）にも同じものを手で入れてある
+GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MW7S9MZB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>"""
 
 FILTER_JS = """<script>
 (function(){
@@ -1044,6 +1052,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
     return f"""<!DOCTYPE html>
 <html lang="{LANGS[lang][0]}">
 <head>
+{GTM}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="{GENERATOR}">
