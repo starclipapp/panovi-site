@@ -1,12 +1,11 @@
-/* アクセス解析（Google Analytics）・Google タグマネージャー（GTM）・Google 広告のコンバージョンの読み込みと、EU などでの Cookie の同意。
+/* アクセス解析（Google Analytics）・Google 広告のコンバージョンの読み込みと、EU などでの Cookie の同意。
    ブラウザのタイムゾーンがヨーロッパの人には、「許可する」を押すまで、どれも読み込まない（Cookie を入れない）。
    それ以外の地域は今までどおり読み込む。どの地域でも「許可しない」を選んだ人には読み込まない。
    選び直しはプライバシーポリシーの「Cookie の設定を変える」（panoviConsent.open()）から。 */
 (function () {
   var ID = "G-66MNHHN4NJ", KEY = "panovi-consent";
-  var GTM = "GTM-MW7S9MZB";      // Google タグマネージャー（W347・利用者のコードの ID）
   var ADS = "AW-18585924541";    // Google 広告。コンバージョン「AppStoreへ」（W348）は各ページの head の gtag_report_conversion から
-  // 利用者の GTM のコードの gtag の定義（dataLayer に push するだけ）。ほかに先に定義されていても、同じことをするだけなので害はない
+  // gtag の定義（dataLayer に push するだけ）。GTM（W347）は Q264 A でやめ、GA と Google 広告はサイト直接（gtag.js）にそろえた
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
@@ -28,13 +27,11 @@
     s.src = src;
     document.head.appendChild(s);
   }
-  // 許可のあと（日本などは、すぐ）にだけ読む。GA と Google 広告は gtag.js（上の config 2つ）、GTM は gtm.js
+  // 許可のあと（日本などは、すぐ）にだけ読む。GA と Google 広告は gtag.js（上の config 2つ）
   function load() {
     if (loaded) return;
     loaded = true;
     add("https://www.googletagmanager.com/gtag/js?id=" + ID);
-    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });  // GTM のふつうの形と同じ（All Pages のトリガーが動くように）
-    add("https://www.googletagmanager.com/gtm.js?id=" + GTM);
   }
   function clearCookies() {
     document.cookie.split(";").forEach(function (c) {
@@ -47,10 +44,10 @@
   }
 
   var T = {
-    ja: ["panovi のサイトをよくするために、どのページが読まれているか、広告から App Store へ進んだ人がいるかを数えたいです。お名前やメールアドレスは集めません。Google アナリティクス・Google 広告・Google タグマネージャーの Cookie を使い、許可するまでは読み込みません。", "許可する", "許可しない", "くわしく", "/privacy/"],
-    en: ["To make the panovi site better, we’d like to count which pages are read and whether people who came from an ad went on to the App Store. We don’t collect your name or email address. This uses cookies from Google Analytics, Google Ads and Google Tag Manager, and nothing loads unless you allow it.", "Allow", "Decline", "Learn more", "/en/privacy/"],
-    pt: ["Para melhorar o site do panovi, queremos contar quais páginas são lidas e se quem veio de um anúncio seguiu para a App Store. Não coletamos seu nome nem seu e-mail. Isso usa cookies do Google Analytics, do Google Ads e do Google Tag Manager, e nada é carregado se você não permitir.", "Permitir", "Recusar", "Saiba mais", "/pt/privacy/"],
-    es: ["Para mejorar el sitio de panovi, queremos contar qué páginas se leen y si quienes llegaron desde un anuncio siguieron a la App Store. No recopilamos tu nombre ni tu correo. Esto usa cookies de Google Analytics, Google Ads y Google Tag Manager, y nada se carga si no lo permites.", "Permitir", "Rechazar", "Más información", "/es/privacy/"]
+    ja: ["panovi のサイトをよくするために、どのページが読まれているか、広告から App Store へ進んだ人がいるかを数えたいです。お名前やメールアドレスは集めません。Google アナリティクス・Google 広告の Cookie を使い、許可するまでは読み込みません。", "許可する", "許可しない", "くわしく", "/privacy/"],
+    en: ["To make the panovi site better, we’d like to count which pages are read and whether people who came from an ad went on to the App Store. We don’t collect your name or email address. This uses cookies from Google Analytics and Google Ads, and nothing loads unless you allow it.", "Allow", "Decline", "Learn more", "/en/privacy/"],
+    pt: ["Para melhorar o site do panovi, queremos contar quais páginas são lidas e se quem veio de um anúncio seguiu para a App Store. Não coletamos seu nome nem seu e-mail. Isso usa cookies do Google Analytics e do Google Ads, e nada é carregado se você não permitir.", "Permitir", "Recusar", "Saiba mais", "/pt/privacy/"],
+    es: ["Para mejorar el sitio de panovi, queremos contar qué páginas se leen y si quienes llegaron desde un anuncio siguieron a la App Store. No recopilamos tu nombre ni tu correo. Esto usa cookies de Google Analytics y Google Ads, y nada se carga si no lo permites.", "Permitir", "Rechazar", "Más información", "/es/privacy/"]
   };
 
   function banner() {

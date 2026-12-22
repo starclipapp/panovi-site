@@ -999,9 +999,9 @@ def search_box(lang):
             f'<button type="submit">{esc(s["btn"])}</button></form>')
 
 
-GTAG = '<script src="/consent.js?v=20261222"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
+GTAG = '<script src="/consent.js?v=20261223"></script>'  # GA の読み込みと EU などの Cookie の同意（/consent.js）
 # Google 広告のコンバージョン「AppStoreへ」の関数（W348・利用者のコードのまま）。<head> のすぐ後ろに置く。
-# 呼ぶのは consent.js の appstore_click の所。GTM（W347）は consent.js の load() で、同意のあとだけ読む（Q262）。
+# 呼ぶのは consent.js の appstore_click の所。Google 広告の config と gtag.js は consent.js の load() で、同意のあとだけ（GTM は Q264 A でやめた）。
 # 手で書いたページ（トップ・プライバシー・viewer など）にも同じものを手で入れてある
 AW_CONV = """<!-- Event snippet for AppStoreへ conversion page
 In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
