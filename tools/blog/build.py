@@ -294,14 +294,15 @@ def fail(msg):
 UPDATED = {"ja": "更新", "en": "Updated", "pt": "Atualizado em", "es": "Actualizado el"}
 
 
-BYLINE = {"ja": ("文", "（panovi を作っている会社）"), "en": ("By", " (the maker of panovi)"),
-          "pt": ("Por", " (a empresa que faz o panovi)"), "es": ("Por", " (la empresa que hace panovi)")}
-
-
 def byline(lang):
-    """書いた人（運営会社）。構造化データの author と同じ。会社のページへ"""
-    a, b = BYLINE[lang]
-    return (f'<span class="by">{a} <a href="{company_path(lang)}" rel="author">{esc(company_name(lang))}</a>{esc(b)}</span>')
+    """書いた人の行。12-24 利用者「全部の記事から消す」（W368）で、記事とページには出さない（会社のページ・フッターはそのまま）"""
+    return ""
+
+
+def brand_org(lang):
+    """記事・ページの構造化データの author / publisher（W368: 会社名と住所は出さず、ブランド名 panovi で）"""
+    return {"@type": "Organization", "name": "panovi", "url": SITE + LANGS[lang][1],
+            "logo": {"@type": "ImageObject", "url": f"{SITE}/img/icon.png"}, "sameAs": [YOUTUBE, X_URL]}
 
 
 def updated_line(p, lang):
@@ -1185,8 +1186,8 @@ def json_ld(p, lang, faq=(), videos=()):
         "about": {"@type": "SoftwareApplication", "name": "panovi", "operatingSystem": "iOS",
                   "applicationCategory": "PhotographyApplication", "url": SITE + LANGS[lang][1]},
         "mainEntityOfPage": f"{SITE}{blog_path(lang, p.slug)}",
-        "author": company_org(lang),
-        "publisher": dict(company_org(lang), logo={"@type": "ImageObject", "url": f"{SITE}/img/icon.png"}),
+        "author": brand_org(lang),
+        "publisher": brand_org(lang),
     }
     if lang == "ja":
         d["about"]["alternateName"] = "パノビ"
@@ -1359,7 +1360,7 @@ def landing_page(p, lang, published, today):
          "dateModified": p.modified.isoformat(),
          "about": {"@type": "SoftwareApplication", "name": "panovi", "operatingSystem": "iOS",
                    "applicationCategory": "PhotographyApplication", "url": SITE + LANGS[lang][1]},
-         "publisher": dict(company_org(lang), logo={"@type": "ImageObject", "url": f"{SITE}/img/icon.png"})}
+         "publisher": brand_org(lang)}
     if lang == "ja":
         d["about"]["alternateName"] = "パノビ"
     if p.image:
