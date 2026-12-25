@@ -960,7 +960,7 @@ SEARCH_ICON = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stro
 SEARCH_JS = '<script src="/search.js?v=20261215" defer></script>'
 # サイト内検索の言葉（検索のページ・ブログの一覧・FAQ の箱）
 SEARCH_UI = {
-    "ja": {"title": "サイト内検索", "desc": "panovi のサイトの中（ガイド・よくある質問）を検索します。", "ph": "例：三脚 置く場所",
+    "ja": {"title": "サイト内検索", "desc": "panovi（パノビ）のサイトの中（ガイド・よくある質問）を検索します。", "ph": "例：三脚 置く場所",
            "btn": "検索", "label": "サイト内を検索", "count": "「{q}」に合うページ：{n}件",
            "none": "「{q}」に合うページは見つかりませんでした。ほかの言葉で探すか、ガイドかよくある質問を見てください。",
            "empty": "調べたい言葉を入れてください。", "loading": "読み込み中…",
@@ -1624,7 +1624,7 @@ def post_links(lang, home, posts):
 def home_seo(lang, home_html):
     """トップの <head> に差し込む: keywords と、ページの「よくある質問」から作る FAQPage。
     FAQ は画面に出ている文をそのまま使う（構造化データと表示を食い違わせない）。"""
-    pairs = re.findall(r"<details><summary>(.*?)</summary>\s*<p>(.*?)</p></details>", home_html, flags=re.S)
+    pairs = re.findall(r"<details(?: open)?><summary>(.*?)</summary>\s*<p>(.*?)</p></details>", home_html, flags=re.S)
     kw = f'<meta name="keywords" content="{esc(", ".join(KEYWORDS[lang] + CAT_KEYWORDS["everyday"][lang] + CAT_KEYWORDS["sports"][lang]))}">\n'
     org = ld(dict({"@context": "https://schema.org"}, **company_org(lang), logo=SITE + "/img/icon.png"))
     site = ld({"@context": "https://schema.org", "@type": "WebSite", "name": "panovi", "url": SITE + LANGS[lang][1],

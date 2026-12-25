@@ -1,6 +1,6 @@
 ---
 title: 撮った試合を、テレビとパソコンで寄って見るには？ — 8K + VR と panovi viewer
-description: panovi で撮った横長の試合の動画を、大きな画面で寄りながら見る方法。テレビは 8K + VR で YouTube へ、パソコンは panovi viewer に URL を貼るだけ、スマホは YouTube の全画面で。チームへの共有のしかたも。
+description: panovi（パノビ）で撮った横長の試合の動画を、大きな画面で寄りながら見る方法。テレビは 8K + VR で YouTube へ、パソコンは panovi viewer に URL を貼るだけ、スマホは YouTube の全画面で。チームへの共有のしかたも。
 image_alt: 横長のパノラマ動画の一場面
 keywords: パノラマ動画 見る方法, 横長 動画 拡大 して見る, 8K VR YouTube サッカー, YouTube 360度 動画 テレビ 見る, 試合 動画 チーム 共有, YouTube 動画 ズーム パソコン
 ---

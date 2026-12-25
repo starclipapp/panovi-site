@@ -1,6 +1,6 @@
 ---
 title: 撮ったパノラマ動画を、テレビで見回す — 「8K + VR」で書き出して YouTube へ
-description: panovi で撮ったパノラマ動画を、アプリから「8K + VR」で書き出して YouTube に上げれば、テレビの大きな画面で視点を動かしながら見られます。スマホの YouTube では拡大・縮小、パソコンでは panovi viewer で拡大・移動。見る場所ごとの見方をまとめました。
+description: panovi（パノビ）で撮ったパノラマ動画を、アプリから「8K + VR」で書き出して YouTube に上げれば、テレビの大きな画面で視点を動かしながら見られます。スマホの YouTube では拡大・縮小、パソコンでは panovi viewer で拡大・移動。見る場所ごとの見方をまとめました。
 image_alt: 2台のiPhoneの映像が1本につながった、山の頂上からの景色
 keywords: YouTube 360度動画 iPhone, YouTube VR テレビ で見る, 8K 動画 テレビ 見る, パノラマ動画 YouTube
 ---
