@@ -555,6 +555,15 @@ def inline(s, ctx):
             attrs += f' target="_blank" rel="{rel}"'
         return f"<a{attrs}>{text}</a>"
 
+    def thumb(m):
+        # 表の中などの小さい絵 ![説明](/img/…)。サイトにある画像だけ（無ければ止める）
+        alt, src = m.group(1), html.unescape(m.group(2))
+        if not src.startswith("/img/") or not (SITE_ROOT / src.lstrip("/")).is_file():
+            fail(f"{ctx.slug}/{ctx.lang}: 小さい絵が無い: {src}")
+        return (f'<img class="thumb" src="{esc(src)}" alt="{alt}" loading="lazy" '
+                'style="display:block;width:80px;height:auto;margin:2px 0 8px;border-radius:6px">')
+
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", thumb, s)
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, s)
 
 
