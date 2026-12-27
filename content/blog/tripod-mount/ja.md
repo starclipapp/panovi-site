@@ -31,7 +31,7 @@ panovi（パノビ）で2台の iPhone（1台は借りた iPhone でもよい）
 | 三脚 | どんな三脚？ | 買う所 |
 |---|---|---|
 | ![高くのばした三脚の上に、iPhone 2台をのせたところ](/img/tripod_mt79_thumb.jpg)Ulanzi MT-79（写真の三脚） | とにかく軽くて、コンパクト。それでも、のばすと2mをこえます（最大207cm）。 | [Amazon](https://link.amazon/B0fPibxdX) |
-| NEEWER ST016 | 作りがしっかりしていて、より安定します（最大200cm）。 | [Amazon](https://link.amazon/B07Y6fZ0W) |
+| ![脚を開いて床に立てた NEEWER ST016](/img/tripod_st016_thumb.jpg)NEEWER ST016 | 作りがしっかりしていて、より安定します（最大200cm）。 | [Amazon](https://link.amazon/B07Y6fZ0W) |
 
 下の写真の三脚が、Ulanzi MT-79 です。
 
