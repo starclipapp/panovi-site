@@ -353,8 +353,24 @@ def faq_path(lang):
     return LANGS[lang][1] + "faq/"
 
 
-def appstore(lang):
-    return APPSTORE_JP if lang == "ja" else APPSTORE_ANY
+# App Store のキャンペーンの印（ct=）。App Store Connect で「どの記事から来て入れたか」を数えるため、
+# 記事（と FAQ）の App Store へのリンクには、その記事の slug を ct= に付ける（30文字まで）。
+# pt= は提供者の印（App Store Connect の画面で見られる番号。いつも同じ）
+APPSTORE_PT = "127307489"
+
+
+def appstore(lang, ct=None):
+    base = APPSTORE_JP if lang == "ja" else APPSTORE_ANY
+    return appstore_ct(base, ct)
+
+
+def appstore_ct(url, ct):
+    """App Store の素のリンクに ct= を付ける（ct が無い・ほかのリンクなら、そのまま）"""
+    if not ct or url not in (APPSTORE_JP, APPSTORE_ANY):
+        return url
+    if not re.fullmatch(r"[a-z0-9-]{1,30}", ct):
+        fail(f"App Store の ct= に使えない名前 {ct!r}（英小文字・数字・- で30文字まで）")
+    return url + "?" + (f"pt={APPSTORE_PT}&" if APPSTORE_PT else "") + f"ct={ct}&mt=8"
 
 
 def esc(s):
@@ -532,6 +548,7 @@ def inline(s, ctx):
         url = resolve(target, ctx)
         if url is None:
             return text
+        url = appstore_ct(url, ctx.slug)
         attrs = f' href="{esc(url)}"'
         if url.startswith("http"):
             rel = "noopener sponsored" if "amazon." in url or "link.amazon" in url else "noopener"
@@ -546,7 +563,7 @@ def cta(lang, slug, place=""):
     dp = f' data-place="{esc(place)}"' if place else ""
     return (f'<aside class="cta"{dp}><img src="/img/icon.png" alt="" width="56" height="56">'
             f'<div><b>{esc(u["cta_h"])}</b><p>{esc(u["cta_p"])}</p></div>'
-            f'<a class="btn btn-fill" href="{appstore(lang)}" data-appstore="{esc(slug)}">{esc(u["cta_btn"])}</a></aside>')
+            f'<a class="btn btn-fill" href="{esc(appstore(lang, slug))}" data-appstore="{esc(slug)}">{esc(u["cta_btn"])}</a></aside>')
 
 
 # 記事の「よくある質問」の終わりに、FAQ のページへの1行（記事と FAQ を本文でつなぐ）
@@ -652,7 +669,7 @@ def render_body(md, ctx):
         elif b.strip() == "{{appstore:top}}":
             # 題のすぐ下の小さなボタン。GA の placement は top
             u = UI[ctx.lang]
-            out.append(f'<p class="getapp" data-place="top"><a class="btn btn-fill" href="{appstore(ctx.lang)}" '
+            out.append(f'<p class="getapp" data-place="top"><a class="btn btn-fill" href="{esc(appstore(ctx.lang, ctx.slug))}" '
                        f'data-appstore="{esc(ctx.slug)}">{esc(u["cta_btn"])}</a><span>{esc(u["cta_p"])}</span></p>')
         elif m := re.fullmatch(r"\{\{appstore:([a-z0-9-]+)\}\}", b.strip()):
             # ほかの場所の枠（{{appstore:borrow}} など）。GA の placement はその名前
@@ -1058,7 +1075,7 @@ def follow_line(lang):
 
 
 def page(lang, *, title, desc, path, paths, image, body, og_type="website", extra_head="", scripts="", keywords=None,
-         menu_paths=None):
+         menu_paths=None, ct=None):
     u = UI[lang]
     img = f"{SITE}{image}" if image else f"{SITE}/img/hero.jpg"
     home = LANGS[lang][1]
@@ -1098,7 +1115,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
       <div class="nav-read"><a href="{blog_path(lang)}"{' aria-current="page"' if path == blog_path(lang) else ''}>{esc(u['nav'])}</a><a href="{faq_path(lang)}"{' aria-current="page"' if path == faq_path(lang) else ''}>{esc(u['faq'])}</a>{L.viewer_link(LANGS[lang][0])}</div>
       {L.lang_menu(LANGS[lang][0], {LANGS[lg][0]: pp for lg, pp in (menu_paths or paths).items()})}
       <a class="nav-search" href="{search_path(lang)}" aria-label="{esc(SEARCH_UI[lang]['label'])}" title="{esc(SEARCH_UI[lang]['label'])}">{SEARCH_ICON}</a>
-      <a class="btn btn-fill btn-sm" href="{appstore(lang)}" data-appstore="nav">App Store</a>
+      <a class="btn btn-fill btn-sm" href="{esc(appstore(lang, ct))}" data-appstore="nav">App Store</a>
       {L.site_menu(LANGS[lang][0], {LANGS[lg][0]: pp for lg, pp in (menu_paths or paths).items()}, path)}
     </nav>
   </div>
@@ -1237,7 +1254,7 @@ def article_page(p, lang, posts, published, today, cats=None):
     out = page(lang, title=f"{p.title(lang)} | {u['suffix']}", desc=p.desc(lang), path=paths[lang], paths=paths,
                menu_paths=menu,
                image=p.image, body=body, og_type="article", extra_head=json_ld(p, lang, ctx.faq, ctx.videos),
-               keywords=p.keywords(lang))
+               keywords=p.keywords(lang), ct=p.slug)
     return out, ctx.warnings
 
 
@@ -1369,7 +1386,7 @@ def landing_page(p, lang, published, today):
             + breadcrumb_ld(lang, [(p.title(lang), paths[lang])])
             + faq_ld([(strip_tags(q), strip_tags(" ".join(a))) for q, a in ctx.faq if a]) + video_ld(ctx.videos))
     out = page(lang, title=f"{p.title(lang)} | panovi", desc=p.desc(lang), path=paths[lang], paths=paths, menu_paths=menu,
-               image=p.image, body=body, extra_head=head, keywords=p.keywords(lang))
+               image=p.image, body=body, extra_head=head, keywords=p.keywords(lang), ct=p.slug)
     return out, ctx.warnings
 
 
@@ -1443,7 +1460,7 @@ def faq_page(lang, faq, published):
             + breadcrumb_ld(lang, [(front["title"], paths[lang])]))
     kw = [k.strip() for k in front.get("keywords", "").split(",") if k.strip()] + KEYWORDS[lang]
     out = page(lang, title=f"{front['title']} | {u['suffix']}", desc=u["faq_desc"], path=paths[lang], paths=paths,
-               image="/img/hero.jpg", body=body, extra_head=head, keywords=list(dict.fromkeys(kw)), scripts=SEARCH_JS)
+               image="/img/hero.jpg", body=body, extra_head=head, keywords=list(dict.fromkeys(kw)), scripts=SEARCH_JS, ct="faq")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", front.get("updated", "")):
         fail(f"content/faq/{lang}.md: updated: 2026-11-13 の形で、最後に直した日を書く（サイトマップの lastmod）")
     if len(ctx.faq) < 5:
