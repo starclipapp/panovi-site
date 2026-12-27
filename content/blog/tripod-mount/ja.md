@@ -26,14 +26,14 @@ panovi（パノビ）で2台の iPhone（1台は借りた iPhone でもよい）
 
 ## おすすめの三脚は？
 
-三脚を持っていないときは、次の2つがおすすめです。どちらも、のばすと2mほどの高さになります。値段は、Amazon のページで確かめてください。
+三脚を持っていないときは、次の2つがおすすめです。値段は、Amazon のページで確かめてください。
 
 | 三脚 | どんな三脚？ | 買う所 |
 |---|---|---|
-| ![高くのばした三脚の上に、iPhone 2台をのせたところ](/img/tripod_mt79_thumb.jpg)写真の三脚（たためる） | 最大の高さ207cm | [Amazon](https://link.amazon/B0fPibxdX) |
-| より安定する三脚 | 最大の高さ200cm。より安定して立つ | [Amazon](https://link.amazon/B07Y6fZ0W) |
+| ![高くのばした三脚の上に、iPhone 2台をのせたところ](/img/tripod_mt79_thumb.jpg)Ulanzi MT-79（写真の三脚） | とにかく軽くて、コンパクト。それでも、のばすと2mをこえます（最大207cm）。 | [Amazon](https://link.amazon/B0fPibxdX) |
+| NEEWER ST016 | 作りがしっかりしていて、より安定します（最大200cm）。 | [Amazon](https://link.amazon/B07Y6fZ0W) |
 
-下の写真の三脚が、表の1つ目の三脚です。
+下の写真の三脚が、Ulanzi MT-79 です。
 
 ![高くのばした三脚の上に、iPhone 2台をのせて、グラウンドの柵の前に立てたところ](/img/tripod_pole.jpg "三脚にのせるだけ")
 
