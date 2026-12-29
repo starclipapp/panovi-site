@@ -43,6 +43,9 @@ JP = re.compile(r"[぀-ヿ㐀-鿿＀-￯　-〿]")
 APPSTORE_JP = "https://apps.apple.com/jp/app/id6797261654"
 APPSTORE_ANY = "https://apps.apple.com/app/id6797261654"
 
+# 日本語のフッタに置く、姉妹サイト「撮り方くらべ」へのリンク（自分たちのサイトだと分かる字。nofollow は付けない）
+TORIKATA_FOOT = '\n  <a href="https://torikata.pages.dev/">撮り方くらべ（panovi の開発者が運営）</a>'
+
 # 運営会社（会社ページ・フッタ・構造化データの唯一の情報源）
 COMPANY_NAME = {"ja": "金子電器株式会社", "en": "Kaneko Denki Co., Ltd."}  # 英語の正式表記は無いので、この形に決めた（2026-11-13）
 COMPANY_ADDR = {"ja": "広島県広島市安芸区中野4丁目15-5", "en": "4-15-5 Nakano, Aki-ku, Hiroshima-shi, Hiroshima, Japan"}
@@ -1140,7 +1143,7 @@ def page(lang, *, title, desc, path, paths, image, body, og_type="website", extr
   <a href="{VIEWER[lang]}">panovi viewer</a>
   <a href="{blog_path(lang)}">{esc(u['nav'])}</a>
   <a href="{faq_path(lang)}">{esc(u['faq'])}</a>
-  <a href="{blog_path(lang)}feed.xml">{u['feed']}</a>
+  <a href="{blog_path(lang)}feed.xml">{u['feed']}</a>{TORIKATA_FOOT if lang == "ja" else ""}
   {L.sns_buttons()}
   <a href="{privacy}">{esc(u['privacy'])}</a>
   <a class="foot-sub" href="{company_path(lang)}">{esc(u['company'])}</a>
